@@ -113,7 +113,7 @@ Resoluciones de referencia:
 - Criterios de aceptación: navegación superior coherente; temas persistentes; fotografía personal conservada; contenido interior no reescrito.
 - Dependencias: F01 y F01.1 aprobadas.
 - Validaciones: navegación, teclado, temas, resoluciones de referencia y ausencia de regresiones graves.
-- Estado: implementada. La persistencia de esta fase queda autorizada en F02.1.2.
+- Estado: completada y persistida en `7326986aff50840e318d850b4765f3fdcb1fb313`.
 
 #### F02.1.1 — Revisión visual previa a persistencia
 
@@ -127,17 +127,18 @@ Resoluciones de referencia:
 - Correcciones realizadas: las tecnologías de cada proyecto quedan dentro de su tarjeta; el selector de tema permanece visible junto al botón de menú en móvil y tablet; el menú muestra hamburguesa o cierre según su estado.
 - Conservado: identidad, paleta, temas, tipografía, navegación superior, pie, fotografía original y arquitectura HTML, CSS y JavaScript.
 - Fuera de alcance: nuevo contenido de portada, reescritura de páginas interiores y rediseño definitivo de proyectos.
-- Estado: ajustes realizados. F02.2 sigue pendiente.
+- Estado: completada y persistida. El commit de F02.1 es `7326986aff50840e318d850b4765f3fdcb1fb313`.
 
 ### F02.2 — Diseño y contenido de la portada
 
 - Objetivo: presentar en la home el perfil profesional objetivo.
-- Alcance: contenido, estructura y metadatos de `index.html`.
+- Alcance: contenido, estructura y metadatos de `index.html`, con estilos propios de portada en `assets/css/home.css`.
 - Archivos previstos: `index.html` y los estilos que la portada necesite.
 - Criterios de aceptación: la home identifica el perfil Full Stack Python; incluye acceso a proyectos, currículum y contacto; no afirma experiencia no confirmada; tiene título y descripción propios.
-- Dependencias: F02.1 revisada.
-- Validaciones: revisión de contenido, navegación y vista local.
-- Estado: pendiente.
+- Dependencias: F02.1 revisada y persistida.
+- Validaciones: revisión de contenido, navegación y vista local en ambos temas y en las resoluciones de referencia.
+- Realizado: presentación profesional, tecnologías breves, tres proyectos con estado visible, especialidades, trayectoria y cierre de contacto. En escritorio el texto queda junto a la fotografía. En móvil y tablet el texto y las acciones van primero y la foto queda centrada. Por debajo de 768 px las tres acciones de la presentación forman una columna de botones del mismo ancho. Las tarjetas de RentFlow Control y RetailFlow Backend describen su utilidad verificada y conservan la etiqueta de desarrollo y código privado. CashFlow Control mantiene el enlace al caso de estudio, la versión 3.3.1 y el despliegue documentado en Ubuntu. La imagen Open Graph temporal es `assets/img/default-user.jpg` hasta F07. El PDF enlazado sigue siendo el provisional hasta F04.
+- Estado: completada y persistida. El SHA se verifica después del push y no se registra en este mismo cambio.
 
 ### F02.3 — Validación visual y responsive
 
@@ -179,17 +180,19 @@ Resoluciones de referencia:
 - Validaciones: enlaces, peso de imágenes y revisión visual.
 - Estado: pendiente.
 
-Candidatos, todavía no verificados para publicación:
+La portada de F02.2 ya presenta tres proyectos con el estado comprobado en esa fase. El rediseño de `portafolio.html` sigue en F05.
 
-- CashFlow Control
-- RetailFlow Backend
-- RentFlow Control
+Candidatos para F05:
+
+- CashFlow Control: caso de estudio público `AntonioZurano/cashflow-control-case-study`; código privado; versión documentada 3.3.1.
+- RetailFlow Backend: API de inventario con movimientos de stock, validación y bloqueo ante salidas simultáneas; repositorio privado; sin despliegue afirmado.
+- RentFlow Control: gestión de alquileres en desarrollo con Django y PostgreSQL, con contratos, cargos de renta y cobros, y sin interfaz de negocio; repositorio privado; sin despliegue.
 - Separador de Nóminas
 - E.S. Aguaderas
 - Automatizaciones con inteligencia artificial
 - Proyectos corporativos WordPress
 
-En proyectos privados se usarán casos de estudio públicos, capturas anonimizadas y documentación autorizada por el propietario.
+En proyectos privados se usarán casos de estudio públicos, capturas anonimizadas y documentación autorizada por el propietario. La portada no reutiliza capturas privadas ni el SVG del caso de estudio.
 
 ### F06 — Contacto y agradecimiento
 

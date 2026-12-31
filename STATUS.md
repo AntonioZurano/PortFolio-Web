@@ -8,9 +8,10 @@
 - Rama de trabajo: `feature/portfolio-v1.1.0`
 - Commit base: `d6c19c77f5fd4189f266e470c7eccf930dd18e36`
 - SHA de persistencia de F01, aprobado: `eee0eca4cd61fab6a9d3f8bce5d3e862b16ef06b`
+- SHA de persistencia de F02.1, aprobado: `7326986aff50840e318d850b4765f3fdcb1fb313`
 - Sitio público: https://dev.antoniozurano.com
 
-El SHA aprobado expresamente por el propietario tiene prioridad cuando es posterior al SHA histórico de este archivo. El SHA del commit de F02.1 se verifica después del push y no se registra dentro de ese mismo commit.
+El SHA aprobado expresamente por el propietario tiene prioridad cuando es posterior al SHA histórico de este archivo. El SHA del commit de F02.2 se verifica después del push y no se registra dentro de ese mismo commit.
 
 ## Fases
 
@@ -19,10 +20,10 @@ El SHA aprobado expresamente por el propietario tiene prioridad cuando es poster
 | F00 | Auditoría inicial | Completada |
 | F01 | Documentación y metodología | Completada y persistida |
 | F01.1 | Persistencia documental | Completada y verificada |
-| F02.1 | Sistema visual, navegación y temas | Implementada |
+| F02.1 | Sistema visual, navegación y temas | Completada y persistida |
 | F02.1.1 | Revisión visual previa a persistencia | Realizada |
-| F02.1.2 | Ajustes visuales y persistencia | Ajustes realizados; persistencia autorizada |
-| F02.2 | Diseño y contenido de la portada | Pendiente de autorización |
+| F02.1.2 | Ajustes visuales y persistencia | Completada y persistida |
+| F02.2 | Diseño y contenido de la portada | Completada y persistida |
 | F02.3 | Validación visual y responsive | Pendiente |
 | F03 | Renovación de Sobre mí | Pendiente |
 | F04 | Currículum y formación | Pendiente |
@@ -33,7 +34,7 @@ El SHA aprobado expresamente por el propietario tiene prioridad cuando es poster
 | F09 | Revisión final y Pull Request | Pendiente |
 | F10 | Publicación y validación | Pendiente |
 
-F01 y F01.1 están persistidas. F02.1 queda implementada con los ajustes de F02.1.2. F02.2 no debe iniciarse sin autorización expresa.
+F01, F01.1, F02.1 y F02.2 están persistidas en `feature/portfolio-v1.1.0`. F02.3 no debe iniciarse sin autorización expresa. No hay Pull Request ni merge de esta versión.
 
 ## Decisiones confirmadas
 
@@ -64,39 +65,44 @@ Resumen operativo:
 - Plesk muestra una URL de webhook generada. La revisión de GitHub no mostró webhooks registrados. El disparador automático sigue pendiente de verificación.
 - El rollback no está documentado como procedimiento probado.
 - La fotografía personal sigue en `assets/img/default-user.jpg`.
-- El CV enlazado sigue siendo `CV/CV_Antonio_Zurano.pdf` hasta F04.
+- El CV enlazado sigue siendo `CV/CV_Antonio_Zurano.pdf` hasta F04. La portada no lo presenta como un PDF nuevo.
+- `assets/img/og-image.jpg` no existe. La portada usa de forma temporal `https://dev.antoniozurano.com/assets/img/default-user.jpg` en Open Graph, Twitter y JSON-LD. La sustitución corresponde a F07.
 
-## Limitaciones reales de F02.1
+## Limitaciones reales de F02.2
 
-- La portada sigue siendo provisional. El titular profesional, los botones y el contenido definitivo corresponden a F02.2.
-- En móvil y tablet la fotografía sigue apareciendo antes del texto. El orden definitivo corresponde a F02.2.
-- Las páginas interiores conservan textos y estructuras anteriores.
+- La portada presenta el perfil profesional. Las páginas interiores conservan textos y estructuras anteriores.
+- En móvil, por debajo de 768 px, las tres acciones de la presentación quedan en una columna, con el mismo ancho y la misma separación. Desde 768 px conservan la fila del diseño de escritorio.
+- El PDF de currículum sigue siendo el archivo provisional de julio de 2025 hasta F04.
+- RentFlow Control se presenta como gestión de alquileres en desarrollo con Django y PostgreSQL: contratos, cargos de renta y cobros. En `development`, HEAD `005286dd1910b2e2d815e1cc93c6ff306474d088`, existen esos servicios y no hay interfaz de negocio. `docs/STATUS.md` y el README de esa rama siguen desfasados respecto al merge de M06.2. La generación automática de rentas, la interfaz y el despliegue siguen pendientes. La portada no enlaza el repositorio privado ni presenta el producto como terminado.
+- CashFlow Control enlaza únicamente el caso de estudio público. La versión 3.3.1 y el despliegue en Ubuntu proceden de esa documentación, con evidencia del operador, y no de una inspección independiente del servidor. La inteligencia artificial prevista para v4.0 no se presenta como función implementada.
+- RetailFlow Backend se presenta como API de inventario con Python, FastAPI, SQLAlchemy y PostgreSQL, con movimientos de stock, validación de cantidades y fechas, y bloqueo del artículo ante salidas simultáneas. Esas reglas están documentadas en el README de `main` `8926ff78d89de07e3fa14ddfdf314bd77dd9e5f9`. El repositorio privado es más amplio que esa tarjeta y no se enlaza. No se afirma despliegue.
 - Proyectos mantiene los sitios WordPress existentes. El rediseño definitivo corresponde a F05.
 - El currículum conserva las barras de habilidades hasta F04.
 - Contacto conserva el formulario FormSubmit y el mapa hasta F06.
 - El blog permanece fuera del menú y solo recibe la compatibilidad mínima con los tokens visuales.
-- La validación de esta fase se ha hecho en Chrome headless del entorno Cloud, sin lector de pantalla y sin pruebas contra producción.
+- La validación de esta fase se ha hecho en Chrome headless del entorno Cloud, sin lector de pantalla y sin pruebas contra producción. No se ha enviado el formulario.
+- LinkedIn ha respondido con un bloqueo habitual a peticiones automatizadas. El enlace se conserva porque ya figura en el sitio; no se ha comprobado la página en un navegador con sesión.
 - No se ha publicado ni desplegado esta rama.
 
 ## Bloqueos y dependencias externas
 
-- Autorización para iniciar F02.2: pendiente.
+- Autorización para iniciar F02.3: pendiente.
 - Verificación del mecanismo real de sincronización entre GitHub y Plesk: pendiente.
 - Documentación y validación del rollback: pendiente.
 - CV actualizado: pendiente de incorporar.
-- Información y estado de los proyectos candidatos de F05: pendiente de verificar.
+- Información y estado de los proyectos candidatos restantes de F05: pendiente de verificar. La portada ya resume RentFlow Control, CashFlow Control y RetailFlow Backend con el estado comprobado en esta fase.
 - Textos profesionales definitivos de las páginas interiores: pendientes de las fases correspondientes.
 - Cifras, testimonios y clientes sin acreditar: no deben reutilizarse.
 
 ## Hallazgos de F00 todavía abiertos
 
-El sitio publicado en `main` sigue mostrando el contenido anterior a v1.1.0. En la rama de trabajo, F02.1 sustituye la navegación lateral, aplica la base visual y los temas, y corrige el desbordamiento de las etiquetas de tecnologías. Siguen pendientes el posicionamiento de la portada, los textos interiores, el CV de julio de 2025, el portfolio, las imágenes pesadas, el formulario, el mapa, el SEO y la imagen Open Graph.
+El sitio publicado en `main` sigue mostrando el contenido anterior a v1.1.0. En la rama de trabajo, F02.1 sustituye la navegación lateral, aplica la base visual y los temas, y F02.2 sustituye la portada provisional por la presentación profesional. Siguen pendientes los textos interiores, el CV de julio de 2025, el portfolio, las imágenes pesadas, el formulario, el mapa, el SEO transversal y la imagen Open Graph definitiva.
 
 ## Próximos pasos
 
-1. Esperar autorización expresa para iniciar F02.2.
+1. Esperar autorización expresa para iniciar F02.3.
 2. No fusionar en `main` ni desplegar sin una fase posterior autorizada.
-3. Mantener F02.3 pendiente hasta completar F02.2.
+3. Mantener F02.3 pendiente.
 
 ## Continuidad para un agente nuevo
 
@@ -105,4 +111,4 @@ No usar el historial de una conversación anterior como fuente principal.
 1. Leer `AGENTS.md`, este archivo, `PROJECT_PLAN.md`, `WORKFLOW.md` y `README.md`.
 2. Verificar que el remoto es `AntonioZurano/PortFolio-Web`.
 3. Verificar la rama y el SHA aprobado. Si el propietario ha aprobado un SHA posterior, ese SHA prevalece.
-4. No iniciar F02.2 sin autorización expresa.
+4. Tratar F02.2 como persistida. No iniciar F02.3 sin autorización expresa. El SHA de F02.2 se comprueba en el remoto después del push.

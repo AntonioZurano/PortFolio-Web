@@ -20,6 +20,8 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - Selector manual de tema con persistencia en `localStorage`.
 - Menú responsive con apertura y cierre accesibles, incluido el cierre con Escape.
 - Declaraciones `font-face` de Poppins para los pesos 600 y 700 usados por la tipografía de títulos.
+- Portada profesional en `index.html`, con estilos propios en `assets/css/home.css`.
+- Presentación de tecnologías principales, tres proyectos destacados, especialidades, trayectoria resumida y cierre de contacto.
 
 ### Changed
 
@@ -30,7 +32,18 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - `blog.html` carga los tokens nuevos para que el CSS compartido no deje esa página sin estilos legibles. El contenido y el menú del blog no se han rediseñado.
 - En móvil y tablet el selector de tema queda visible en la cabecera, junto al botón de menú.
 - El botón de menú muestra el icono de hamburguesa cuando está cerrado y un cierre cuando está abierto.
+- La portada deja de ser provisional: presenta a Antonio Zurano Blázquez como desarrollador Full Stack Python, con ubicación en Lorca, Murcia, e interés en oportunidades remotas.
+- En escritorio el texto de la portada queda junto a la fotografía. En móvil y tablet el texto y las acciones aparecen primero y la fotografía queda centrada.
+- El título, la descripción, Open Graph, Twitter y JSON-LD de la portada describen el contenido visible.
+- Open Graph, Twitter y JSON-LD usan temporalmente `assets/img/default-user.jpg` porque `assets/img/og-image.jpg` todavía no existe. La sustitución queda para F07.
+- El botón de descarga de la portada sigue apuntando al PDF provisional `CV/CV_Antonio_Zurano.pdf`. No se presenta como un currículum nuevo.
+- `assets/css/layout.css` retira las reglas de la portada provisional y conserva los estilos de encabezado que sigue usando `gracias.html`.
+- En pantallas de menos de 768 px, las acciones «Ver proyectos», «Descargar CV» y «Contactar» quedan en una columna, con botones del mismo ancho y separación uniforme.
+- Las tarjetas de RentFlow Control y RetailFlow Backend describen la utilidad verificada de cada proyecto y conservan la etiqueta «En desarrollo · código privado».
+- La tarjeta de CashFlow Control explica la gestión de caja y tesorería y mantiene el enlace al caso de estudio, la versión 3.3.1 y el despliegue documentado en Ubuntu.
 
 ### Fixed
 
 - Las tecnologías de cada proyecto vuelven a quedar dentro de su tarjeta, con separación respecto a la tarjeta siguiente y sin recortar descripciones.
+- La fotografía de la portada deja de adelantarse al texto en pantallas estrechas.
+- Las tarjetas privadas de la portada dejan de repetir la ausencia de despliegue y de repositorio público como descripción principal.

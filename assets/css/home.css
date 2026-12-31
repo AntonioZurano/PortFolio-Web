@@ -1,0 +1,218 @@
+/* Homepage presentation for F02.2. Shared chrome stays in layout.css. */
+
+.home {
+    display: grid;
+    gap: var(--space-7);
+}
+
+.home-hero {
+    display: grid;
+    gap: var(--space-6);
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.home-hero__copy {
+    min-width: 0;
+}
+
+.home-kicker,
+.home-status,
+.home-meta {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+
+.home-hero h1 {
+    margin: var(--space-2) 0 var(--space-3);
+    font-size: var(--text-3xl);
+}
+
+.home-role {
+    margin: 0 0 var(--space-3);
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 600;
+}
+
+.home-hero p,
+.home-section p,
+.home-card p {
+    margin: 0 0 var(--space-4);
+    max-width: 42rem;
+}
+
+.home-hero p:last-of-type {
+    margin-bottom: var(--space-5);
+}
+
+.home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.home-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-card);
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.home-button--primary {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.home-button:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+    .home-hero .home-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-3);
+    }
+
+    .home-hero .home-button {
+        width: 100%;
+    }
+}
+
+.home-hero__photo {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    width: 100%;
+}
+
+.home-hero__photo img {
+    width: min(100%, 14rem);
+    height: auto;
+    aspect-ratio: 726 / 894;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    background: var(--color-card);
+}
+
+.home-section {
+    min-width: 0;
+}
+
+.home-section h2 {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-2xl);
+}
+
+.home-grid,
+.home-projects,
+.home-specialties {
+    display: grid;
+    gap: var(--space-4);
+}
+
+.home-card {
+    min-width: 0;
+    padding: var(--space-5);
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.home-card h3 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-lg);
+}
+
+.home-card p:last-child {
+    margin-bottom: 0;
+}
+
+.home-status {
+    display: inline-flex;
+    margin-bottom: var(--space-3);
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius-pill);
+    color: var(--color-text);
+    background: var(--color-surface);
+}
+
+.home-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.home-tags li {
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-card);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+}
+
+.home-card a,
+.home-section a {
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+.home-close {
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+@media (min-width: 768px) {
+    .home-hero__photo img {
+        width: min(100%, 16rem);
+    }
+
+    .home-projects,
+    .home-specialties {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .home-hero {
+        grid-template-columns: minmax(0, 1.5fr) minmax(14rem, 18rem);
+        align-items: center;
+        gap: var(--space-7);
+    }
+
+    .home-hero__photo {
+        justify-content: flex-end;
+    }
+
+    .home-hero__photo img {
+        width: min(100%, 18rem);
+    }
+
+    .home-projects {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

@@ -130,28 +130,6 @@
     display: block;
 }
 
-.home-intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(12rem, 16rem);
-    gap: var(--space-7);
-    align-items: center;
-}
-
-.home-intro__photo {
-    margin: 0;
-    justify-self: end;
-}
-
-.home-intro__photo img {
-    width: min(100%, 16rem);
-    aspect-ratio: 726 / 894;
-    object-fit: cover;
-    object-position: center top;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--color-border);
-    background: var(--color-card);
-}
-
 .page__name {
     margin: 0 0 var(--space-3);
     font-size: var(--text-3xl);
@@ -251,15 +229,6 @@
 
     .site-nav__link {
         width: 100%;
-    }
-
-    .home-intro {
-        grid-template-columns: 1fr;
-    }
-
-    .home-intro__photo {
-        justify-self: start;
-        order: -1;
     }
 }
 
