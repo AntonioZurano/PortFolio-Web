@@ -27,6 +27,8 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - PDF aprobado `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf`, incorporado en el commit `4bc5cdb`.
 - Página Proyectos renovada, con estilos acotados en `assets/css/portfolio.css`.
 - Miniaturas WebP de Separador de Nóminas, Trofeos Zurano, Garbi Contraincendios, Correduría Tomás Periago, Carri Aluminios y Zurano y Blazquez.
+- Página de Contacto renovada, con estilos acotados en `assets/css/contact.css`.
+- Página de Agradecimiento renovada, con el mismo sistema visual.
 
 ### Changed
 
@@ -55,6 +57,9 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - El título y la descripción de Proyectos describen el contenido visible. Canonical, Open Graph y JSON-LD siguen pendientes de F07.
 - Inicio y Currículum enlazan las fichas de RentFlow Control, CashFlow Control y RetailFlow Backend. CashFlow Control conserva el enlace al caso de estudio. El botón «Ver proyectos» de la portada sigue apuntando a `#proyectos`.
 - `STATUS.md`, `PROJECT_PLAN.md` y este archivo registran la validación visual, responsive y de teclado de F02.3. La revisión no requirió cambios de HTML, CSS ni JavaScript.
+- `contacto.html` muestra Lorca, Murcia, el teléfono como enlace `tel:` y `azurano@outlook.es` como enlace `mailto:`. El perfil visible es Desarrollador Full Stack Python.
+- El formulario de contacto asocia cada etiqueta con su campo y usa tipos válidos. El destino de FormSubmit sigue siendo `azubla75@gmail.com` y `_cc` pasa a `azurano@outlook.es`.
+- `gracias.html` usa el título «Mensaje enviado» y el texto «Gracias por tu mensaje. Te responderé en cuanto pueda.»
 
 ### Fixed
 
@@ -64,3 +69,4 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - Sobre mí deja de publicar reseñas, logos de clientes, contadores y el bloque comentado de precios sin acreditar.
 - Currículum deja de mezclar formación con experiencia, de usar barras y porcentajes de habilidades y de publicar identificadores de certificado sin verificar. El HTML cierra su estructura.
 - Proyectos deja de publicar Esther Moreno Psicología, de atribuir SEO o PHP a medida sin evidencia y de usar las capturas PNG de varios megabytes.
+- Contacto deja de mostrar el hueco del mapa, las etiquetas sin asociar, `type="name"` y el correo `info@antoniozurano.com`.

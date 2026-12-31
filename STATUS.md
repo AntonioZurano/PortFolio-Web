@@ -28,15 +28,15 @@ El SHA aprobado expresamente por el propietario tiene prioridad cuando es poster
 | F03 | Renovación de Sobre mí | Completada y persistida |
 | F04 | Currículum y formación | Completada y persistida |
 | F05 | Portfolio de proyectos | Completada y persistida |
-| F06 | Contacto y agradecimiento | Pendiente |
+| F06 | Contacto y agradecimiento | Completada y persistida |
 | F07 | SEO, accesibilidad y responsive | Pendiente |
 | F08 | Pruebas automatizadas y CI | Pendiente |
 | F09 | Revisión final y Pull Request | Pendiente |
 | F10 | Publicación y validación | Pendiente |
 
-F01, F01.1, F02.1, F02.2, F02.3, F03, F04 y F05 están persistidas en `feature/portfolio-v1.1.0`. F02.3, F03, F04 y F05 quedan pendientes de revisión del propietario. No hay Pull Request ni merge de esta versión.
+F01, F01.1, F02.1, F02.2, F02.3, F03, F04, F05 y F06 están persistidas en `feature/portfolio-v1.1.0`. F02.3, F03, F04, F05 y F06 quedan pendientes de revisión del propietario. No hay Pull Request ni merge de esta versión.
 
-El SHA del commit de F02.3 se verifica después del push y no se registra dentro de ese mismo commit. El commit `4bc5cdb26e443c1d999c1aeaa05ea31c98645c2f` añadió el PDF aprobado `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf` y forma parte de esta rama.
+El SHA del commit de F06 se verifica después del push y no se registra dentro de ese mismo commit. El commit `4bc5cdb26e443c1d999c1aeaa05ea31c98645c2f` añadió el PDF aprobado `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf` y forma parte de esta rama.
 
 ## Decisiones confirmadas
 
@@ -72,7 +72,7 @@ Resumen operativo:
 
 ## Limitaciones reales de F02.2
 
-- La portada presenta el perfil profesional. Sobre mí ya recoge la trayectoria, el trabajo actual y las especialidades. El currículum se renovó en F04. Proyectos se renovó en F05. Contacto conserva textos y estructuras anteriores.
+- La portada presenta el perfil profesional. Sobre mí ya recoge la trayectoria, el trabajo actual y las especialidades. El currículum se renovó en F04. Proyectos se renovó en F05. Contacto se renovó en F06.
 - En móvil, por debajo de 768 px, las tres acciones de la presentación quedan en una columna, con el mismo ancho y la misma separación. Desde 768 px conservan la fila del diseño de escritorio.
 - El PDF de julio de 2025 quedó sustituido en F04. La ruta pública de descarga no cambia.
 - RentFlow Control se presenta en la portada como gestión de alquileres en desarrollo con Django y PostgreSQL: contratos, cargos de renta y cobros. En F05, `development` está en `1cc9997adc7f456f3e46984a20dcb3ba485ad47d` e incluye también generación de rentas a demanda. Sigue sin interfaz de negocio y sin despliegue. La portada no enlaza el repositorio privado ni presenta el producto como terminado.
@@ -80,7 +80,7 @@ Resumen operativo:
 - RetailFlow Backend se presenta como API de inventario con Python, FastAPI, SQLAlchemy y PostgreSQL, con movimientos de stock, validación de cantidades y fechas, y bloqueo del artículo ante salidas simultáneas. Esas reglas están documentadas en el README de `main` `8926ff78d89de07e3fa14ddfdf314bd77dd9e5f9`. El repositorio privado es más amplio que esa tarjeta y no se enlaza. No se afirma despliegue.
 - Proyectos presenta primero los proyectos de software y, como categoría secundaria, los trabajos web confirmados.
 - El currículum ya no usa barras ni porcentajes de habilidades.
-- Contacto conserva el formulario FormSubmit y el mapa hasta F06.
+- Contacto mantiene FormSubmit de forma provisional. F06 retira el mapa y renueva el formulario.
 - El blog permanece fuera del menú y solo recibe la compatibilidad mínima con los tokens visuales.
 - La validación de esta fase se ha hecho en Chrome headless del entorno Cloud, sin lector de pantalla y sin pruebas contra producción. No se ha enviado el formulario.
 - LinkedIn ha respondido con un bloqueo habitual a peticiones automatizadas. El enlace se conserva porque ya figura en el sitio; no se ha comprobado la página en un navegador con sesión.
@@ -100,18 +100,18 @@ Resumen operativo:
 
 - Verificación del mecanismo real de sincronización entre GitHub y Plesk: pendiente.
 - Documentación y validación del rollback: pendiente.
-- Textos profesionales de contacto: pendientes de F06.
+- Prueba controlada de entrega del formulario desde la web publicada: pendiente.
 - Cifras, testimonios y clientes sin acreditar: no deben reutilizarse.
 
 ## Hallazgos de F00 todavía abiertos
 
-El sitio publicado en `main` sigue mostrando el contenido anterior a v1.1.0. En la rama de trabajo, F02.1 sustituye la navegación lateral, aplica la base visual y los temas, F02.2 sustituye la portada provisional por la presentación profesional, F02.3 revisa ese sistema visual, F03 renueva Sobre mí, F04 renueva Currículum y el PDF descargable, y F05 renueva Proyectos. Siguen pendientes el formulario, el mapa, el SEO transversal y la imagen Open Graph definitiva. Las miniaturas nuevas de Proyectos están en WebP. Los PNG anteriores de varios megabytes se conservan y ya no se usan en `portafolio.html`.
+El sitio publicado en `main` sigue mostrando el contenido anterior a v1.1.0. En la rama de trabajo, F02.1 sustituye la navegación lateral, aplica la base visual y los temas, F02.2 sustituye la portada provisional por la presentación profesional, F02.3 revisa ese sistema visual, F03 renueva Sobre mí, F04 renueva Currículum y el PDF descargable, F05 renueva Proyectos y F06 renueva Contacto y Agradecimiento. Siguen pendientes el SEO transversal y la imagen Open Graph definitiva. Las miniaturas nuevas de Proyectos están en WebP. Los PNG anteriores de varios megabytes se conservan y ya no se usan en `portafolio.html`.
 
 ## Próximos pasos
 
-1. Esperar la revisión del propietario de F02.3 y las decisiones de correo y formulario antes de implementar F06.
+1. Esperar la revisión del propietario de F06.
 2. No fusionar en `main` ni desplegar sin una fase posterior autorizada.
-3. Mantener F06 pendiente de autorización de implementación.
+3. Mantener F07 pendiente. No declarar verificada la entrega del formulario hasta una prueba controlada desde la web publicada.
 
 ## Continuidad para un agente nuevo
 
@@ -120,12 +120,12 @@ No usar el historial de una conversación anterior como fuente principal.
 1. Leer `AGENTS.md`, este archivo, `PROJECT_PLAN.md`, `WORKFLOW.md` y `README.md`.
 2. Verificar que el remoto es `AntonioZurano/PortFolio-Web`.
 3. Verificar la rama y el SHA aprobado. Si el propietario ha aprobado un SHA posterior, ese SHA prevalece.
-4. Tratar F02.2, F02.3, F03, F04 y F05 como persistidas. El SHA de F02.3 se comprueba en el remoto después del push. F02.3, F03, F04 y F05 siguen pendientes de revisión del propietario. No implementar F06 sin autorización expresa y sin las decisiones de correo y formulario.
+4. Tratar F02.2, F02.3, F03, F04, F05 y F06 como persistidas. El SHA de F06 se comprueba en el remoto después del push. F02.3, F03, F04, F05 y F06 siguen pendientes de revisión del propietario. No iniciar F07 sin autorización expresa.
 
 ## Limitaciones reales de F04
 
 - Currículum resume el CV aprobado y ofrece el PDF completo para descargar. No reproduce las dos páginas del PDF.
-- El correo profesional `azurano@outlook.es` aparece en Currículum. `contacto.html` conserva `info@antoniozurano.com` hasta F06.
+- El correo profesional `azurano@outlook.es` aparece en Currículum. Desde F06 también es el correo visible de Contacto.
 - RentFlow Control y RetailFlow Backend se identifican como proyectos en desarrollo y de código privado. No se enlazan sus repositorios. RetailFlow no presenta NiceGUI.
 - El proyecto de extractos financieros se describe según el CV aprobado. Currículum no le atribuye publicación ni un despliegue verificado aparte.
 - CashFlow Control enlaza únicamente el caso de estudio público.
@@ -148,7 +148,7 @@ No usar el historial de una conversación anterior como fuente principal.
 - Canonical, Open Graph y JSON-LD de Proyectos quedan para F07.
 - La validación de esta fase se ha hecho en local, en ambos temas y en las resoluciones pedidas, sin lector de pantalla y sin pruebas contra producción.
 - LinkedIn ha respondido con el bloqueo habitual a peticiones automatizadas. El enlace del pie se conserva.
-- Esta fase no incluía F02.3 ni F06. F02.3 queda registrada más abajo. F06 sigue pendiente.
+- Esta fase no incluía F02.3 ni F06. Esas fases quedan registradas más abajo.
 
 ## Limitaciones reales de F02.3
 
@@ -162,3 +162,14 @@ No usar el historial de una conversación anterior como fuente principal.
 - No había axe, Lighthouse ni pa11y en el entorno. No se ha usado lector de pantalla.
 - Los enlaces y recursos locales de las páginas revisadas responden. LinkedIn respondió HTTP 999 a la petición automatizada. No se ha comprobado producción ni se ha enviado el formulario.
 - La revisión se ha hecho en local. No se ha publicado ni desplegado esta rama.
+
+## Limitaciones reales de F06
+
+- Contacto muestra Lorca, Murcia, sin la dirección de calle del antiguo script del mapa. El mapa, el loader y el hueco vacío quedan retirados de la página.
+- El correo visible es `azurano@outlook.es`. El destino de FormSubmit sigue siendo `azubla75@gmail.com`. La copia `_cc` es `azurano@outlook.es`.
+- Se mantienen `_captcha=true`, la autorespuesta «Gracias por contactar conmigo. En breve me pondré en contacto contigo.» y `_next` hacia `https://dev.antoniozurano.com/gracias.html`.
+- `map.js`, `alert.js` y `loader.css` no se enlazan. `map.js` conserva el embed antiguo y queda para una limpieza posterior.
+- La validación local no envió el formulario. No se ha comprobado la recepción en Gmail, la copia en Outlook, el captcha ni la redirección real. Esa prueba requiere un envío controlado desde la web publicada.
+- Canonical, Open Graph y JSON-LD de Contacto y Agradecimiento quedan para F07.
+- La revisión se ha hecho en local, en ambos temas y en las resoluciones pedidas, sin lector de pantalla y sin pruebas contra producción.
+- No se ha publicado ni desplegado esta rama.

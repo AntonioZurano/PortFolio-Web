@@ -206,7 +206,8 @@ En proyectos privados se usarán casos de estudio públicos, capturas anonimizad
 - Criterios de aceptación: el mapa de Google Maps queda retirado; las etiquetas quedan asociadas a los campos; el tipo del campo nombre es válido; `gracias.html` es coherente con el resto del sitio; las pruebas no envían mensajes reales.
 - Dependencias: F05.
 - Validaciones: revisión del formulario sin envío real y navegación hasta la página de agradecimiento mediante acceso directo.
-- Estado: pendiente.
+- Realizado: `contacto.html` muestra Lorca, Murcia, el interés en oportunidades remotas, el teléfono `+34 617 414 350` como enlace `tel:`, el correo `azurano@outlook.es` como enlace `mailto:` y el perfil Desarrollador Full Stack Python. El mapa, el loader y el hueco vacío quedan retirados. El formulario usa etiquetas visibles asociadas a los campos, `type="text"` en nombre y asunto, `type="email"` en el correo y los cuatro campos obligatorios. La acción sigue siendo `https://formsubmit.co/azubla75@gmail.com`. `_cc` pasa a `azurano@outlook.es`. Se mantienen `_captcha`, `_autoresponse` y `_next`. `gracias.html` tiene un único `h1` «Mensaje enviado», el texto aprobado y el enlace «Volver al inicio», y se abre de forma directa. Los estilos nuevos están en `assets/css/contact.css`. `map.js`, `alert.js` y `loader.css` siguen en el repositorio y no se enlazan. Canonical, Open Graph y JSON-LD siguen en F07.
+- Estado: completada y persistida. El SHA se verifica después del push y no se registra en este mismo cambio. Queda pendiente la revisión del propietario. La entrega real del formulario no se ha verificado.
 
 ### F07 — SEO, accesibilidad y responsive
 

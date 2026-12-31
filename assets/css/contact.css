@@ -1,0 +1,129 @@
+/* Contact and thank-you pages for v1.1.0. */
+
+.content__contact .contact__title,
+.content__thanks .thanks__title {
+    margin: 0;
+    font-size: var(--text-2xl);
+}
+
+.contact__lead,
+.thanks__text {
+    max-width: 40rem;
+    margin: var(--space-4) 0 0;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+}
+
+.contact__layout {
+    display: grid;
+    grid-template-columns: minmax(16rem, 0.9fr) minmax(0, 1.3fr);
+    gap: var(--space-6);
+    align-items: start;
+    margin-top: var(--space-6);
+}
+
+.contact__details,
+.contact__form-panel {
+    min-width: 0;
+    padding: var(--space-5);
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.contact__details h2,
+.contact__form-panel h2 {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-xl);
+}
+
+.contact__facts {
+    margin: 0;
+}
+
+.contact__fact + .contact__fact {
+    margin-top: var(--space-4);
+}
+
+.contact__fact dt {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.contact__fact dd {
+    margin: var(--space-1) 0 0;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.contact__fact a {
+    color: var(--color-accent);
+}
+
+.contact__form {
+    display: grid;
+    gap: var(--space-4);
+}
+
+.contact__field {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+.contact__field label {
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+.contact__field input,
+.contact__field textarea {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-background);
+    color: var(--color-text);
+    font: inherit;
+}
+
+.contact__field textarea {
+    min-height: 10rem;
+    resize: vertical;
+}
+
+.contact__submit,
+.thanks__back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    min-height: 2.75rem;
+    padding: 0.7rem 1.2rem;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-pill);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.thanks__back {
+    margin-top: var(--space-5);
+}
+
+@media (max-width: 900px) {
+    .contact__layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .contact__submit,
+    .thanks__back {
+        width: 100%;
+    }
+}

@@ -3,11 +3,11 @@
 
 <head>
 <meta charset="UTF-8">
-    <title>Portfolio Antonio Zurano</title>
+    <title>Contacto | Antonio Zurano Blázquez</title>
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
-        content="Esta es una página web personal donde comparto mi portafolio de proyectos, mi experiencia laboral y mis habilidades en desarrollo web.">
+        content="Contacto profesional de Antonio Zurano Blázquez, desarrollador Full Stack Python.">
 <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -36,9 +36,9 @@
     <link rel="manifest" href="/manifest.json">
 
     <!-- Microsoft Tiles -->
-    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileColor" content="#04B4E0">
     <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#04B4E0">
 
     <script src="assets/js/theme.js"></script>
     <link rel="preload" href="assets/fonts/poppins/Poppins-Regular.ttf" as="font" type="font/ttf" crossorigin>
@@ -49,6 +49,7 @@
     <link rel="stylesheet" href="assets/css/base.css">
     <link rel="stylesheet" href="assets/css/layout.css">
     <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/contact.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
     <link rel="stylesheet" href="assets/css/scroll.css">
     <link rel="stylesheet" href="assets/css/font-optimization.css">
@@ -84,104 +85,68 @@
 
         <main id="contenido" class="site-main">
             <div class="page-panel">
-<section class="content__page content__contact">
-                <!-- ESTE CONTENIDO CAMBIA EN CADA PAGINA DEL SITIO WEB -->
+                <section class="content__page content__contact">
+                    <header class="contact__header">
+                        <h1 class="contact__title">Contacto</h1>
+                        <p class="contact__lead">Para una oportunidad profesional o una colaboración, puedes escribirme con el formulario.</p>
+                    </header>
 
+                    <div class="contact__layout">
+                        <section class="contact__details" aria-labelledby="datos-contacto">
+                            <h2 id="datos-contacto">Datos de contacto</h2>
+                            <dl class="contact__facts">
+                                <div class="contact__fact">
+                                    <dt>Ubicación</dt>
+                                    <dd>Lorca, Murcia</dd>
+                                </div>
+                                <div class="contact__fact">
+                                    <dt>Disponibilidad</dt>
+                                    <dd>Interés en oportunidades remotas</dd>
+                                </div>
+                                <div class="contact__fact">
+                                    <dt>Teléfono</dt>
+                                    <dd><a href="tel:+34617414350">+34 617 414 350</a></dd>
+                                </div>
+                                <div class="contact__fact">
+                                    <dt>Correo</dt>
+                                    <dd><a href="mailto:azurano@outlook.es">azurano@outlook.es</a></dd>
+                                </div>
+                                <div class="contact__fact">
+                                    <dt>Perfil</dt>
+                                    <dd>Desarrollador Full Stack Python</dd>
+                                </div>
+                            </dl>
+                        </section>
 
-                <header class="contact__header">
-                    <h1 class="contact__title">Contacto</h1>
-                </header>
-
-                <div class="contact__container">
-
-                    <section class="contact__info">
-
-                        <div class="contact__data">
-                            <i class="contact__icon fa-solid fa-location-dot"></i>
-                            <h2 class="contact__subtitle">Murcia</h2>
-                        </div>
-
-                        <div class="contact__data">
-                            <i class="contact__icon fa-solid fa-phone"></i>
-                            <h2 class="contact__subtitle">+34 617 414 350</h2>
-                        </div>
-
-                        <div class="contact__data">
-                            <i class="contact__icon fa-solid fa-envelope"></i>
-                            <h2 class="contact__subtitle">info@antoniozurano.com</h2>
-                        </div>
-
-                        <div class="contact__data">
-                            <i class="contact__icon fa-solid fa-circle-check"></i>
-                            <h2 class="contact__subtitle">Desarrollador Web Freelance</h2>
-                        </div>
-
-                    </section>
-
-                    <section class="contact__form-box">
-
-                        <div class="contact__map" id="load-iframe-map">
-                            <span class="loader"></span>
-                        </div>
-
-                        <header class="contact__form-header">
-                            <h3 class="form-header__title"> ¿Como puedo <span class="title__color">Ayudarte?</span></h3>
-                        </header>
-
-                        
-                        <form action="https://formsubmit.co/azubla75@gmail.com" method="POST" class="contact__form">
-                            <div class="form__container">
-
-                                <section class="form__left">
-
-                                    <div class="form__group">
-                                        <input type="name" class="form__input" name="name" placeholder="Nombre"
-                                            required>
-                                        <label for="name" class="form__label">Nombre</label>
-                                    </div>
-
-                                    <div class="form__group">
-                                        <input type="email" class="form__input" name="email" placeholder="Email"
-                                            required>
-                                        <label for="email" class="form__label">Email</label>
-                                    </div>
-
-                                    <div class="form__group">
-                                        <input type="text" class="form__input" name="subject" placeholder="Asunto"
-                                            required>
-                                        <label for="subject" class="form__label">Asunto</label>
-                                    </div>
-
-
-                                </section>
-
-                                <section class="form__right">
-
-                                    <div class="form__group form__group--textarea">
-                                        <textarea class="form__input form__input--textarea" name="message"
-                                            placeholder="Mensaje" required></textarea>
-                                        <label for="message" class="form__label" name="message">Mensaje</label>
-                                    </div>
-
-                                </section>
-
-                            </div>
-
-                            <input type="submit" class="form__button" value="Enviar mensaje">
-                            <!-- FormSubmit.co -->
-                            <input type="hidden" name="_subject" value="Nuevo mensaje de contacto" />
-                            <input type="hidden" name="_next" value="https://dev.antoniozurano.com/gracias.html" />
-                            <input type="hidden" name="_captcha" value="true" />
-                            <input type="hidden" name="_cc" value="info@antoniozurano.com">
-                            <input type="hidden" name="_autoresponse" value="Gracias por contactar conmigo. En breve me pondré en contacto contigo." />
-                                        
-                        </form>
-
-                    </section>
-
-                </div>
-
-            </section>
+                        <section class="contact__form-panel" aria-labelledby="formulario-contacto">
+                            <h2 id="formulario-contacto">¿Cómo puedo ayudarte?</h2>
+                            <form class="contact__form" action="https://formsubmit.co/azubla75@gmail.com" method="POST">
+                                <div class="contact__field">
+                                    <label for="contact-name">Nombre</label>
+                                    <input id="contact-name" name="name" type="text" autocomplete="name" required>
+                                </div>
+                                <div class="contact__field">
+                                    <label for="contact-email">Correo electrónico</label>
+                                    <input id="contact-email" name="email" type="email" autocomplete="email" required>
+                                </div>
+                                <div class="contact__field">
+                                    <label for="contact-subject">Asunto</label>
+                                    <input id="contact-subject" name="subject" type="text" required>
+                                </div>
+                                <div class="contact__field">
+                                    <label for="contact-message">Mensaje</label>
+                                    <textarea id="contact-message" name="message" required></textarea>
+                                </div>
+                                <button class="contact__submit" type="submit">Enviar mensaje</button>
+                                <input type="hidden" name="_subject" value="Nuevo mensaje de contacto">
+                                <input type="hidden" name="_next" value="https://dev.antoniozurano.com/gracias.html">
+                                <input type="hidden" name="_captcha" value="true">
+                                <input type="hidden" name="_cc" value="azurano@outlook.es">
+                                <input type="hidden" name="_autoresponse" value="Gracias por contactar conmigo. En breve me pondré en contacto contigo.">
+                            </form>
+                        </section>
+                    </div>
+                </section>
             </div>
         </main>
 
