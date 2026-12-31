@@ -27,16 +27,16 @@ El SHA aprobado expresamente por el propietario tiene prioridad cuando es poster
 | F02.3 | Validación visual y responsive | Pendiente |
 | F03 | Renovación de Sobre mí | Completada y persistida |
 | F04 | Currículum y formación | Completada y persistida |
-| F05 | Portfolio de proyectos | Pendiente |
+| F05 | Portfolio de proyectos | Completada y persistida |
 | F06 | Contacto y agradecimiento | Pendiente |
 | F07 | SEO, accesibilidad y responsive | Pendiente |
 | F08 | Pruebas automatizadas y CI | Pendiente |
 | F09 | Revisión final y Pull Request | Pendiente |
 | F10 | Publicación y validación | Pendiente |
 
-F01, F01.1, F02.1, F02.2, F03 y F04 están persistidas en `feature/portfolio-v1.1.0`. F02.3 no debe iniciarse sin autorización expresa. F03 y F04 quedan pendientes de revisión del propietario. No hay Pull Request ni merge de esta versión.
+F01, F01.1, F02.1, F02.2, F03, F04 y F05 están persistidas en `feature/portfolio-v1.1.0`. F02.3 no debe iniciarse sin autorización expresa. F03, F04 y F05 quedan pendientes de revisión del propietario. No hay Pull Request ni merge de esta versión.
 
-El SHA del commit de F04 se verifica después del push y no se registra dentro de ese mismo commit. El commit `4bc5cdb26e443c1d999c1aeaa05ea31c98645c2f` añadió el PDF aprobado `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf` y forma parte de esta rama.
+El SHA del commit de F05 se verifica después del push y no se registra dentro de ese mismo commit. El commit `4bc5cdb26e443c1d999c1aeaa05ea31c98645c2f` añadió el PDF aprobado `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf` y forma parte de esta rama.
 
 ## Decisiones confirmadas
 
@@ -72,13 +72,13 @@ Resumen operativo:
 
 ## Limitaciones reales de F02.2
 
-- La portada presenta el perfil profesional. Sobre mí ya recoge la trayectoria, el trabajo actual y las especialidades. El currículum se renovó en F04. Proyectos y contacto conservan textos y estructuras anteriores.
+- La portada presenta el perfil profesional. Sobre mí ya recoge la trayectoria, el trabajo actual y las especialidades. El currículum se renovó en F04. Proyectos se renovó en F05. Contacto conserva textos y estructuras anteriores.
 - En móvil, por debajo de 768 px, las tres acciones de la presentación quedan en una columna, con el mismo ancho y la misma separación. Desde 768 px conservan la fila del diseño de escritorio.
 - El PDF de julio de 2025 quedó sustituido en F04. La ruta pública de descarga no cambia.
-- RentFlow Control se presenta como gestión de alquileres en desarrollo con Django y PostgreSQL: contratos, cargos de renta y cobros. En `development`, HEAD `005286dd1910b2e2d815e1cc93c6ff306474d088`, existen esos servicios y no hay interfaz de negocio. `docs/STATUS.md` y el README de esa rama siguen desfasados respecto al merge de M06.2. La generación automática de rentas, la interfaz y el despliegue siguen pendientes. La portada no enlaza el repositorio privado ni presenta el producto como terminado.
+- RentFlow Control se presenta en la portada como gestión de alquileres en desarrollo con Django y PostgreSQL: contratos, cargos de renta y cobros. En F05, `development` está en `1cc9997adc7f456f3e46984a20dcb3ba485ad47d` e incluye también generación de rentas a demanda. Sigue sin interfaz de negocio y sin despliegue. La portada no enlaza el repositorio privado ni presenta el producto como terminado.
 - CashFlow Control enlaza únicamente el caso de estudio público. La versión 3.3.1 y el despliegue en Ubuntu proceden de esa documentación, con evidencia del operador, y no de una inspección independiente del servidor. La inteligencia artificial prevista para v4.0 no se presenta como función implementada.
 - RetailFlow Backend se presenta como API de inventario con Python, FastAPI, SQLAlchemy y PostgreSQL, con movimientos de stock, validación de cantidades y fechas, y bloqueo del artículo ante salidas simultáneas. Esas reglas están documentadas en el README de `main` `8926ff78d89de07e3fa14ddfdf314bd77dd9e5f9`. El repositorio privado es más amplio que esa tarjeta y no se enlaza. No se afirma despliegue.
-- Proyectos mantiene los sitios WordPress existentes. El rediseño definitivo corresponde a F05.
+- Proyectos presenta primero los proyectos de software y, como categoría secundaria, los trabajos web confirmados.
 - El currículum ya no usa barras ni porcentajes de habilidades.
 - Contacto conserva el formulario FormSubmit y el mapa hasta F06.
 - El blog permanece fuera del menú y solo recibe la compatibilidad mínima con los tokens visuales.
@@ -101,13 +101,12 @@ Resumen operativo:
 - Autorización para iniciar F02.3: pendiente.
 - Verificación del mecanismo real de sincronización entre GitHub y Plesk: pendiente.
 - Documentación y validación del rollback: pendiente.
-- Información y estado de los proyectos candidatos restantes de F05: pendiente de verificar. La portada ya resume RentFlow Control, CashFlow Control y RetailFlow Backend con el estado comprobado en esta fase.
-- Textos profesionales de proyectos y contacto: pendientes de las fases correspondientes.
+- Textos profesionales de contacto: pendientes de F06.
 - Cifras, testimonios y clientes sin acreditar: no deben reutilizarse.
 
 ## Hallazgos de F00 todavía abiertos
 
-El sitio publicado en `main` sigue mostrando el contenido anterior a v1.1.0. En la rama de trabajo, F02.1 sustituye la navegación lateral, aplica la base visual y los temas, F02.2 sustituye la portada provisional por la presentación profesional, F03 renueva Sobre mí y F04 renueva Currículum y el PDF descargable. Siguen pendientes el portfolio, las imágenes pesadas, el formulario, el mapa, el SEO transversal y la imagen Open Graph definitiva.
+El sitio publicado en `main` sigue mostrando el contenido anterior a v1.1.0. En la rama de trabajo, F02.1 sustituye la navegación lateral, aplica la base visual y los temas, F02.2 sustituye la portada provisional por la presentación profesional, F03 renueva Sobre mí, F04 renueva Currículum y el PDF descargable, y F05 renueva Proyectos. Siguen pendientes el formulario, el mapa, el SEO transversal y la imagen Open Graph definitiva. Las miniaturas nuevas de Proyectos están en WebP. Los PNG anteriores de varios megabytes se conservan y ya no se usan en `portafolio.html`.
 
 ## Próximos pasos
 
@@ -122,7 +121,7 @@ No usar el historial de una conversación anterior como fuente principal.
 1. Leer `AGENTS.md`, este archivo, `PROJECT_PLAN.md`, `WORKFLOW.md` y `README.md`.
 2. Verificar que el remoto es `AntonioZurano/PortFolio-Web`.
 3. Verificar la rama y el SHA aprobado. Si el propietario ha aprobado un SHA posterior, ese SHA prevalece.
-4. Tratar F02.2, F03 y F04 como persistidas. No iniciar F02.3 sin autorización expresa. El SHA de F04 se comprueba en el remoto después del push. F03 y F04 siguen pendientes de revisión del propietario.
+4. Tratar F02.2, F03, F04 y F05 como persistidas. No iniciar F02.3 sin autorización expresa. El SHA de F05 se comprueba en el remoto después del push. F03, F04 y F05 siguen pendientes de revisión del propietario.
 
 ## Limitaciones reales de F04
 
@@ -131,8 +130,23 @@ No usar el historial de una conversación anterior como fuente principal.
 - RentFlow Control y RetailFlow Backend se identifican como proyectos en desarrollo y de código privado. No se enlazan sus repositorios. RetailFlow no presenta NiceGUI.
 - El proyecto de extractos financieros se describe según el CV aprobado. Currículum no le atribuye publicación ni un despliegue verificado aparte.
 - CashFlow Control enlaza únicamente el caso de estudio público.
-- `portafolio.html` conserva los proyectos anteriores hasta F05. Currículum no enlaza esa página desde las fichas de proyecto.
+- En F04, `portafolio.html` conservaba los proyectos anteriores y Currículum no enlazaba esa página desde las fichas de proyecto. F05 renueva Proyectos y añade esos enlaces.
 - Canonical, Open Graph y JSON-LD de Currículum quedan para F07.
 - Los PDF históricos `CV Antonio Zurano_1.pdf` y `CV_Antonio_Zurano_2.pdf` se conservan y no están enlazados.
 - La validación de esta fase se ha hecho en local, en ambos temas y en las resoluciones pedidas, sin lector de pantalla y sin pruebas contra producción.
 - F02.3 sigue pendiente y no forma parte de esta fase.
+
+## Limitaciones reales de F05
+
+- Proyectos publica cuatro fichas de software y cinco trabajos web. Esther Moreno Psicología queda fuera porque el propietario confirma que esa web ya no está en funcionamiento. También quedan fuera el procesamiento de extractos financieros, E.S. Aguaderas y las automatizaciones sin caso público comprobado.
+- CashFlow Control enlaza únicamente el caso de estudio público. La versión 3.3.1 y el despliegue en Ubuntu proceden de esa documentación, con evidencia del operador. La inteligencia artificial prevista para v4.0 no se presenta como función implementada.
+- RentFlow Control se describe con Django 5.2 y PostgreSQL. En `development`, HEAD `1cc9997adc7f456f3e46984a20dcb3ba485ad47d`, existen contratos, cargos de renta, cobros y generación de rentas a demanda, sin interfaz de negocio y sin despliegue. `docs/STATUS.md` de esa rama sigue desfasado respecto a ese merge. La ficha no enlaza el repositorio privado.
+- RetailFlow Backend describe la API y los movimientos de inventario verificados. No presenta NiceGUI como función terminada, no afirma despliegue y no enlaza el repositorio privado.
+- Separador de Nóminas se describe según el repositorio público, versión 2.5.0, y enlaza ese repositorio. La miniatura reutiliza la captura pública de la pantalla principal, sin datos de nóminas.
+- Los cuatro trabajos WordPress se describen con el alcance confirmado por el propietario: desarrollo desde el inicio hasta la puesta en producción en su VPS, y mantenimiento actual de PHP, WordPress y plugins. WooCommerce solo se menciona en Trofeos Zurano y Correduría Tomás Periago, donde el sitio público lo muestra. No se publican versiones de WordPress, PHP o plugins, ni se atribuye SEO o desarrollo PHP a medida.
+- Zurano y Blazquez usa la forma pública de la marca, sin tilde. La ficha enlaza `https://zuranoyblazquez.com/` y el caso de estudio público. No enlaza el repositorio privado del código.
+- Inicio y Currículum enlazan las fichas de RentFlow Control, CashFlow Control y RetailFlow Backend. CashFlow conserva el enlace al caso de estudio. El botón «Ver proyectos» de la portada sigue apuntando a `#proyectos`. Separador de Nóminas no aparece en esas páginas, así que no se añade una ficha nueva allí.
+- Canonical, Open Graph y JSON-LD de Proyectos quedan para F07.
+- La validación de esta fase se ha hecho en local, en ambos temas y en las resoluciones pedidas, sin lector de pantalla y sin pruebas contra producción.
+- LinkedIn ha respondido con el bloqueo habitual a peticiones automatizadas. El enlace del pie se conserva.
+- F02.3 y F06 siguen pendientes y no forman parte de esta fase.

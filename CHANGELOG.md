@@ -25,6 +25,8 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - Página Sobre mí renovada, con estilos acotados en `assets/css/about.css`.
 - Página Currículum renovada, con estilos acotados en `assets/css/curriculum.css`.
 - PDF aprobado `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf`, incorporado en el commit `4bc5cdb`.
+- Página Proyectos renovada, con estilos acotados en `assets/css/portfolio.css`.
+- Miniaturas WebP de Separador de Nóminas, Trofeos Zurano, Garbi Contraincendios, Correduría Tomás Periago, Carri Aluminios y Zurano y Blazquez.
 
 ### Changed
 
@@ -49,6 +51,9 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - El título y la descripción de Sobre mí describen el contenido visible. Canonical, Open Graph y JSON-LD siguen pendientes de F07.
 - `curriculum.html` resume el CV aprobado: perfil, experiencia, competencias descriptivas, formación, certificación AZ-900, proyectos, idiomas y disponibilidad. El correo profesional visible es `azurano@outlook.es`.
 - `CV/CV_Antonio_Zurano.pdf` pasa a ser una copia exacta del PDF aprobado, y se conserva el archivo con nombre descriptivo.
+- `portafolio.html` deja la galería anterior y presenta proyectos de software como categoría principal y trabajos web como categoría secundaria.
+- El título y la descripción de Proyectos describen el contenido visible. Canonical, Open Graph y JSON-LD siguen pendientes de F07.
+- Inicio y Currículum enlazan las fichas de RentFlow Control, CashFlow Control y RetailFlow Backend. CashFlow Control conserva el enlace al caso de estudio. El botón «Ver proyectos» de la portada sigue apuntando a `#proyectos`.
 
 ### Fixed
 
@@ -57,3 +62,4 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - Las tarjetas privadas de la portada dejan de repetir la ausencia de despliegue y de repositorio público como descripción principal.
 - Sobre mí deja de publicar reseñas, logos de clientes, contadores y el bloque comentado de precios sin acreditar.
 - Currículum deja de mezclar formación con experiencia, de usar barras y porcentajes de habilidades y de publicar identificadores de certificado sin verificar. El HTML cierra su estructura.
+- Proyectos deja de publicar Esther Moreno Psicología, de atribuir SEO o PHP a medida sin evidencia y de usar las capturas PNG de varios megabytes.

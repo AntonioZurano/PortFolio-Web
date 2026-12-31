@@ -180,15 +180,16 @@ Resoluciones de referencia:
 - Criterios de aceptación: cada proyecto publicado tiene contenido y estado verificados; las miniaturas tienden al objetivo de 300 KB; no se enlazan repositorios privados como si fueran públicos.
 - Dependencias: F04 e información confirmada de cada proyecto.
 - Validaciones: enlaces, peso de imágenes y revisión visual.
-- Estado: pendiente.
+- Realizado: `portafolio.html` presenta primero CashFlow Control, RentFlow Control, RetailFlow Backend y Separador de Nóminas, y después Trofeos Zurano, Garbi Contraincendios, Correduría Tomás Periago, Carri Aluminios y Zurano y Blazquez. Cada ficha dice qué es el proyecto, el trabajo realizado, las tecnologías, el estado actual y el enlace público cuando existe. CashFlow, RentFlow y RetailFlow usan tarjetas tipográficas. Las miniaturas nuevas están en WebP y por debajo de 300 KB. Los estilos nuevos están en `assets/css/portfolio.css`. El título y la descripción son propios. Inicio y Currículum enlazan las fichas de los tres proyectos que ya mostraban. El botón «Ver proyectos» sigue apuntando a `#proyectos`. Quedan fuera Esther Moreno Psicología, el procesamiento de extractos financieros, E.S. Aguaderas y las automatizaciones sin caso público comprobado. Canonical, Open Graph y JSON-LD siguen en F07.
+- Estado: completada y persistida. El SHA se verifica después del push y no se registra en este mismo cambio. Queda pendiente la revisión del propietario.
 
-La portada de F02.2 ya presenta tres proyectos con el estado comprobado en esa fase. El rediseño de `portafolio.html` sigue en F05.
+La portada de F02.2 ya presenta tres proyectos con el estado comprobado en esa fase. F05 renueva `portafolio.html` y enlaza esas fichas.
 
 Candidatos para F05:
 
 - CashFlow Control: caso de estudio público `AntonioZurano/cashflow-control-case-study`; código privado; versión documentada 3.3.1.
 - RetailFlow Backend: API de inventario con movimientos de stock, validación y bloqueo ante salidas simultáneas; repositorio privado; sin despliegue afirmado.
-- RentFlow Control: gestión de alquileres en desarrollo con Django y PostgreSQL, con contratos, cargos de renta y cobros, y sin interfaz de negocio; repositorio privado; sin despliegue.
+- RentFlow Control: gestión de alquileres en desarrollo con Django y PostgreSQL, con contratos, cargos de renta, cobros y generación de rentas a demanda, y sin interfaz de negocio; repositorio privado; sin despliegue.
 - Separador de Nóminas
 - E.S. Aguaderas
 - Automatizaciones con inteligencia artificial

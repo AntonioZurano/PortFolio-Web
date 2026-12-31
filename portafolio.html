@@ -2,17 +2,16 @@
 <html lang="es">
 
 <head>
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
+    <title>Proyectos | Antonio Zurano Blázquez</title>
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
-        content="Esta es una página web personal donde comparto mi portafolio de proyectos, mi experiencia laboral y mis habilidades en desarrollo web.">
-<!-- Favicon -->
+        content="Proyectos de software y trabajos web de Antonio Zurano Blázquez, con el trabajo realizado y el estado actual de cada uno.">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/favicon.png">
 
-    <!-- Apple Touch Icons -->
     <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
     <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
     <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
@@ -23,23 +22,17 @@
     <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
 
-    <!-- Android Icons -->
     <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192x192.png">
 
-    <!-- Standard Favicon Sizes -->
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 
-    <!-- Web App Manifest -->
     <link rel="manifest" href="/manifest.json">
 
-    <!-- Microsoft Tiles -->
-    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileColor" content="#04B4E0">
     <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
-    <meta name="theme-color" content="#ffffff">
-
-    <title>Portfolio Antonio Zurano</title>
+    <meta name="theme-color" content="#04B4E0">
 
     <script src="assets/js/theme.js"></script>
     <link rel="preload" href="assets/fonts/poppins/Poppins-Regular.ttf" as="font" type="font/ttf" crossorigin>
@@ -50,6 +43,7 @@
     <link rel="stylesheet" href="assets/css/base.css">
     <link rel="stylesheet" href="assets/css/layout.css">
     <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/portfolio.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
     <link rel="stylesheet" href="assets/css/scroll.css">
     <link rel="stylesheet" href="assets/css/font-optimization.css">
@@ -85,133 +79,158 @@
 
         <main id="contenido" class="site-main">
             <div class="page-panel">
-<section class="content__page content__portfolio">
-                <!-- ESTE CONTENIDO CAMBIA EN CADA PAGINA DEL SITIO WEB -->
+                <div class="content__page content__projects">
+                    <header class="projects__header">
+                        <h1 class="projects__title">Proyectos</h1>
+                        <p class="projects__lead">Aquí presento primero los proyectos de software y, después, los trabajos web. Cada ficha dice qué es el proyecto, qué trabajo realicé, las tecnologías, el estado actual y el enlace público cuando existe.</p>
+                    </header>
 
+                    <section class="projects__section" aria-labelledby="software">
+                        <h2 id="software">Proyectos de software</h2>
+                        <p>Estas fichas recogen el estado comprobado de cada proyecto. El código privado no se enlaza.</p>
+                        <div class="projects__grid">
+                            <article class="projects__card projects__card--text" id="cashflow-control">
+                                <p class="projects__status">v3.3.1 · despliegue en Ubuntu documentado</p>
+                                <h3>CashFlow Control</h3>
+                                <p>Aplicación de caja y tesorería. Sirve para registrar, clasificar, importar y consultar movimientos financieros que antes estaban repartidos en hojas de cálculo.</p>
+                                <p>Diseñé y desarrollé el frontend y el backend. La versión documentada importa extractos CSV, Excel y Norma 43, permite revisar los movimientos y exportarlos, y ofrece una API REST.</p>
+                                <p class="projects__tech">Node.js, Express, SQLite, Astro y JavaScript.</p>
+                                <p>El caso de estudio público describe la versión 3.3.1 y un despliegue en Ubuntu documentado por el operador. El código permanece privado.</p>
+                                <ul class="projects__links">
+                                    <li><a href="https://github.com/AntonioZurano/cashflow-control-case-study" target="_blank" rel="noopener noreferrer">Ver caso de estudio<span class="visually-hidden"> de CashFlow Control, se abre en una pestaña nueva</span></a></li>
+                                </ul>
+                            </article>
 
-                <header class="portfolio__header">
-                    <h1 class="portfolio__title portfolio__maintitle">Portafolio <span class=title__color></span></h1>
-                </header>
-                <p class="portfolio__description">Aquí puedes ver algunos de los proyectos que he desarrollado, tanto
-                    personales como profesionales.
-                    Cada proyecto incluye una breve descripción y las tecnologías utilizadas.</p>
+                            <article class="projects__card projects__card--text" id="rentflow-control">
+                                <p class="projects__status">En desarrollo · código privado</p>
+                                <h3>RentFlow Control</h3>
+                                <p>Aplicación para gestionar alquileres. El objetivo es guardar contratos, cargos de renta y cobros con reglas consistentes.</p>
+                                <p>Estoy desarrollando el dominio con Django y PostgreSQL. En la rama de trabajo ya existen contratos, cargos de renta, cobros y generación de rentas a demanda. El avance es por servicios y todavía no hay interfaz de negocio.</p>
+                                <p class="projects__tech">Python, Django 5.2 y PostgreSQL.</p>
+                                <p>El proyecto sigue en desarrollo. No hay un despliegue que presentar ni un repositorio público.</p>
+                            </article>
 
-                <section class="portfolio__gallery">
+                            <article class="projects__card projects__card--text" id="retailflow-backend">
+                                <p class="projects__status">En desarrollo · código privado</p>
+                                <h3>RetailFlow Backend</h3>
+                                <p>API de inventario. Sirve para conocer las existencias y registrar los movimientos de stock de un catálogo.</p>
+                                <p>Implementé la API y las reglas de inventario: entradas, salidas y ajustes, validación de cantidades y fechas, y bloqueo del artículo para que dos salidas simultáneas no dejen el stock en negativo.</p>
+                                <p class="projects__tech">Python, FastAPI, SQLAlchemy y PostgreSQL.</p>
+                                <p>El proyecto sigue en desarrollo y el código es privado. Esta ficha describe la API y los movimientos de inventario.</p>
+                            </article>
 
-                    <figure class="gallery__item">
-                        <div class="gallery__container-image">
-                            <a href="https://www.esthermorenopsicologia.com" class="gallery__link" target="_blank">
-                                <img src="assets/img/esthermorenopsicologia.png" class="gallery__image"
-                                    alt="Sitio web de Esther Moreno Psicología desarrollado en WordPress">
-                                <i class="gallery__icon fa-solid fa-external-link-alt"></i>
-                                <span class="gallery__category">WordPress, PHP</span>
-                            </a>
+                            <article class="projects__card" id="separador-nominas">
+                                <figure class="projects__media">
+                                    <img src="assets/img/separador-nominas.webp" width="1024" height="549" alt="Pantalla principal de Separador de Nóminas PDF 2.5.0, sin datos de nóminas cargados" loading="lazy">
+                                </figure>
+                                <div class="projects__body">
+                                    <p class="projects__status">v2.5.0 · repositorio público</p>
+                                    <h3>Separador de Nóminas</h3>
+                                    <p>Aplicación de escritorio para Windows. Parte de un PDF con varias nóminas y genera archivos separados en el propio equipo.</p>
+                                    <p>Desarrollé la aplicación para separar una página por archivo, agrupar las páginas por trabajador y clasificarlas en grupos. También puede cruzar el PDF con un Excel de departamentos. El proceso es local y no usa OCR.</p>
+                                    <p class="projects__tech">Python, Tkinter y pypdf.</p>
+                                    <p>La versión publicada es la 2.5.0. El código y la documentación están en el repositorio público.</p>
+                                    <ul class="projects__links">
+                                        <li><a href="https://github.com/AntonioZurano/SeparadorNominas" target="_blank" rel="noopener noreferrer">Ver repositorio<span class="visually-hidden"> de Separador de Nóminas, se abre en una pestaña nueva</span></a></li>
+                                    </ul>
+                                </div>
+                            </article>
                         </div>
-                        <figcaption class="gallery__title">
-                            <a href="https://www.esthermorenopsicologia.com" target="_blank">Esther Moreno
-                                Psicología</a>
-                        </figcaption>
-                        <p class="gallery__description">
-                            Terapia online con Esther Moreno, psicóloga experta en clínica y adicciones. Atención personalizada y blog sobre bienestar emocional.
-                        </p>
-                        <span class="gallery__tecnology">WordPress, PHP, HTML, CSS</span>
-                    </figure>
+                    </section>
 
-                    <figure class="gallery__item">
-                        <div class="gallery__container-image">
-                            <a href="https://www.trofeoszurano.com" class="gallery__link" target="_blank">
-                                <img src="assets/img/trofeoszurano.png" class="gallery__image"
-                                    alt="Sitio web de Trofeos Zurano desarrollado en WordPress">
-                                <i class="gallery__icon fa-solid fa-external-link-alt"></i>
-                                <span class="gallery__category">WordPress, WooCommerce</span>
-                            </a>
+                    <section class="projects__section" aria-labelledby="trabajos-web">
+                        <h2 id="trabajos-web">Trabajos web</h2>
+                        <p>Categoría secundaria con sitios que siguen publicados. Las cuatro primeras webs están hechas en WordPress. La última está hecha en Astro.</p>
+                        <div class="projects__grid">
+                            <article class="projects__card">
+                                <figure class="projects__media">
+                                    <img src="assets/img/trofeos-zurano.webp" width="1200" height="467" alt="Página principal de Trofeos Zurano" loading="lazy">
+                                </figure>
+                                <div class="projects__body">
+                                    <p class="projects__status">Sitio público · mantenimiento actual</p>
+                                    <h3>Trofeos Zurano</h3>
+                                    <p>Web de catálogo para trofeos, placas y artículos personalizados.</p>
+                                    <p>Desarrollé esta web en WordPress y WooCommerce, desde el inicio del proyecto hasta publicarla en mi VPS. Sigue operativa y ahora me ocupo del mantenimiento, incluidas las actualizaciones de PHP, WordPress y sus plugins.</p>
+                                    <p class="projects__tech">WordPress y WooCommerce.</p>
+                                    <ul class="projects__links">
+                                        <li><a href="https://trofeoszurano.com/" target="_blank" rel="noopener noreferrer">Visitar web<span class="visually-hidden"> de Trofeos Zurano, se abre en una pestaña nueva</span></a></li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <article class="projects__card">
+                                <figure class="projects__media">
+                                    <img src="assets/img/garbi-contraincendios.webp" width="1200" height="657" alt="Página principal de Garbi Contraincendios" loading="lazy">
+                                </figure>
+                                <div class="projects__body">
+                                    <p class="projects__status">Sitio público · mantenimiento actual</p>
+                                    <h3>Garbi Contraincendios</h3>
+                                    <p>Web corporativa de una empresa de instalación y mantenimiento de protección contra incendios.</p>
+                                    <p>Construí el sitio en WordPress y lo llevé desde el planteamiento inicial hasta la puesta en producción en mi VPS. Continúa en funcionamiento y realizo su mantenimiento, con actualizaciones de PHP, WordPress y plugins.</p>
+                                    <p class="projects__tech">WordPress.</p>
+                                    <ul class="projects__links">
+                                        <li><a href="https://garbicontraincendios.es/" target="_blank" rel="noopener noreferrer">Visitar web<span class="visually-hidden"> de Garbi Contraincendios, se abre en una pestaña nueva</span></a></li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <article class="projects__card">
+                                <figure class="projects__media">
+                                    <img src="assets/img/correduria-tomas-periago.webp" width="1200" height="608" alt="Página principal de Correduría Tomás Periago" loading="lazy">
+                                </figure>
+                                <div class="projects__body">
+                                    <p class="projects__status">Sitio público · mantenimiento actual</p>
+                                    <h3>Correduría Tomás Periago</h3>
+                                    <p>Web de una correduría de seguros para empresas y particulares.</p>
+                                    <p>La web está hecha con WordPress y WooCommerce. La desarrollé y la dejé publicada en mi VPS. Hoy sigue activa y me encargo de mantenerla y de actualizar PHP, WordPress y sus plugins.</p>
+                                    <p class="projects__tech">WordPress y WooCommerce.</p>
+                                    <ul class="projects__links">
+                                        <li><a href="https://correduriatomasperiago.com/" target="_blank" rel="noopener noreferrer">Visitar web<span class="visually-hidden"> de Correduría Tomás Periago, se abre en una pestaña nueva</span></a></li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <article class="projects__card">
+                                <figure class="projects__media">
+                                    <img src="assets/img/carri-aluminios.webp" width="1200" height="550" alt="Página principal de Carri Aluminios" loading="lazy">
+                                </figure>
+                                <div class="projects__body">
+                                    <p class="projects__status">Sitio público · mantenimiento actual</p>
+                                    <h3>Carri Aluminios</h3>
+                                    <p>Web de una empresa de cerramientos de aluminio y protección solar.</p>
+                                    <p>Desarrollé esta web en WordPress y la puse en producción en mi VPS. Permanece operativa y asumo el mantenimiento actual, incluidas las actualizaciones de PHP, WordPress y plugins.</p>
+                                    <p class="projects__tech">WordPress.</p>
+                                    <ul class="projects__links">
+                                        <li><a href="https://carri.es/" target="_blank" rel="noopener noreferrer">Visitar web<span class="visually-hidden"> de Carri Aluminios, se abre en una pestaña nueva</span></a></li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <article class="projects__card">
+                                <figure class="projects__media">
+                                    <img src="assets/img/zurano-blazquez.webp" width="1200" height="526" alt="Página principal de Zurano y Blazquez" loading="lazy">
+                                </figure>
+                                <div class="projects__body">
+                                    <p class="projects__status">Sitio público · Astro</p>
+                                    <h3>Zurano y Blazquez</h3>
+                                    <p>Web corporativa de servicios digitales para empresas.</p>
+                                    <p>La desarrollé desde cero con Astro. El sitio publicado presenta los servicios, permite cambiar entre español e inglés, incluye blog y contacto, y ofrece tema claro y oscuro.</p>
+                                    <p class="projects__tech">Astro, TypeScript, HTML y CSS.</p>
+                                    <ul class="projects__links">
+                                        <li><a href="https://zuranoyblazquez.com/" target="_blank" rel="noopener noreferrer">Visitar web<span class="visually-hidden"> de Zurano y Blazquez, se abre en una pestaña nueva</span></a></li>
+                                        <li><a href="https://github.com/AntonioZurano/zuranoyblazquez-case-study" target="_blank" rel="noopener noreferrer">Ver caso de estudio<span class="visually-hidden"> de Zurano y Blazquez, se abre en una pestaña nueva</span></a></li>
+                                    </ul>
+                                </div>
+                            </article>
                         </div>
-                        <figcaption class="gallery__title">
-                            <a href="https://www.trofeoszurano.com" target="_blank">Trofeos Zurano</a>
-                        </figcaption>
-                        <p class="gallery__description">
-                            Trofeos Zurano: más de 50 años creando trofeos, placas, medallas y equipaciones personalizadas con experiencia y cercanía.
-                        </p>
-                        <span class="gallery__tecnology">WordPress, PHP, HTML, CSS</span>
-                    </figure>
+                    </section>
 
-                    <figure class="gallery__item">
-                        <div class="gallery__container-image">
-                            <a href="https://www.garbicontraincendios.es" class="gallery__link" target="_blank">
-                                <img src="assets/img/garbicontraincendios.png" class="gallery__image"
-                                    alt="Sitio web de Garbi Contraincendios desarrollado en WordPress">
-                                <i class="gallery__icon fa-solid fa-external-link-alt"></i>
-                                <span class="gallery__category">WordPress</span>
-                            </a>
-                        </div>
-                        <figcaption class="gallery__title">
-                            <a href="https://www.garbicontraincendios.es" target="_blank">Garbi Contraincendios</a>
-                        </figcaption>
-                        <p class="gallery__description">
-                            Garbi Contra Incendios: especialistas en instalación y mantenimiento de sistemas de protección contra incendios a nivel nacional.
-                        </p>
-                        <span class="gallery__tecnology">WordPress, PHP, HTML, CSS, SEO</span>
-                    </figure>
-
-                    <figure class="gallery__item">
-                        <div class="gallery__container-image">
-                            <a href="https://www.correduriatomasperiago.com" class="gallery__link" target="_blank">
-                                <img src="assets/img/correduriatomasperiago.png" class="gallery__image"
-                                    alt="Sitio web de Correduría Tomás Periago desarrollado en WordPress">
-                                <i class="gallery__icon fa-solid fa-external-link-alt"></i>
-                                <span class="gallery__category">WordPress</span>
-                            </a>
-                        </div>
-                        <figcaption class="gallery__title">
-                            <a href="https://www.correduriatomasperiago.com" target="_blank">Correduría Tomás
-                                Periago</a>
-                        </figcaption>
-                        <p class="gallery__description">
-                            Correduría Tomás Periago: asesoramiento cercano para particulares y empresas, con seguros personalizados para cada necesidad.
-                        </p>
-                        <span class="gallery__tecnology">WordPress, PHP, HTML, CSS</span>
-                    </figure>
-
-                    <figure class="gallery__item">
-                        <div class="gallery__container-image">
-                            <a href="https://www.carri.es" class="gallery__link" target="_blank">
-                                <img src="assets/img/carrialuminios.png" class="gallery__image"
-                                    alt="Sitio web de Carri Aluminios desarrollado en WordPress">
-                                <i class="gallery__icon fa-solid fa-external-link-alt"></i>
-                                <span class="gallery__category">WordPress, WordPress, Redes Sociales</span>
-                            </a>
-                        </div>
-                        <figcaption class="gallery__title">
-                            <a href="https://www.carri.es" target="_blank">Carri Aluminios</a>
-                        </figcaption>
-                        <p class="gallery__description">
-                            Carri Aluminios: soluciones en cerramientos de aluminio y vidrio, con un enfoque en la calidad y el diseño.
-                        </p>
-                        <span class="gallery__tecnology">WordPress, PHP, HTML, CSS</span>
-                    </figure> 
-
-                    <figure class="gallery__item">
-                        <div class="gallery__container-image">
-                            <a href="https://www.dev.antoniozurano.com" class="gallery__link" target="_blank">
-                                <img src="assets/img/devantoniozurano.png" class="gallery__image"
-                                    alt="Sitio web de mi Portfolio Antonio Zurano desarrollado en HTML, CSS y JavaScript">
-                                <i class="gallery__icon fa-solid fa-external-link-alt"></i>
-                                <span class="gallery__category">HTML, CSS, JavaScript</span>
-                            </a>
-                        </div>
-                        <figcaption class="gallery__title">
-                            <a href="https://www.dev.antoniozurano.com" target="_blank">Mi Portfolio</a>
-                        </figcaption>
-                        <p class="gallery__description">
-                            Mi Portfolio: una muestra de mis trabajos y proyectos desarrollado en HTML, CSS y JavaScript.
-                        </p>
-                        <span class="gallery__tecnology">HTML, CSS, JavaScript</span>
-                    </figure>
-
-                </section>
-
-
-            </section>
+                    <section class="projects__close" aria-labelledby="contacto-proyectos">
+                        <h2 id="contacto-proyectos">Contacto</h2>
+                        <p>Si quieres hablar de un proyecto o de una oportunidad profesional, puedes escribirme desde la página de contacto.</p>
+                        <p><a href="contacto.html">Ir a contacto</a></p>
+                    </section>
+                </div>
             </div>
         </main>
 
