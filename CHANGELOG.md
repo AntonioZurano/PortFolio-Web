@@ -84,3 +84,4 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - Proyectos deja de publicar Esther Moreno Psicología, de atribuir SEO o PHP a medida sin evidencia y de usar las capturas PNG de varios megabytes.
 - Contacto deja de mostrar el hueco del mapa, las etiquetas sin asociar, `type="name"` y el correo `info@antoniozurano.com`.
 - El blog recibe el enlace de salto, un botón de menú con un solo icono según el estado, cierre con Escape, nombres accesibles y una jerarquía de encabezados que empieza en el `h1`. Los enlaces `href="#"` sin destino real quedan retirados.
+- El cuarto artículo del blog, «Cómo maquetar una web», conserva la fecha visible `01/06/2024` y su atributo `datetime` pasa a `2024-06-01`.
