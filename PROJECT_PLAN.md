@@ -29,6 +29,15 @@ El sitio debe servir a reclutadores y a clientes profesionales. No se inventan e
 | D17 | Realizar commits y push por fases previamente revisadas y autorizadas. |
 | D18 | Mantener separadas las responsabilidades de integración continua y despliegue en producción. |
 | D19 | Aceptar la atribución automática legítima de Cursor Cloud. Cursor Agent puede figurar como autor cuando el trabajo corresponde al agente Cloud, y Antonio Zurano Blázquez puede figurar como coautor cuando corresponde a su participación en la definición, dirección y desarrollo del proyecto. No ocultar ni reescribir esas atribuciones. El propietario conserva la supervisión, la revisión y la responsabilidad de la publicación. |
+| D20 | Aplicar un rediseño visual tecnológico moderno. |
+| D21 | Mantener la fotografía personal existente. |
+| D22 | Implementar modo claro y modo oscuro. |
+| D23 | Incorporar un selector manual de tema. |
+| D24 | Detectar inicialmente la preferencia del sistema operativo mediante `prefers-color-scheme`. |
+| D25 | Persistir la elección manual mediante `localStorage`. |
+| D26 | Sustituir la navegación lateral por una navegación superior responsive. |
+| D27 | Mantener el turquesa como identidad visual, combinado con azul marino. |
+| D28 | Utilizar HTML5, CSS3 y JavaScript nativo durante toda v1.1.0. |
 
 No se crea un directorio de ADR en esta versión.
 
@@ -94,16 +103,50 @@ Resoluciones de referencia:
 - Criterios de aceptación: documentos coherentes; decisiones D01-D19 registradas; sin cambios en HTML, CSS, JS, imágenes ni PDF; sin commit ni push hasta autorización.
 - Dependencias: F00 aceptada.
 - Validaciones: estado de Git, inventario documental, enlaces relativos y ausencia de datos sensibles.
-- Estado: en revisión.
+- Estado: completada y aprobada.
 
-### F02 — Renovación de Inicio
+### F02.1 — Sistema visual, navegación y temas
+
+- Objetivo: crear la base visual compartida del portfolio.
+- Alcance: tokens, temas claro y oscuro, cabecera superior, menú responsive, pie de página y estructura común de las páginas principales.
+- Archivos previstos: HTML principal, CSS, JavaScript de navegación y tema, y documentación de continuidad.
+- Criterios de aceptación: navegación superior coherente; temas persistentes; fotografía personal conservada; contenido interior no reescrito.
+- Dependencias: F01 y F01.1 aprobadas.
+- Validaciones: navegación, teclado, temas, resoluciones de referencia y ausencia de regresiones graves.
+- Estado: implementada. La persistencia de esta fase queda autorizada en F02.1.2.
+
+#### F02.1.1 — Revisión visual previa a persistencia
+
+- Objetivo: revisar en navegador el resultado local de F02.1 antes de persistirlo.
+- Alcance: preflight, capturas reales, comprobaciones funcionales y registro de notas para F02.2, sin modificar código.
+- Estado: realizada.
+
+#### F02.1.2 — Ajustes visuales y persistencia
+
+- Objetivo: corregir defectos puntuales detectados en la revisión y persistir F02.1 en `feature/portfolio-v1.1.0`.
+- Correcciones realizadas: las tecnologías de cada proyecto quedan dentro de su tarjeta; el selector de tema permanece visible junto al botón de menú en móvil y tablet; el menú muestra hamburguesa o cierre según su estado.
+- Conservado: identidad, paleta, temas, tipografía, navegación superior, pie, fotografía original y arquitectura HTML, CSS y JavaScript.
+- Fuera de alcance: nuevo contenido de portada, reescritura de páginas interiores y rediseño definitivo de proyectos.
+- Estado: ajustes realizados. F02.2 sigue pendiente.
+
+### F02.2 — Diseño y contenido de la portada
 
 - Objetivo: presentar en la home el perfil profesional objetivo.
-- Alcance: contenido, estructura y metadatos de `index.html`, sin adelantar el resto de páginas salvo ajustes imprescindibles de navegación compartida.
-- Archivos previstos: `index.html` y los estilos o scripts que la home necesite.
+- Alcance: contenido, estructura y metadatos de `index.html`.
+- Archivos previstos: `index.html` y los estilos que la portada necesite.
 - Criterios de aceptación: la home identifica el perfil Full Stack Python; incluye acceso a proyectos, currículum y contacto; no afirma experiencia no confirmada; tiene título y descripción propios.
-- Dependencias: F01 aprobada y publicada en la rama feature.
-- Validaciones: revisión de contenido, navegación y vista local en las resoluciones de referencia.
+- Dependencias: F02.1 revisada.
+- Validaciones: revisión de contenido, navegación y vista local.
+- Estado: pendiente.
+
+### F02.3 — Validación visual y responsive
+
+- Objetivo: comprobar el sistema visual y la portada en las resoluciones de referencia y en ambos temas.
+- Alcance: revisión visual, responsive y de accesibilidad de lo entregado en F02.1 y F02.2.
+- Archivos previstos: ajustes derivados de esa revisión.
+- Criterios de aceptación: las resoluciones de referencia no rompen el layout; ambos temas son legibles; la navegación es usable por teclado.
+- Dependencias: F02.2.
+- Validaciones: revisión local en navegador.
 - Estado: pendiente.
 
 ### F03 — Renovación de Sobre mí

@@ -10,7 +10,7 @@ La versión en curso es **v1.1.0**. El objetivo es actualizar el contenido, la c
 
 - Sitio estático en HTML5, CSS3 y JavaScript.
 - Sin `package.json`, bundler ni dependencias npm.
-- Páginas independientes con sidebar y navegación duplicados.
+- Páginas independientes. F02.1 sustituye la barra lateral por una cabecera superior compartida y añade temas claro y oscuro.
 - Publicación prevista desde la rama `main` mediante la integración Git de Plesk.
 - Cloudflare está delante del dominio público. Su configuración no se modifica desde este repositorio.
 
@@ -51,7 +51,7 @@ Antes de editar:
 1. Confirmar que el remoto es `AntonioZurano/PortFolio-Web`.
 2. Confirmar la rama activa. Durante v1.1.0 debe ser `feature/portfolio-v1.1.0`, salvo instrucción expresa.
 3. Ejecutar `git fetch origin` y revisar el estado remoto.
-4. Comparar HEAD con el último commit aprobado indicado en `STATUS.md`.
+4. Comparar HEAD con el último SHA aprobado. Si el propietario ha aprobado expresamente un SHA posterior al registrado en `STATUS.md`, ese SHA tiene prioridad.
 5. Comprobar que el árbol de trabajo no contiene cambios inesperados.
 6. Leer la documentación de continuidad.
 7. Detectar diferencias entre el entorno Cloud y GitHub.
