@@ -148,7 +148,8 @@ Resoluciones de referencia:
 - Criterios de aceptación: las resoluciones de referencia no rompen el layout; ambos temas son legibles; la navegación es usable por teclado.
 - Dependencias: F02.2.
 - Validaciones: revisión local en navegador.
-- Estado: pendiente.
+- Realizado: revisión local en Chrome, en tema claro y oscuro, a 360, 390, 768, 1024, 1440 y 1920 px, sobre Inicio, Sobre mí, Currículum, Proyectos, Contacto y Agradecimiento. El blog se revisó porque carga los tokens visuales. No hubo desbordamiento horizontal ni imágenes locales rotas. La portada mantiene el texto antes de la fotografía en pantallas estrechas, la fotografía junto al texto desde escritorio y las tres acciones de la presentación con el mismo ancho por debajo de 768 px. El enlace de salto, la navegación, el menú móvil, Escape, el retorno del foco y el selector de tema se recorrieron con teclado. El tema elegido persiste entre páginas y, sin elección guardada, se aplica la preferencia del sistema. No hizo falta un ajuste de código. Quedan documentados, fuera de esta fase, el formulario y el mapa de Contacto, la página de agradecimiento, el blog fuera del sistema compartido y el foco que sale del menú móvil abierto al seguir tabulando.
+- Estado: completada y persistida. El SHA se verifica después del push y no se registra en este mismo cambio. Queda pendiente la revisión del propietario.
 
 ### F03 — Renovación de Sobre mí
 

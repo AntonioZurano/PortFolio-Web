@@ -54,6 +54,7 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - `portafolio.html` deja la galería anterior y presenta proyectos de software como categoría principal y trabajos web como categoría secundaria.
 - El título y la descripción de Proyectos describen el contenido visible. Canonical, Open Graph y JSON-LD siguen pendientes de F07.
 - Inicio y Currículum enlazan las fichas de RentFlow Control, CashFlow Control y RetailFlow Backend. CashFlow Control conserva el enlace al caso de estudio. El botón «Ver proyectos» de la portada sigue apuntando a `#proyectos`.
+- `STATUS.md`, `PROJECT_PLAN.md` y este archivo registran la validación visual, responsive y de teclado de F02.3. La revisión no requirió cambios de HTML, CSS ni JavaScript.
 
 ### Fixed
 

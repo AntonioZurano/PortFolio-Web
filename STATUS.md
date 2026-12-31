@@ -24,7 +24,7 @@ El SHA aprobado expresamente por el propietario tiene prioridad cuando es poster
 | F02.1.1 | Revisión visual previa a persistencia | Realizada |
 | F02.1.2 | Ajustes visuales y persistencia | Completada y persistida |
 | F02.2 | Diseño y contenido de la portada | Completada y persistida |
-| F02.3 | Validación visual y responsive | Pendiente |
+| F02.3 | Validación visual y responsive | Completada y persistida |
 | F03 | Renovación de Sobre mí | Completada y persistida |
 | F04 | Currículum y formación | Completada y persistida |
 | F05 | Portfolio de proyectos | Completada y persistida |
@@ -34,9 +34,9 @@ El SHA aprobado expresamente por el propietario tiene prioridad cuando es poster
 | F09 | Revisión final y Pull Request | Pendiente |
 | F10 | Publicación y validación | Pendiente |
 
-F01, F01.1, F02.1, F02.2, F03, F04 y F05 están persistidas en `feature/portfolio-v1.1.0`. F02.3 no debe iniciarse sin autorización expresa. F03, F04 y F05 quedan pendientes de revisión del propietario. No hay Pull Request ni merge de esta versión.
+F01, F01.1, F02.1, F02.2, F02.3, F03, F04 y F05 están persistidas en `feature/portfolio-v1.1.0`. F02.3, F03, F04 y F05 quedan pendientes de revisión del propietario. No hay Pull Request ni merge de esta versión.
 
-El SHA del commit de F05 se verifica después del push y no se registra dentro de ese mismo commit. El commit `4bc5cdb26e443c1d999c1aeaa05ea31c98645c2f` añadió el PDF aprobado `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf` y forma parte de esta rama.
+El SHA del commit de F02.3 se verifica después del push y no se registra dentro de ese mismo commit. El commit `4bc5cdb26e443c1d999c1aeaa05ea31c98645c2f` añadió el PDF aprobado `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf` y forma parte de esta rama.
 
 ## Decisiones confirmadas
 
@@ -94,11 +94,10 @@ Resumen operativo:
 - Email y teléfono permanecen en `contacto.html`.
 - Canonical, Open Graph y JSON-LD de esta página quedan para F07.
 - La validación de esta fase se ha hecho en local, en ambos temas y en las resoluciones pedidas, sin lector de pantalla y sin pruebas contra producción.
-- F02.3 sigue pendiente y no forma parte de esta fase.
+- Esta fase no incluía la validación visual de F02.3. Esa revisión queda registrada más abajo.
 
 ## Bloqueos y dependencias externas
 
-- Autorización para iniciar F02.3: pendiente.
 - Verificación del mecanismo real de sincronización entre GitHub y Plesk: pendiente.
 - Documentación y validación del rollback: pendiente.
 - Textos profesionales de contacto: pendientes de F06.
@@ -106,13 +105,13 @@ Resumen operativo:
 
 ## Hallazgos de F00 todavía abiertos
 
-El sitio publicado en `main` sigue mostrando el contenido anterior a v1.1.0. En la rama de trabajo, F02.1 sustituye la navegación lateral, aplica la base visual y los temas, F02.2 sustituye la portada provisional por la presentación profesional, F03 renueva Sobre mí, F04 renueva Currículum y el PDF descargable, y F05 renueva Proyectos. Siguen pendientes el formulario, el mapa, el SEO transversal y la imagen Open Graph definitiva. Las miniaturas nuevas de Proyectos están en WebP. Los PNG anteriores de varios megabytes se conservan y ya no se usan en `portafolio.html`.
+El sitio publicado en `main` sigue mostrando el contenido anterior a v1.1.0. En la rama de trabajo, F02.1 sustituye la navegación lateral, aplica la base visual y los temas, F02.2 sustituye la portada provisional por la presentación profesional, F02.3 revisa ese sistema visual, F03 renueva Sobre mí, F04 renueva Currículum y el PDF descargable, y F05 renueva Proyectos. Siguen pendientes el formulario, el mapa, el SEO transversal y la imagen Open Graph definitiva. Las miniaturas nuevas de Proyectos están en WebP. Los PNG anteriores de varios megabytes se conservan y ya no se usan en `portafolio.html`.
 
 ## Próximos pasos
 
-1. Esperar autorización expresa para iniciar F02.3.
+1. Esperar la revisión del propietario de F02.3 y las decisiones de correo y formulario antes de implementar F06.
 2. No fusionar en `main` ni desplegar sin una fase posterior autorizada.
-3. Mantener F02.3 pendiente.
+3. Mantener F06 pendiente de autorización de implementación.
 
 ## Continuidad para un agente nuevo
 
@@ -121,7 +120,7 @@ No usar el historial de una conversación anterior como fuente principal.
 1. Leer `AGENTS.md`, este archivo, `PROJECT_PLAN.md`, `WORKFLOW.md` y `README.md`.
 2. Verificar que el remoto es `AntonioZurano/PortFolio-Web`.
 3. Verificar la rama y el SHA aprobado. Si el propietario ha aprobado un SHA posterior, ese SHA prevalece.
-4. Tratar F02.2, F03, F04 y F05 como persistidas. No iniciar F02.3 sin autorización expresa. El SHA de F05 se comprueba en el remoto después del push. F03, F04 y F05 siguen pendientes de revisión del propietario.
+4. Tratar F02.2, F02.3, F03, F04 y F05 como persistidas. El SHA de F02.3 se comprueba en el remoto después del push. F02.3, F03, F04 y F05 siguen pendientes de revisión del propietario. No implementar F06 sin autorización expresa y sin las decisiones de correo y formulario.
 
 ## Limitaciones reales de F04
 
@@ -134,7 +133,7 @@ No usar el historial de una conversación anterior como fuente principal.
 - Canonical, Open Graph y JSON-LD de Currículum quedan para F07.
 - Los PDF históricos `CV Antonio Zurano_1.pdf` y `CV_Antonio_Zurano_2.pdf` se conservan y no están enlazados.
 - La validación de esta fase se ha hecho en local, en ambos temas y en las resoluciones pedidas, sin lector de pantalla y sin pruebas contra producción.
-- F02.3 sigue pendiente y no forma parte de esta fase.
+- Esta fase no incluía la validación visual de F02.3. Esa revisión queda registrada más abajo.
 
 ## Limitaciones reales de F05
 
@@ -149,4 +148,17 @@ No usar el historial de una conversación anterior como fuente principal.
 - Canonical, Open Graph y JSON-LD de Proyectos quedan para F07.
 - La validación de esta fase se ha hecho en local, en ambos temas y en las resoluciones pedidas, sin lector de pantalla y sin pruebas contra producción.
 - LinkedIn ha respondido con el bloqueo habitual a peticiones automatizadas. El enlace del pie se conserva.
-- F02.3 y F06 siguen pendientes y no forman parte de esta fase.
+- Esta fase no incluía F02.3 ni F06. F02.3 queda registrada más abajo. F06 sigue pendiente.
+
+## Limitaciones reales de F02.3
+
+- La revisión cubre el sistema visual compartido y la portada. F03, F04 y F05 ya estaban en la rama y no se han revertido ni reimplementado.
+- Inicio, Sobre mí, Currículum, Proyectos, Contacto y Agradecimiento usan la cabecera compartida. En las seis resoluciones y en ambos temas no hubo desbordamiento horizontal, imágenes locales rotas ni solapes que impidieran leer el contenido.
+- En móvil, el menú se abre con teclado, mueve el foco al primer enlace, se cierra con Escape y devuelve el foco al botón. Al tabular después del último enlace, el foco sale del menú abierto y sigue por la página. Escape sigue cerrando el menú. El confinamiento del foco queda para F07.
+- Contacto conserva el mapa vacío, las etiquetas sin asociación, `type="name"` y los textos anteriores. Esos puntos pertenecen a F06 y no se han corregido aquí.
+- `gracias.html` usa la cabecera y el pie compartidos, pero el título y el texto siguen siendo los anteriores. La renovación pertenece a F06.
+- El blog permanece fuera del menú. Conserva la barra lateral antigua, no tiene enlace de salto y, en móvil, muestra a la vez el icono de menú y el de cierre. No se ha rediseñado.
+- Los contrastes de los tokens principales superan 4,5:1 en los pares de texto comprobados. Esto no es una auditoría WCAG completa.
+- No había axe, Lighthouse ni pa11y en el entorno. No se ha usado lector de pantalla.
+- Los enlaces y recursos locales de las páginas revisadas responden. LinkedIn respondió HTTP 999 a la petición automatizada. No se ha comprobado producción ni se ha enviado el formulario.
+- La revisión se ha hecho en local. No se ha publicado ni desplegado esta rama.
