@@ -1,294 +1,120 @@
-# 🌟 Portfolio Profesional - Antonio Zurano
+# Portfolio profesional de Antonio Zurano
 
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)](https://developer.mozilla.org/es/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)](https://developer.mozilla.org/es/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)](https://developer.mozilla.org/es/docs/Web/JavaScript)
-[![Responsive](https://img.shields.io/badge/Responsive-✓-green)](https://web.dev/responsive-web-design-basics/)
+Portfolio publicado en [dev.antoniozurano.com](https://dev.antoniozurano.com).
 
-## 📋 Descripción
+El sitio actual es una web estática. La versión en preparación es **v1.1.0**. Su objetivo es presentar el perfil profesional de desarrollador Full Stack Python, orientado a backend, datos, APIs REST, automatización e inteligencia artificial, junto con la experiencia previa en sistemas y telecomunicaciones.
 
-Portfolio profesional de **Antonio Zurano**, desarrollador FullStack especializado en tecnologías web modernas. Este sitio web presenta mis proyectos, experiencia, habilidades técnicas y certificaciones de manera elegante y completamente responsive.
+Ese posicionamiento es el objetivo de la actualización. El contenido publicado todavía corresponde a la versión anterior y se irá sustituyendo en las fases posteriores.
 
-🔗 **URL del sitio**: [dev.antoniozurano.com](https://dev.antoniozurano.com)
+## Estado del proyecto
 
-## ✨ Características Principales
+- Versión objetivo: v1.1.0
+- Stack actual: HTML5, CSS3 y JavaScript
+- Sin dependencias npm, bundler ni GitHub Actions
+- Rama de producción: `main`
+- Rama de trabajo: `feature/portfolio-v1.1.0`
+- Documentación de continuidad: [STATUS.md](STATUS.md)
 
-### 🎨 Diseño y UX
+v2.0.0, prevista más adelante, contempla Astro y TypeScript. Esa migración no forma parte de v1.1.0.
 
-- **Diseño moderno y elegante** con interfaz limpia
-- **Completamente responsive** para todos los dispositivos
-- **Animaciones suaves** y efectos hover profesionales
-- **Navegación intuitiva** con menú lateral flotante
-- **Paleta de colores coherente** y profesional
+## Tecnologías utilizadas ahora
 
-### 📱 Responsive Design
+- HTML5
+- CSS3, con variables CSS y metodología BEM
+- JavaScript para el menú responsive
+- Poppins e iconos Font Awesome servidos desde el repositorio
+- Formulario de contacto mediante FormSubmit
 
-- **Desktop**: Diseño en grid con sidebar
-- **Tablets**: Adaptación del layout manteniendo funcionalidad
-- **Móviles**: Menú hamburguesa y diseño en columna única
-- **Breakpoints optimizados**: 1490px, 1320px, 1160px, 1060px, 800px, 585px, 480px
-
-### 🚀 Rendimiento y SEO
-
-- **SEO optimizado** con meta tags completos
-- **Datos estructurados** (JSON-LD Schema.org)
-- **Open Graph** y **Twitter Cards** para redes sociales
-- **Sitemap.xml** y **robots.txt** configurados
-- **Favicon completo** para todas las plataformas
-- **Canonical URLs** y meta tags específicos
-
-## 🛠️ Tecnologías Utilizadas
-
-### Frontend
-
-- **HTML5** - Estructura semántica
-- **CSS3** - Estilos avanzados con:
-  - CSS Grid y Flexbox
-  - Custom Properties (Variables CSS)
-  - Metodología BEM
-  - Media Queries avanzadas
-  - Animaciones y transiciones
-- **JavaScript ES6+** - Interactividad:
-  - Menú responsive
-  - Validación de formularios
-  - Efectos dinámicos
-
-### Herramientas y Librerías
-
-- **Font Awesome 6.1.2** - Iconografía
-- **Google Fonts (Poppins)** - Tipografía
-- **CSS Reset** - Normalización de estilos
-- **Custom Scrollbar** - Personalización del scroll
-
-## 📁 Estructura del Proyecto
+## Estructura principal
 
 ```plaintext
-📦 Portfolio-Web/
-├── 📄 index.html              # Página principal
-├── 📄 sobre-mi.html           # Página sobre mí
-├── 📄 curriculum.html         # CV y certificaciones
-├── 📄 portafolio.html         # Galería de proyectos
-├── 📄 blog.html               # Blog (opcional)
-├── 📄 contacto.html           # Formulario de contacto
-├── 📄 gracias.html            # Página de agradecimiento
-├── 📄 sitemap.xml             # Mapa del sitio
-├── 📄 robots.txt              # Directivas para bots
-├── 📄 manifest.json           # Web App Manifest
-├── 📁 assets/
-│   ├── 📁 css/
-│   │   ├── 📄 styles.css      # Estilos principales
-│   │   ├── 📄 responsive.css  # Media queries
-│   │   ├── 📄 reset.css       # Reset de estilos
-│   │   ├── 📄 scroll.css      # Scrollbar personalizado
-│   │   └── 📄 loader.css      # Animaciones de carga
-│   ├── 📁 js/
-│   │   ├── 📄 menu.js         # Menú responsive
-│   │   ├── 📄 map.js          # Mapa interactivo
-│   │   └── 📄 alert.js        # Alertas personalizadas
-│   ├── 📁 img/                # Imágenes y recursos
-│   └── 📁 fonts/              # Fuentes personalizadas
-├── 📁 CV/                     # Curriculums en PDF
-└── 📁 Maquetacion-Web/        # Mockups del diseño
+.
+├── index.html
+├── sobre-mi.html
+├── curriculum.html
+├── portafolio.html
+├── contacto.html
+├── gracias.html
+├── blog.html
+├── sitemap.xml
+├── robots.txt
+├── manifest.json
+├── assets/
+│   ├── css/
+│   ├── js/
+│   ├── img/
+│   └── fonts/
+├── CV/
+├── docs/
+│   └── DEPLOYMENT.md
+├── AGENTS.md
+├── WORKFLOW.md
+├── PROJECT_PLAN.md
+├── STATUS.md
+├── CHANGELOG.md
+└── README.md
 ```
 
-## 🎯 Funcionalidades Implementadas
+`blog.html` existe y permanece fuera del menú. `Maquetacion-Web/` conserva mockups antiguos rastreados por Git.
 
-### 🏠 Página Principal (index.html)
+## Páginas
 
-- Hero section con presentación personal
-- Animaciones de entrada suaves
-- Enlaces a redes sociales
-- Descarga directa del CV
+| Página | Archivo | Función actual |
+|---|---|---|
+| Inicio | `index.html` | Presentación breve |
+| Sobre mí | `sobre-mi.html` | Perfil y servicios |
+| Currículum | `curriculum.html` | Formación, experiencia y certificaciones |
+| Portfolio | `portafolio.html` | Proyectos publicados |
+| Contacto | `contacto.html` | Datos de contacto y formulario |
+| Agradecimiento | `gracias.html` | Retorno tras el formulario |
+| Blog | `blog.html` | Contenido antiguo, fuera de la navegación |
 
-### 👤 Sobre Mí (sobre-mi.html)
+## Desarrollo
 
-- Información personal y profesional
-- Servicios ofrecidos
-- Testimonios de clientes
-- Información adicional
-
-### 🎓 Curriculum (curriculum.html)
-
-- Timeline de experiencia laboral
-- Skills con barras de progreso animadas
-- **Grid de certificaciones 2x3** (Desktop) / 1x6 (Mobile)
-- Tecnologías conocidas
-- Descarga de CV en múltiples formatos
-
-### 💼 Portfolio (portafolio.html)
-
-- **Galería responsive 2x2** (Desktop) / 2x2 (Tablet) / 1x4 (Mobile)
-- Imágenes con **altura uniforme (22rem/18rem/16rem)**
-- Efectos hover con zoom y overlays
-- Descripciones de proyectos
-- Enlaces directos a proyectos reales
-- Badges de tecnologías utilizadas
-
-### 📧 Contacto (contacto.html)
-
-- Formulario de contacto funcional
-- Validación con JavaScript
-- Mapa interactivo
-- Información de contacto
-
-## 🎨 Diseño Responsive
-
-### 💻 Desktop (>1060px)
-
-- Layout de 2 columnas (sidebar 30% + contenido 70%)
-- Portfolio en grid 2x2
-- Certificados en grid 2x3
-- Menú lateral fijo
-
-### 📱 Tablet (800px - 1060px)
-
-- Portfolio mantiene 2x2
-- Certificados en 1 columna
-- Adaptación del sidebar
-
-### 📱 Mobile (<800px)
-
-- **Menú hamburguesa** animado
-- Portfolio en 1 columna
-- **Sidebar convertido en overlay**
-- Contenido en columna única
-
-## 🔧 Optimizaciones de Rendimiento
-
-### SEO y Meta Tags
-
-```html
-<!-- Meta tags optimizados -->
-<meta name="description" content="Antonio Zurano - Desarrollador FullStack...">
-<meta name="keywords" content="JavaScript, React, Node.js, PHP, Python, Django, Streamlit...">
-
-<!-- Open Graph -->
-<meta property="og:title" content="Antonio Zurano - Desarrollador FullStack">
-<meta property="og:description" content="Portfolio profesional...">
-<meta property="og:image" content="https://dev.antoniozurano.com/assets/img/og-image.jpg">
-
-<!-- Twitter Cards -->
-<meta name="twitter:card" content="summary_large_image">
-```
-
-### Datos Estructurados
-
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Antonio Zurano",
-  "jobTitle": "Desarrollador FullStack",
-  "knowsAbout": ["JavaScript", "React", "Node.js", "PHP", "Python", "Django", "Streamlit"]
-}
-```
-
-## 🚀 Proyectos Destacados
-
-1. **Esther Moreno Psicología** - WordPress/PHP
-2. **Trofeos Zurano** - WordPress/WooCommerce
-3. **Garbi Contraincendios** - WordPress/SEO
-4. **Correduría Tomás Periago** - WordPress/PHP
-
-## 📊 Tecnologías del Stack
-
-### Frontend y Backend
-
-- ![HTML5](https://img.shields.io/badge/HTML5-90%-E34F26?style=flat&logo=html5)
-- ![CSS3](https://img.shields.io/badge/CSS3-90%-1572B6?style=flat&logo=css3)
-- ![JavaScript](https://img.shields.io/badge/JavaScript-80%-F7DF1E?style=flat&logo=javascript)
-
-## 🔄 Instalación y Uso
-
-1. **Clonar el repositorio**
+Clonar el repositorio y servir los archivos en local:
 
 ```bash
 git clone https://github.com/AntonioZurano/PortFolio-Web.git
 cd PortFolio-Web
+python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-2.**Abrir en un servidor local**
+Abrir `http://127.0.0.1:8080`.
 
-Puedes usar cualquier servidor local, como `http-server`, `live-server` o el que prefieras. Por ejemplo, con `http-server`:
+El servidor de desarrollo debe permanecer en local. No exponerlo públicamente sin autorización.
 
-```bash
-npx http-server
-```
+## Metodología
 
-3.**Acceder al portfolio**
-Abre tu navegador y visita:
+El trabajo de v1.1.0 se hace en Cursor Cloud. GitHub es la fuente de persistencia.
 
-```bash
-http://localhost:8000
-```
+El flujo está descrito en [WORKFLOW.md](WORKFLOW.md). El plan de fases está en [PROJECT_PLAN.md](PROJECT_PLAN.md). Las instrucciones para agentes están en [AGENTS.md](AGENTS.md). El despliegue se describe, de forma anonimizada, en [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-## 📝 Metodología CSS
+Los cambios se preparan por fases, se revisan y solo se confirman con autorización expresa. La integración continua y el despliegue en producción son responsabilidades distintas. El despliegue previsto usa Plesk y la rama `main`. El disparador automático de esa publicación sigue pendiente de verificación.
 
-### BEM (Block Element Modifier)
+## Desarrollo asistido por inteligencia artificial
 
-```css
-/* Block */
-.layout { }
+Esta versión se desarrolla en Cursor Cloud con agentes de IA. El propietario define los requisitos, dirige el trabajo y toma las decisiones de arquitectura. Los agentes preparan cambios dentro de la fase autorizada.
 
-/* Element */
-.layout__aside { }
-.layout__content { }
+La supervisión y la revisión de esos cambios corresponden al propietario. El código y la documentación generados se validan antes de aceptarlos. No todas las páginas ni todas las funcionalidades de v1.1.0 han sido revisadas o probadas todavía.
 
-/* Modifier */
-.menu__link--active { }
-.gallery__item:hover { }
-```
+La atribución de los commits conserva, cuando Cursor Cloud la genera, el trabajo del agente y la participación del propietario. La publicación del sitio sigue siendo responsabilidad del propietario.
 
-### Variables CSS
+Las prácticas actuales son el trabajo por fases, la revisión humana y la persistencia en GitHub. Las pruebas automatizadas y GitHub Actions están planificadas para F08 y todavía no están implementadas. El despliegue en producción permanece separado de esa integración continua.
 
-```css
-:root {
-    --color-principal: #FFFFFF;
-    --color-secondary: #04B4E0;
-    --color-background: #F2F7F9;
-    --color-text: #555;
-}
-```
+## Documentación relacionada
 
-## 🌐 Navegadores Compatibles
+- [AGENTS.md](AGENTS.md)
+- [STATUS.md](STATUS.md)
+- [PROJECT_PLAN.md](PROJECT_PLAN.md)
+- [WORKFLOW.md](WORKFLOW.md)
+- [CHANGELOG.md](CHANGELOG.md)
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 
-- ✅ Chrome 90+
-- ✅ Firefox 88+
-- ✅ Safari 14+
-- ✅ Edge 90+
-- ✅ Opera 76+
+## Contacto
 
-## 📱 Dispositivos Testados
+- Sitio: [https://dev.antoniozurano.com](https://dev.antoniozurano.com)
+- GitHub: [https://github.com/AntonioZurano](https://github.com/AntonioZurano)
 
-- ✅ Desktop (1920x1080, 1366x768)
-- ✅ Tablets (iPad, Samsung Galaxy Tab)
-- ✅ Móviles (iPhone, Android)
+## Licencia
 
-## 🤝 Contribuciones
-
-Las contribuciones son bienvenidas. Para cambios importantes:
-
-1. Fork del proyecto
-2. Crear una rama para tu feature (`git checkout -b feature/AmazingFeature`)
-3. Commit de tus cambios (`git commit -m 'Add some AmazingFeature'`)
-4. Push a la rama (`git push origin feature/AmazingFeature`)
-5. Abrir un Pull Request
-
-## 📄 Licencia
-
-Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) para más detalles.
-
-## 📞 Contacto
-
-**Antonio Zurano** - Desarrollador FullStack
-
-- 🌐 **Website**: [dev.antoniozurano.com](https://dev.antoniozurano.com)
-- 💼 **LinkedIn**: [linkedin.com/in/antoniozurano](https://www.linkedin.com/in/antoniozurano/)
-- 🐱 **GitHub**: [github.com/AntonioZurano](https://github.com/AntonioZurano)
-- 🐦 **Twitter**: [@BlazquezZurano](https://twitter.com/BlazquezZurano)
-- 📧 **Email**: <contacto@antoniozurano.com>
-
----
-
-⭐ **¡No olvides darle una estrella al proyecto si te ha gustado!** ⭐
+Este proyecto usa la licencia MIT. Ver [LICENSE](LICENSE).

@@ -1,0 +1,213 @@
+# Plan de trabajo v1.1.0
+
+## Objetivo
+
+Actualizar el portfolio publicado en https://dev.antoniozurano.com para presentar a Antonio Zurano Blázquez como desarrollador Full Stack Python, con experiencia en backend, datos, APIs REST, automatización e inteligencia artificial, y con trayectoria previa en sistemas y telecomunicaciones.
+
+El sitio debe servir a reclutadores y a clientes profesionales. No se inventan experiencia, certificaciones, clientes, métricas ni estados de proyecto.
+
+## Decisiones de arquitectura
+
+| Id | Decisión |
+|---|---|
+| D01 | Mantener HTML5, CSS3 y JavaScript. |
+| D02 | Reservar Astro y TypeScript para v2.0.0. |
+| D03 | Mantener el alojamiento actual mediante Plesk. |
+| D04 | Mantener `main` como rama de producción. |
+| D05 | Trabajar en `feature/portfolio-v1.1.0`. |
+| D06 | No integrar la rama histórica `dev`. |
+| D07 | Mantener provisionalmente FormSubmit. |
+| D08 | Retirar el mapa de Google Maps en F06. |
+| D09 | Optimizar imágenes y utilizar WebP. |
+| D10 | Incorporar Playwright y GitHub Actions en F08. |
+| D11 | Mantener el blog fuera del menú hasta v2. |
+| D12 | Retirar cifras y testimonios sin acreditar. |
+| D13 | Mantener WordPress como categoría secundaria. |
+| D14 | No introducir backend ni base de datos en v1.1.0. |
+| D15 | Utilizar Cursor Cloud como entorno principal de desarrollo para esta versión. |
+| D16 | Utilizar GitHub como fuente de persistencia y continuidad entre sesiones Cloud. |
+| D17 | Realizar commits y push por fases previamente revisadas y autorizadas. |
+| D18 | Mantener separadas las responsabilidades de integración continua y despliegue en producción. |
+| D19 | Aceptar la atribución automática legítima de Cursor Cloud. Cursor Agent puede figurar como autor cuando el trabajo corresponde al agente Cloud, y Antonio Zurano Blázquez puede figurar como coautor cuando corresponde a su participación en la definición, dirección y desarrollo del proyecto. No ocultar ni reescribir esas atribuciones. El propietario conserva la supervisión, la revisión y la responsabilidad de la publicación. |
+
+No se crea un directorio de ADR en esta versión.
+
+## Objetivos iniciales de calidad
+
+- Navegación funcional por teclado.
+- Diseño responsive.
+- Ausencia de errores JavaScript.
+- Enlaces internos válidos.
+- Acceso al CV actualizado, cuando ese archivo exista y esté aprobado.
+- Imágenes optimizadas.
+- Objetivo de 300 KB por miniatura de proyecto.
+- Metadatos individuales por página.
+- Revisión de accesibilidad y rendimiento.
+- Pruebas sin enviar mensajes reales.
+- Compatibilidad con navegadores modernos.
+
+Resoluciones de referencia:
+
+- 360 x 800
+- 390 x 844
+- 768 x 1024
+- 1024 x 768
+- 1440 x 900
+- 1920 x 1080
+
+## Hallazgos de F00 que condicionan el plan
+
+- Contenido profesional desactualizado y home con poca información.
+- Sidebar y menú duplicados entre páginas.
+- CV enlazado fechado en julio de 2025.
+- Portfolio centrado en sitios WordPress.
+- Imágenes de proyecto muy pesadas y recursos sin uso.
+- Contraste insuficiente, menú móvil en un `div` y falta de enlace para saltar al contenido.
+- Formulario con etiquetas mal asociadas y `type="name"`.
+- Mapa de contacto sin cargar. `map.js`, `alert.js` y `loader.css` no están enlazados.
+- Errores de marcado y detalles CSS.
+- SEO genérico fuera de la home e imagen Open Graph inexistente.
+- `robots.txt` restringe CSS y JavaScript.
+- Enlaces con destino `#`.
+- Copyright, README y blog desactualizados.
+- Mockups antiguos rastreados por Git.
+- `main` sin protección y sin GitHub Actions.
+- El commit exclusivo de `dev` no se recupera.
+
+## Fases
+
+### F00 — Auditoría inicial
+
+- Objetivo: conocer el estado del repositorio, del sitio y del despliegue.
+- Alcance: preflight, revisión estática, comprobación local en navegador y consulta de solo lectura.
+- Archivos previstos: ninguno.
+- Criterios de aceptación: informe F00 entregado; rama local creada desde el SHA aprobado; sin cambios de aplicación.
+- Dependencias: ninguna.
+- Validaciones: preflight, fetch, inventario y revisión de páginas.
+- Estado: completada y aceptada.
+
+### F01 — Documentación y metodología
+
+- Objetivo: dejar documentado el trabajo de v1.1.0 y la continuidad en Cursor Cloud.
+- Alcance: solo documentación autorizada.
+- Archivos previstos: `AGENTS.md`, `README.md`, `WORKFLOW.md`, `PROJECT_PLAN.md`, `STATUS.md`, `CHANGELOG.md`, `docs/DEPLOYMENT.md`.
+- Criterios de aceptación: documentos coherentes; decisiones D01-D19 registradas; sin cambios en HTML, CSS, JS, imágenes ni PDF; sin commit ni push hasta autorización.
+- Dependencias: F00 aceptada.
+- Validaciones: estado de Git, inventario documental, enlaces relativos y ausencia de datos sensibles.
+- Estado: en revisión.
+
+### F02 — Renovación de Inicio
+
+- Objetivo: presentar en la home el perfil profesional objetivo.
+- Alcance: contenido, estructura y metadatos de `index.html`, sin adelantar el resto de páginas salvo ajustes imprescindibles de navegación compartida.
+- Archivos previstos: `index.html` y los estilos o scripts que la home necesite.
+- Criterios de aceptación: la home identifica el perfil Full Stack Python; incluye acceso a proyectos, currículum y contacto; no afirma experiencia no confirmada; tiene título y descripción propios.
+- Dependencias: F01 aprobada y publicada en la rama feature.
+- Validaciones: revisión de contenido, navegación y vista local en las resoluciones de referencia.
+- Estado: pendiente.
+
+### F03 — Renovación de Sobre mí
+
+- Objetivo: explicar trayectoria, servicios y forma de trabajo con datos confirmados.
+- Alcance: `sobre-mi.html`.
+- Archivos previstos: `sobre-mi.html`.
+- Criterios de aceptación: el texto distingue experiencia consolidada y formación; se retiran cifras y testimonios sin acreditar; no quedan enlaces `#` de clientes sin destino real.
+- Dependencias: F02.
+- Validaciones: revisión de contenido y enlaces.
+- Estado: pendiente.
+
+### F04 — Currículum y formación
+
+- Objetivo: alinear la página de currículum y el PDF descargable con la información aprobada.
+- Alcance: `curriculum.html` y el CV, cuando el propietario entregue el archivo actualizado.
+- Archivos previstos: `curriculum.html`, `CV/CV_Antonio_Zurano.pdf` u otro PDF aprobado.
+- Criterios de aceptación: formación y experiencia están separadas; el HTML cierra su estructura; el botón de descarga apunta al PDF aprobado; no se publican certificaciones no confirmadas.
+- Dependencias: F03 y CV actualizado.
+- Validaciones: descarga local del PDF y revisión de contenido.
+- Estado: pendiente. El CV nuevo sigue pendiente.
+
+### F05 — Portfolio de proyectos
+
+- Objetivo: mostrar proyectos verificados, con WordPress como categoría secundaria.
+- Alcance: `portafolio.html` y las imágenes necesarias.
+- Archivos previstos: `portafolio.html`, miniaturas optimizadas.
+- Criterios de aceptación: cada proyecto publicado tiene contenido y estado verificados; las miniaturas tienden al objetivo de 300 KB; no se enlazan repositorios privados como si fueran públicos.
+- Dependencias: F04 e información confirmada de cada proyecto.
+- Validaciones: enlaces, peso de imágenes y revisión visual.
+- Estado: pendiente.
+
+Candidatos, todavía no verificados para publicación:
+
+- CashFlow Control
+- RetailFlow Backend
+- RentFlow Control
+- Separador de Nóminas
+- E.S. Aguaderas
+- Automatizaciones con inteligencia artificial
+- Proyectos corporativos WordPress
+
+En proyectos privados se usarán casos de estudio públicos, capturas anonimizadas y documentación autorizada por el propietario.
+
+### F06 — Contacto y agradecimiento
+
+- Objetivo: dejar un contacto usable, accesible y sin mapa de Google.
+- Alcance: `contacto.html` y `gracias.html`. FormSubmit se mantiene de forma provisional.
+- Archivos previstos: `contacto.html`, `gracias.html`, y JavaScript o CSS asociados si hacen falta.
+- Criterios de aceptación: el mapa de Google Maps queda retirado; las etiquetas quedan asociadas a los campos; el tipo del campo nombre es válido; `gracias.html` es coherente con el resto del sitio; las pruebas no envían mensajes reales.
+- Dependencias: F05.
+- Validaciones: revisión del formulario sin envío real y navegación hasta la página de agradecimiento mediante acceso directo.
+- Estado: pendiente.
+
+### F07 — SEO, accesibilidad y responsive
+
+- Objetivo: corregir los problemas transversales que no pertenecen a una sola página.
+- Alcance: metadatos, contraste, teclado, menú móvil, `robots.txt`, `sitemap.xml` e imagen Open Graph.
+- Archivos previstos: páginas HTML, CSS, `robots.txt`, `sitemap.xml` y recursos SEO necesarios.
+- Criterios de aceptación: cada página pública tiene metadatos propios; existe imagen Open Graph; la navegación es usable por teclado; hay enlace para saltar al contenido; el menú móvil es un control accesible; las resoluciones de referencia no rompen el layout.
+- Dependencias: F02 a F06.
+- Validaciones: revisión de teclado, contraste, responsive y metadatos.
+- Estado: pendiente.
+
+### F08 — Pruebas automatizadas y CI
+
+- Objetivo: incorporar Playwright y GitHub Actions para validar el sitio estático.
+- Alcance: pruebas y workflow de calidad. Esto no despliega producción.
+- Archivos previstos: configuración de pruebas y workflow, solo en esta fase y con autorización.
+- Criterios de aceptación: las pruebas cubren navegación, páginas principales y errores relevantes; GitHub Actions ejecuta esas comprobaciones; no se envían formularios reales.
+- Dependencias: F07 y autorización para instalar dependencias y crear el workflow.
+- Validaciones: ejecución local de las pruebas y lectura del resultado de CI cuando exista.
+- Estado: pendiente.
+
+### F09 — Revisión final y Pull Request
+
+- Objetivo: revisar el conjunto de v1.1.0 y preparar el Pull Request hacia `main`.
+- Alcance: diff completo, documentación y evidencias.
+- Archivos previstos: ajustes menores derivados de la revisión y actualización de `STATUS.md` y `CHANGELOG.md`.
+- Criterios de aceptación: el Pull Request describe alcance, validaciones y limitaciones; no se fusiona sin autorización.
+- Dependencias: F08 y autorización para abrir el Pull Request.
+- Validaciones: revisión del diff y de las evidencias.
+- Estado: pendiente.
+
+### F10 — Publicación y validación
+
+- Objetivo: publicar de forma controlada y comprobar el resultado.
+- Alcance: merge autorizado, verificación del commit y comprobación del sitio publicado.
+- Archivos previstos: ninguno, salvo documentación de estado posterior.
+- Criterios de aceptación: el SHA de `main` está verificado; el propietario confirma el despliegue en Plesk; el contenido publicado corresponde a ese commit; el rollback sigue sin presentarse como probado si no se ha ensayado.
+- Dependencias: F09, verificación previa del disparador de despliegue y autorización de merge.
+- Validaciones: comprobación posterior en producción, incluida la caché de Cloudflare.
+- Estado: pendiente.
+
+## Trabajo diferido a v2.0.0
+
+- Astro
+- TypeScript
+- Componentes reutilizables
+- Colecciones de contenido
+- Blog técnico
+- Páginas individuales de proyectos
+- Posible backend de contacto
+- Integraciones de automatización
+- Mejoras de arquitectura
+
+Estas líneas no forman parte de la implementación de v1.1.0.
