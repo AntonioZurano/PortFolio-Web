@@ -23,6 +23,8 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - Portada profesional en `index.html`, con estilos propios en `assets/css/home.css`.
 - Presentación de tecnologías principales, tres proyectos destacados, especialidades, trayectoria resumida y cierre de contacto.
 - Página Sobre mí renovada, con estilos acotados en `assets/css/about.css`.
+- Página Currículum renovada, con estilos acotados en `assets/css/curriculum.css`.
+- PDF aprobado `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf`, incorporado en el commit `4bc5cdb`.
 
 ### Changed
 
@@ -37,7 +39,7 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - En escritorio el texto de la portada queda junto a la fotografía. En móvil y tablet el texto y las acciones aparecen primero y la fotografía queda centrada.
 - El título, la descripción, Open Graph, Twitter y JSON-LD de la portada describen el contenido visible.
 - Open Graph, Twitter y JSON-LD usan temporalmente `assets/img/default-user.jpg` porque `assets/img/og-image.jpg` todavía no existe. La sustitución queda para F07.
-- El botón de descarga de la portada sigue apuntando al PDF provisional `CV/CV_Antonio_Zurano.pdf`. No se presenta como un currículum nuevo.
+- El botón de descarga de la portada sigue apuntando a `CV/CV_Antonio_Zurano.pdf`. Desde F04 ese archivo contiene el PDF aprobado.
 - `assets/css/layout.css` retira las reglas de la portada provisional y conserva los estilos de encabezado que sigue usando `gracias.html`.
 - En pantallas de menos de 768 px, las acciones «Ver proyectos», «Descargar CV» y «Contactar» quedan en una columna, con botones del mismo ancho y separación uniforme.
 - Las tarjetas de RentFlow Control y RetailFlow Backend describen la utilidad verificada de cada proyecto y conservan la etiqueta «En desarrollo · código privado».
@@ -45,6 +47,8 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - `sobre-mi.html` presenta la trayectoria en sistemas y telecomunicaciones, el trabajo freelance en desarrollo web desde 2022, el trabajo actual Full Stack Python, las especialidades y la forma de trabajo.
 - Sobre mí deja el email y el teléfono en Contacto y enlaza Currículum, Proyectos y Contacto.
 - El título y la descripción de Sobre mí describen el contenido visible. Canonical, Open Graph y JSON-LD siguen pendientes de F07.
+- `curriculum.html` resume el CV aprobado: perfil, experiencia, competencias descriptivas, formación, certificación AZ-900, proyectos, idiomas y disponibilidad. El correo profesional visible es `azurano@outlook.es`.
+- `CV/CV_Antonio_Zurano.pdf` pasa a ser una copia exacta del PDF aprobado, y se conserva el archivo con nombre descriptivo.
 
 ### Fixed
 
@@ -52,3 +56,4 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - La fotografía de la portada deja de adelantarse al texto en pantallas estrechas.
 - Las tarjetas privadas de la portada dejan de repetir la ausencia de despliegue y de repositorio público como descripción principal.
 - Sobre mí deja de publicar reseñas, logos de clientes, contadores y el bloque comentado de precios sin acreditar.
+- Currículum deja de mezclar formación con experiencia, de usar barras y porcentajes de habilidades y de publicar identificadores de certificado sin verificar. El HTML cierra su estructura.

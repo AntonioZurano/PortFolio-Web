@@ -1,0 +1,166 @@
+/* Curriculum page layout for v1.1.0. Scoped to curriculum.html. */
+
+.content__cv {
+    max-width: 68rem;
+}
+
+.cv__header,
+.cv__section,
+.cv__close {
+    margin-top: var(--space-7);
+}
+
+.cv__header {
+    margin-top: 0;
+}
+
+.cv__title {
+    margin: 0 0 var(--space-4);
+}
+
+.cv__name,
+.cv__role,
+.cv__focus,
+.cv__meta,
+.cv__availability,
+.cv__section p,
+.cv__close p,
+.cv__card p,
+.cv__item p {
+    margin: 0 0 var(--space-3);
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+}
+
+.cv__name {
+    color: var(--color-text);
+    font-size: var(--text-xl);
+    font-weight: 600;
+}
+
+.cv__role {
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+.cv__section h2,
+.cv__close h2 {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-xl);
+}
+
+.cv__subhead {
+    margin: var(--space-5) 0 var(--space-3);
+    font-size: var(--text-lg);
+}
+
+.cv__timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cv__item + .cv__item {
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+}
+
+.cv__when,
+.cv__where,
+.cv__status,
+.cv__tech {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.cv__item h3,
+.cv__card h3 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-lg);
+}
+
+.cv__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.cv__card {
+    min-width: 0;
+    padding: var(--space-5);
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.cv__card p:last-child,
+.cv__item p:last-child,
+.cv__section p:last-child {
+    margin-bottom: 0;
+}
+
+.cv__list {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+}
+
+.cv__list li + li {
+    margin-top: var(--space-2);
+}
+
+.cv__download {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin: var(--space-5) 0 0;
+}
+
+.cv__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-pill);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.cv__button:hover {
+    text-decoration: underline;
+}
+
+.cv__button--secondary {
+    border-color: var(--color-control-border);
+    background: var(--color-card);
+    color: var(--color-text);
+}
+
+.cv__meta a,
+.cv__close a,
+.cv__card a {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+    .cv__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .cv__download {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cv__button {
+        width: 100%;
+    }
+}

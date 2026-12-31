@@ -26,7 +26,7 @@ El SHA aprobado expresamente por el propietario tiene prioridad cuando es poster
 | F02.2 | Diseño y contenido de la portada | Completada y persistida |
 | F02.3 | Validación visual y responsive | Pendiente |
 | F03 | Renovación de Sobre mí | Completada y persistida |
-| F04 | Currículum y formación | Pendiente |
+| F04 | Currículum y formación | Completada y persistida |
 | F05 | Portfolio de proyectos | Pendiente |
 | F06 | Contacto y agradecimiento | Pendiente |
 | F07 | SEO, accesibilidad y responsive | Pendiente |
@@ -34,9 +34,9 @@ El SHA aprobado expresamente por el propietario tiene prioridad cuando es poster
 | F09 | Revisión final y Pull Request | Pendiente |
 | F10 | Publicación y validación | Pendiente |
 
-F01, F01.1, F02.1, F02.2 y F03 están persistidas en `feature/portfolio-v1.1.0`. F02.3 no debe iniciarse sin autorización expresa. F03 queda pendiente de revisión del propietario. No hay Pull Request ni merge de esta versión.
+F01, F01.1, F02.1, F02.2, F03 y F04 están persistidas en `feature/portfolio-v1.1.0`. F02.3 no debe iniciarse sin autorización expresa. F03 y F04 quedan pendientes de revisión del propietario. No hay Pull Request ni merge de esta versión.
 
-El SHA del commit de F03 se verifica después del push y no se registra dentro de ese mismo commit.
+El SHA del commit de F04 se verifica después del push y no se registra dentro de ese mismo commit. El commit `4bc5cdb26e443c1d999c1aeaa05ea31c98645c2f` añadió el PDF aprobado `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf` y forma parte de esta rama.
 
 ## Decisiones confirmadas
 
@@ -67,19 +67,19 @@ Resumen operativo:
 - Plesk muestra una URL de webhook generada. La revisión de GitHub no mostró webhooks registrados. El disparador automático sigue pendiente de verificación.
 - El rollback no está documentado como procedimiento probado.
 - La fotografía personal sigue en `assets/img/default-user.jpg`.
-- El CV enlazado sigue siendo `CV/CV_Antonio_Zurano.pdf` hasta F04. La portada no lo presenta como un PDF nuevo.
+- El CV enlazado sigue en la ruta pública `CV/CV_Antonio_Zurano.pdf`. Desde F04 ese archivo contiene el PDF aprobado, idéntico a `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf`.
 - `assets/img/og-image.jpg` no existe. La portada usa de forma temporal `https://dev.antoniozurano.com/assets/img/default-user.jpg` en Open Graph, Twitter y JSON-LD. La sustitución corresponde a F07.
 
 ## Limitaciones reales de F02.2
 
-- La portada presenta el perfil profesional. Sobre mí ya recoge la trayectoria, el trabajo actual y las especialidades. Currículum, proyectos y contacto conservan textos y estructuras anteriores.
+- La portada presenta el perfil profesional. Sobre mí ya recoge la trayectoria, el trabajo actual y las especialidades. El currículum se renovó en F04. Proyectos y contacto conservan textos y estructuras anteriores.
 - En móvil, por debajo de 768 px, las tres acciones de la presentación quedan en una columna, con el mismo ancho y la misma separación. Desde 768 px conservan la fila del diseño de escritorio.
-- El PDF de currículum sigue siendo el archivo provisional de julio de 2025 hasta F04.
+- El PDF de julio de 2025 quedó sustituido en F04. La ruta pública de descarga no cambia.
 - RentFlow Control se presenta como gestión de alquileres en desarrollo con Django y PostgreSQL: contratos, cargos de renta y cobros. En `development`, HEAD `005286dd1910b2e2d815e1cc93c6ff306474d088`, existen esos servicios y no hay interfaz de negocio. `docs/STATUS.md` y el README de esa rama siguen desfasados respecto al merge de M06.2. La generación automática de rentas, la interfaz y el despliegue siguen pendientes. La portada no enlaza el repositorio privado ni presenta el producto como terminado.
 - CashFlow Control enlaza únicamente el caso de estudio público. La versión 3.3.1 y el despliegue en Ubuntu proceden de esa documentación, con evidencia del operador, y no de una inspección independiente del servidor. La inteligencia artificial prevista para v4.0 no se presenta como función implementada.
 - RetailFlow Backend se presenta como API de inventario con Python, FastAPI, SQLAlchemy y PostgreSQL, con movimientos de stock, validación de cantidades y fechas, y bloqueo del artículo ante salidas simultáneas. Esas reglas están documentadas en el README de `main` `8926ff78d89de07e3fa14ddfdf314bd77dd9e5f9`. El repositorio privado es más amplio que esa tarjeta y no se enlaza. No se afirma despliegue.
 - Proyectos mantiene los sitios WordPress existentes. El rediseño definitivo corresponde a F05.
-- El currículum conserva las barras de habilidades hasta F04.
+- El currículum ya no usa barras ni porcentajes de habilidades.
 - Contacto conserva el formulario FormSubmit y el mapa hasta F06.
 - El blog permanece fuera del menú y solo recibe la compatibilidad mínima con los tokens visuales.
 - La validación de esta fase se ha hecho en Chrome headless del entorno Cloud, sin lector de pantalla y sin pruebas contra producción. No se ha enviado el formulario.
@@ -88,7 +88,7 @@ Resumen operativo:
 
 ## Limitaciones reales de F03
 
-- Sobre mí distingue la experiencia consolidada en sistemas y telecomunicaciones, el trabajo freelance en desarrollo web desde 2022 y la formación reciente. No nombra centros, títulos, fechas ni certificaciones; ese detalle sigue en F04.
+- Sobre mí distingue la experiencia consolidada en sistemas y telecomunicaciones, el trabajo freelance en desarrollo web desde 2022 y la formación reciente. No nombra centros, títulos, fechas ni certificaciones; ese detalle está en Currículum desde F04.
 - La fecha de inicio freelance procede del CV disponible `CV/CV_Antonio_Zurano.pdf`, que indica diseñador web freelance desde 2022. Esa fecha no se presenta como años de experiencia con Python.
 - La página no nombra clientes, no publica resultados y no describe funciones de proyectos en desarrollo.
 - Email y teléfono permanecen en `contacto.html`.
@@ -101,14 +101,13 @@ Resumen operativo:
 - Autorización para iniciar F02.3: pendiente.
 - Verificación del mecanismo real de sincronización entre GitHub y Plesk: pendiente.
 - Documentación y validación del rollback: pendiente.
-- CV actualizado: pendiente de incorporar.
 - Información y estado de los proyectos candidatos restantes de F05: pendiente de verificar. La portada ya resume RentFlow Control, CashFlow Control y RetailFlow Backend con el estado comprobado en esta fase.
-- Textos profesionales de currículum, proyectos y contacto: pendientes de las fases correspondientes.
+- Textos profesionales de proyectos y contacto: pendientes de las fases correspondientes.
 - Cifras, testimonios y clientes sin acreditar: no deben reutilizarse.
 
 ## Hallazgos de F00 todavía abiertos
 
-El sitio publicado en `main` sigue mostrando el contenido anterior a v1.1.0. En la rama de trabajo, F02.1 sustituye la navegación lateral, aplica la base visual y los temas, F02.2 sustituye la portada provisional por la presentación profesional y F03 renueva Sobre mí. Siguen pendientes el CV de julio de 2025, el currículum, el portfolio, las imágenes pesadas, el formulario, el mapa, el SEO transversal y la imagen Open Graph definitiva.
+El sitio publicado en `main` sigue mostrando el contenido anterior a v1.1.0. En la rama de trabajo, F02.1 sustituye la navegación lateral, aplica la base visual y los temas, F02.2 sustituye la portada provisional por la presentación profesional, F03 renueva Sobre mí y F04 renueva Currículum y el PDF descargable. Siguen pendientes el portfolio, las imágenes pesadas, el formulario, el mapa, el SEO transversal y la imagen Open Graph definitiva.
 
 ## Próximos pasos
 
@@ -123,4 +122,17 @@ No usar el historial de una conversación anterior como fuente principal.
 1. Leer `AGENTS.md`, este archivo, `PROJECT_PLAN.md`, `WORKFLOW.md` y `README.md`.
 2. Verificar que el remoto es `AntonioZurano/PortFolio-Web`.
 3. Verificar la rama y el SHA aprobado. Si el propietario ha aprobado un SHA posterior, ese SHA prevalece.
-4. Tratar F02.2 y F03 como persistidas. No iniciar F02.3 sin autorización expresa. El SHA de F03 se comprueba en el remoto después del push. F03 sigue pendiente de revisión del propietario.
+4. Tratar F02.2, F03 y F04 como persistidas. No iniciar F02.3 sin autorización expresa. El SHA de F04 se comprueba en el remoto después del push. F03 y F04 siguen pendientes de revisión del propietario.
+
+## Limitaciones reales de F04
+
+- Currículum resume el CV aprobado y ofrece el PDF completo para descargar. No reproduce las dos páginas del PDF.
+- El correo profesional `azurano@outlook.es` aparece en Currículum. `contacto.html` conserva `info@antoniozurano.com` hasta F06.
+- RentFlow Control y RetailFlow Backend se identifican como proyectos en desarrollo y de código privado. No se enlazan sus repositorios. RetailFlow no presenta NiceGUI.
+- El proyecto de extractos financieros se describe según el CV aprobado. Currículum no le atribuye publicación ni un despliegue verificado aparte.
+- CashFlow Control enlaza únicamente el caso de estudio público.
+- `portafolio.html` conserva los proyectos anteriores hasta F05. Currículum no enlaza esa página desde las fichas de proyecto.
+- Canonical, Open Graph y JSON-LD de Currículum quedan para F07.
+- Los PDF históricos `CV Antonio Zurano_1.pdf` y `CV_Antonio_Zurano_2.pdf` se conservan y no están enlazados.
+- La validación de esta fase se ha hecho en local, en ambos temas y en las resoluciones pedidas, sin lector de pantalla y sin pruebas contra producción.
+- F02.3 sigue pendiente y no forma parte de esta fase.

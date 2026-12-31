@@ -169,7 +169,8 @@ Resoluciones de referencia:
 - Criterios de aceptación: formación y experiencia están separadas; el HTML cierra su estructura; el botón de descarga apunta al PDF aprobado; no se publican certificaciones no confirmadas.
 - Dependencias: F03 y CV actualizado.
 - Validaciones: descarga local del PDF y revisión de contenido.
-- Estado: pendiente. El CV nuevo sigue pendiente.
+- Realizado: `curriculum.html` resume el CV aprobado, con perfil, experiencia, competencias, formación, certificación, proyectos, idiomas y disponibilidad. Formación y experiencia quedan separadas. Las barras y los identificadores de certificado se retiran. El correo profesional visible es `azurano@outlook.es`. `contacto.html` no se modifica. RentFlow Control figura con Django 5.2 y PostgreSQL. RetailFlow Backend y RentFlow Control se identifican como proyectos en desarrollo y de código privado. El proyecto de extractos financieros se describe según el CV, sin presentar publicación ni despliegue. CashFlow Control enlaza su caso de estudio público. La ruta pública de descarga sigue siendo `CV/CV_Antonio_Zurano.pdf`, con los bytes del PDF aprobado. Se conserva también `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf`. Los estilos nuevos están en `assets/css/curriculum.css`. El título y la descripción son propios. Canonical, Open Graph y JSON-LD siguen en F07.
+- Estado: completada y persistida. El SHA se verifica después del push y no se registra en este mismo cambio. Queda pendiente la revisión del propietario.
 
 ### F05 — Portfolio de proyectos
 
