@@ -29,6 +29,7 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - Miniaturas WebP de Separador de Nóminas, Trofeos Zurano, Garbi Contraincendios, Correduría Tomás Periago, Carri Aluminios y Zurano y Blazquez.
 - Página de Contacto renovada, con estilos acotados en `assets/css/contact.css`.
 - Página de Agradecimiento renovada, con el mismo sistema visual.
+- Imagen social `assets/img/og-image.jpg` de 1200 × 630 con el nombre, el perfil Full Stack Python y la fotografía actual.
 
 ### Changed
 
@@ -42,7 +43,7 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - La portada deja de ser provisional: presenta a Antonio Zurano Blázquez como desarrollador Full Stack Python, con ubicación en Lorca, Murcia, e interés en oportunidades remotas.
 - En escritorio el texto de la portada queda junto a la fotografía. En móvil y tablet el texto y las acciones aparecen primero y la fotografía queda centrada.
 - El título, la descripción, Open Graph, Twitter y JSON-LD de la portada describen el contenido visible.
-- Open Graph, Twitter y JSON-LD usan temporalmente `assets/img/default-user.jpg` porque `assets/img/og-image.jpg` todavía no existe. La sustitución queda para F07.
+- Open Graph, Twitter y el JSON-LD `Person` de Inicio usan `assets/img/og-image.jpg`.
 - El botón de descarga de la portada sigue apuntando a `CV/CV_Antonio_Zurano.pdf`. Desde F04 ese archivo contiene el PDF aprobado.
 - `assets/css/layout.css` retira las reglas de la portada provisional y conserva los estilos de encabezado que sigue usando `gracias.html`.
 - En pantallas de menos de 768 px, las acciones «Ver proyectos», «Descargar CV» y «Contactar» quedan en una columna, con botones del mismo ancho y separación uniforme.
@@ -50,16 +51,28 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - La tarjeta de CashFlow Control explica la gestión de caja y tesorería y mantiene el enlace al caso de estudio, la versión 3.3.1 y el despliegue documentado en Ubuntu.
 - `sobre-mi.html` presenta la trayectoria en sistemas y telecomunicaciones, el trabajo freelance en desarrollo web desde 2022, el trabajo actual Full Stack Python, las especialidades y la forma de trabajo.
 - Sobre mí deja el email y el teléfono en Contacto y enlaza Currículum, Proyectos y Contacto.
-- El título y la descripción de Sobre mí describen el contenido visible. Canonical, Open Graph y JSON-LD siguen pendientes de F07.
+- El título y la descripción de Sobre mí describen el contenido visible. F07 añade canonical, Open Graph y Twitter.
 - `curriculum.html` resume el CV aprobado: perfil, experiencia, competencias descriptivas, formación, certificación AZ-900, proyectos, idiomas y disponibilidad. El correo profesional visible es `azurano@outlook.es`.
 - `CV/CV_Antonio_Zurano.pdf` pasa a ser una copia exacta del PDF aprobado, y se conserva el archivo con nombre descriptivo.
 - `portafolio.html` deja la galería anterior y presenta proyectos de software como categoría principal y trabajos web como categoría secundaria.
-- El título y la descripción de Proyectos describen el contenido visible. Canonical, Open Graph y JSON-LD siguen pendientes de F07.
+- El título y la descripción de Proyectos describen el contenido visible. F07 añade canonical, Open Graph y Twitter.
 - Inicio y Currículum enlazan las fichas de RentFlow Control, CashFlow Control y RetailFlow Backend. CashFlow Control conserva el enlace al caso de estudio. El botón «Ver proyectos» de la portada sigue apuntando a `#proyectos`.
 - `STATUS.md`, `PROJECT_PLAN.md` y este archivo registran la validación visual, responsive y de teclado de F02.3. La revisión no requirió cambios de HTML, CSS ni JavaScript.
 - `contacto.html` muestra Lorca, Murcia, el teléfono como enlace `tel:` y `azurano@outlook.es` como enlace `mailto:`. El perfil visible es Desarrollador Full Stack Python.
 - El formulario de contacto asocia cada etiqueta con su campo y usa tipos válidos. El destino de FormSubmit sigue siendo `azubla75@gmail.com` y `_cc` pasa a `azurano@outlook.es`.
 - `gracias.html` usa el título «Mensaje enviado» y el texto «Gracias por tu mensaje. Te responderé en cuanto pueda.»
+- Inicio, Sobre mí, Currículum, Proyectos y Contacto publican canonical, Open Graph y Twitter con el dominio `https://dev.antoniozurano.com`.
+- `gracias.html` y `blog.html` usan `noindex, follow` y quedan fuera del sitemap.
+- El sitemap lista solo Inicio, Sobre mí, Currículum, Proyectos y Contacto, con `lastmod` `2027-01-01`.
+- `robots.txt` permite el rastreo de las páginas y de sus recursos, y declara el sitemap.
+- La descripción de `manifest.json` identifica el portfolio como el de un desarrollador Full Stack Python.
+- El título y la descripción de `blog.html` describen el archivo del blog, que sigue fuera del menú principal.
+- Si el foco sale del menú móvil abierto, el menú se cierra y el foco permanece en el elemento de destino.
+- Los enlaces del pie y varios controles de acción tienen un área interactiva mayor, sin cambiar la composición general.
+
+### Removed
+
+- Los PDF históricos `CV/CV Antonio Zurano_1.pdf` y `CV/CV_Antonio_Zurano_2.pdf`, que no estaban enlazados desde ninguna página ni recurso publicado.
 
 ### Fixed
 
@@ -70,3 +83,4 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - Currículum deja de mezclar formación con experiencia, de usar barras y porcentajes de habilidades y de publicar identificadores de certificado sin verificar. El HTML cierra su estructura.
 - Proyectos deja de publicar Esther Moreno Psicología, de atribuir SEO o PHP a medida sin evidencia y de usar las capturas PNG de varios megabytes.
 - Contacto deja de mostrar el hueco del mapa, las etiquetas sin asociar, `type="name"` y el correo `info@antoniozurano.com`.
+- El blog recibe el enlace de salto, un botón de menú con un solo icono según el estado, cierre con Escape, nombres accesibles y una jerarquía de encabezados que empieza en el `h1`. Los enlaces `href="#"` sin destino real quedan retirados.

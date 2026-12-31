@@ -42,6 +42,18 @@ a {
     color: var(--color-accent);
 }
 
+.home-card a,
+.home-section > p a,
+.about__more a,
+.cv__card a,
+.cv__close a,
+.projects__links a,
+.projects__close a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
+}
+
 :focus {
     outline: none;
 }

@@ -3,11 +3,12 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Portfolio Antonio Zurano</title>
+    <title>Blog | Antonio Zurano Blázquez</title>
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
-        content="Esta es una página web personal donde comparto mi portafolio de proyectos, mi experiencia laboral y mis habilidades en desarrollo web.">
+        content="Archivo del blog de Antonio Zurano Blázquez. Esta página no forma parte de la navegación actual del portfolio.">
+    <meta name="robots" content="noindex, follow">
 
     <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,6 +68,7 @@
 
 
 <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
     <!-- Layout Principal -->
     <div class="layout">
@@ -79,15 +81,14 @@
                 <div class="user-info__general">
                     <div class="user-info__container-image">
                         <img src="assets/img/default-user.jpg" class="user-info__image"
-                            alt="Foto de perfil del usuario" />
-                        <!--aquí la sombra-->
+                            alt="Fotografía de Antonio Zurano Blázquez" />
                     </div>
-                    <h2 class="user-info__name">Antonio Zurano</h2>
-                    <h3 class="user-info__job">Desarrollador y Programador FullStack</h3>
+                    <p class="user-info__name">Antonio Zurano</p>
+                    <p class="user-info__job">Desarrollador Full Stack Python</p>
                 </div>
 
                 <!-- Menú de navegacion -->
-                <nav class="layout__menu">
+                <nav class="layout__menu" id="menu-blog" aria-label="Blog">
                     <ul class="menu__list">
 
                         <li class="menu__option">
@@ -140,23 +141,23 @@
                     <ul class="links__social">
 
                         <li class="social__option">
-                            <a href="https://www.facebook.com/antonio.zuranoblazquez" class="social__link" title="Facebook" >
-                                <i class="social__icon fab fa-facebook"></i>
+                            <a href="https://www.facebook.com/antonio.zuranoblazquez" class="social__link" aria-label="Facebook de Antonio Zurano">
+                                <i class="social__icon fab fa-facebook" aria-hidden="true"></i>
                             </a>
                         </li>
                         <li class="social__option">
-                            <a href="https://github.com/AntonioZurano" class="social__link" title="GitHub">
-                                <i class="social__icon fab fa-github"></i>
+                            <a href="https://github.com/AntonioZurano" class="social__link" aria-label="GitHub de Antonio Zurano">
+                                <i class="social__icon fab fa-github" aria-hidden="true"></i>
                             </a>
                         </li>
                         <li class="social__option">
-                            <a href="https://www.linkedin.com/in/antoniozurano/" class="social__link" title="Linkedin">
-                                <i class="social__icon fab fa-linkedin"></i>
+                            <a href="https://www.linkedin.com/in/antoniozurano/" class="social__link" aria-label="LinkedIn de Antonio Zurano">
+                                <i class="social__icon fab fa-linkedin" aria-hidden="true"></i>
                             </a>
                         </li>  
                         <li class="social__option">
-                            <a href="https://twitter.com/BlazquezZurano" class="social__link" title="X">
-                                <i class="social__icon fab fa-x"></i>
+                            <a href="https://twitter.com/BlazquezZurano" class="social__link" aria-label="X de Antonio Zurano">
+                                <i class="social__icon fab fa-x" aria-hidden="true"></i>
                             </a>
                         </li>                                     
                     </ul>
@@ -181,14 +182,14 @@
 
 
         <!-- Menu Responsive -->
-        <div class="layout__menu-toggle">
-            <i class="menu-toggle__icon fa-solid fa-bars"></i>
-            <i class="menu-toggle__icon fa-solid fa-xmark"></i>
-        </div>
+        <button class="layout__menu-toggle" type="button" aria-expanded="false" aria-controls="menu-blog" aria-label="Abrir menú">
+            <i class="menu-toggle__icon menu-toggle__icon--open fa-solid fa-bars" aria-hidden="true"></i>
+            <i class="menu-toggle__icon menu-toggle__icon--close fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
 
         <!-- Contenido principal -->
 
-        <main class="layout__content">
+        <main id="contenido" class="layout__content">
 
             <section class="content__page content__blog">
                 <!-- ESTE CONTENIDO CAMBIA EN CADA PAGINA DEL SITIO WEB -->
@@ -202,20 +203,19 @@
                     <article class="articles__article">
                         <div class="article__top">
                             <div class="article__category">Desarrollo</div>
-                            <a href="#" class="article__image-link">
+                            <div class="article__image-link">
                                 <div class="article__mask">
-                                    <img src="assets/img/articulo-1.jpg" class="article__image" alt="Imagen del blog" />
+                                    <img src="assets/img/articulo-1.jpg" class="article__image" alt="Como aprender a programar en 2023" />
                                 </div>
                                 <div class="article__logo">
-                                    <i class="article__icon fa-solid fa-book"></i>
+                                    <i class="article__icon fa-solid fa-book" aria-hidden="true"></i>
                                 </div>
+                            </div>
                         </div>
 
                         <div class="article__bottom">
                             <time class="article__date" datetime="2023-08-30">30/08/2023</time>
-                            <a href="#" class="article__link">
-                                <h2 class="article__title">Como aprender a programar en 2023</h2>
-                            </a>
+                            <h2 class="article__title">Como aprender a programar en 2023</h2>
                         </div>
 
                     </article>
@@ -223,20 +223,19 @@
                     <article class="articles__article">
                         <div class="article__top">
                             <div class="article__category">Desarrollo</div>
-                            <a href="#" class="article__image-link">
+                            <div class="article__image-link">
                                 <div class="article__mask">
-                                    <img src="assets/img/articulo-2.jpg" class="article__image" alt="Imagen del blog" />
+                                    <img src="assets/img/articulo-2.jpg" class="article__image" alt="Cómo hacer animaciones en CSS" />
                                 </div>
                                 <div class="article__logo">
-                                    <i class="article__icon fa-solid fa-book"></i>
+                                    <i class="article__icon fa-solid fa-book" aria-hidden="true"></i>
                                 </div>
+                            </div>
                         </div>
 
                         <div class="article__bottom">
                             <time class="article__date" datetime="2023-09-30">30/09/2023</time>
-                            <a href="#" class="article__link">
-                                <h2 class="article__title">Cómo hacer animaciones en CSS</h2>
-                            </a>
+                            <h2 class="article__title">Cómo hacer animaciones en CSS</h2>
                         </div>
 
                     </article>
@@ -244,20 +243,19 @@
                     <article class="articles__article">
                         <div class="article__top">
                             <div class="article__category">Desarrollo</div>
-                            <a href="#" class="article__image-link">
+                            <div class="article__image-link">
                                 <div class="article__mask">
-                                    <img src="assets/img/articulo-3.jpg" class="article__image" alt="Imagen del blog" />
+                                    <img src="assets/img/articulo-3.jpg" class="article__image" alt="Cómo usar el LocalStorage en JS" />
                                 </div>
                                 <div class="article__logo">
-                                    <i class="article__icon fa-solid fa-book"></i>
+                                    <i class="article__icon fa-solid fa-book" aria-hidden="true"></i>
                                 </div>
+                            </div>
                         </div>
 
                         <div class="article__bottom">
                             <time class="article__date" datetime="2023-10-30">30/10/2023</time>
-                            <a href="#" class="article__link">
-                                <h2 class="article__title">Cómo usar el LocalStorage en JS</h2>
-                            </a>
+                            <h2 class="article__title">Cómo usar el LocalStorage en JS</h2>
                         </div>
 
                     </article>
@@ -265,20 +263,19 @@
                     <article class="articles__article">
                         <div class="article__top">
                             <div class="article__category">Desarrollo</div>
-                            <a href="#" class="article__image-link">
+                            <div class="article__image-link">
                                 <div class="article__mask">
-                                    <img src="assets/img/articulo-4.jpg" class="article__image" alt="Imagen del blog" />
+                                    <img src="assets/img/articulo-4.jpg" class="article__image" alt="Cómo maquetar una web" />
                                 </div>
                                 <div class="article__logo">
-                                    <i class="article__icon fa-solid fa-book"></i>
+                                    <i class="article__icon fa-solid fa-book" aria-hidden="true"></i>
                                 </div>
+                            </div>
                         </div>
 
                         <div class="article__bottom">
                             <time class="article__date" datetime="2023-08-30">01/06/2024</time>
-                            <a href="#" class="article__link">
-                                <h2 class="article__title">Cómo maquetar una web</h2>
-                            </a>
+                            <h2 class="article__title">Cómo maquetar una web</h2>
                         </div>
 
                     </article>

@@ -29,14 +29,14 @@ El SHA aprobado expresamente por el propietario tiene prioridad cuando es poster
 | F04 | Currículum y formación | Completada y persistida |
 | F05 | Portfolio de proyectos | Completada y persistida |
 | F06 | Contacto y agradecimiento | Completada y persistida |
-| F07 | SEO, accesibilidad y responsive | Pendiente |
+| F07 | SEO, accesibilidad y responsive | Completada y persistida |
 | F08 | Pruebas automatizadas y CI | Pendiente |
 | F09 | Revisión final y Pull Request | Pendiente |
 | F10 | Publicación y validación | Pendiente |
 
-F01, F01.1, F02.1, F02.2, F02.3, F03, F04, F05 y F06 están persistidas en `feature/portfolio-v1.1.0`. F02.3, F03, F04, F05 y F06 quedan pendientes de revisión del propietario. No hay Pull Request ni merge de esta versión.
+F01, F01.1, F02.1, F02.2, F02.3, F03, F04, F05, F06 y F07 están persistidas en `feature/portfolio-v1.1.0`. F02.3, F03, F04, F05, F06 y F07 quedan pendientes de revisión del propietario. No hay Pull Request ni merge de esta versión.
 
-El SHA del commit de F06 se verifica después del push y no se registra dentro de ese mismo commit. El commit `4bc5cdb26e443c1d999c1aeaa05ea31c98645c2f` añadió el PDF aprobado `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf` y forma parte de esta rama.
+El SHA del commit de F07 se verifica después del push y no se registra dentro de ese mismo commit. El commit `4bc5cdb26e443c1d999c1aeaa05ea31c98645c2f` añadió el PDF aprobado `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf` y forma parte de esta rama.
 
 ## Decisiones confirmadas
 
@@ -68,7 +68,7 @@ Resumen operativo:
 - El rollback no está documentado como procedimiento probado.
 - La fotografía personal sigue en `assets/img/default-user.jpg`.
 - El CV enlazado sigue en la ruta pública `CV/CV_Antonio_Zurano.pdf`. Desde F04 ese archivo contiene el PDF aprobado, idéntico a `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf`.
-- `assets/img/og-image.jpg` no existe. La portada usa de forma temporal `https://dev.antoniozurano.com/assets/img/default-user.jpg` en Open Graph, Twitter y JSON-LD. La sustitución corresponde a F07.
+- La imagen social es `assets/img/og-image.jpg`, de 1200 × 630 y 48 700 bytes. Open Graph, Twitter y el JSON-LD de Inicio usan `https://dev.antoniozurano.com/assets/img/og-image.jpg`.
 
 ## Limitaciones reales de F02.2
 
@@ -81,7 +81,7 @@ Resumen operativo:
 - Proyectos presenta primero los proyectos de software y, como categoría secundaria, los trabajos web confirmados.
 - El currículum ya no usa barras ni porcentajes de habilidades.
 - Contacto mantiene FormSubmit de forma provisional. F06 retira el mapa y renueva el formulario.
-- El blog permanece fuera del menú y solo recibe la compatibilidad mínima con los tokens visuales.
+- El blog permanece fuera del menú principal. F07 le aplica la corrección mínima de accesibilidad y navegación, sin rediseñar su contenido editorial.
 - La validación de esta fase se ha hecho en Chrome headless del entorno Cloud, sin lector de pantalla y sin pruebas contra producción. No se ha enviado el formulario.
 - LinkedIn ha respondido con un bloqueo habitual a peticiones automatizadas. El enlace se conserva porque ya figura en el sitio; no se ha comprobado la página en un navegador con sesión.
 - No se ha publicado ni desplegado esta rama.
@@ -92,7 +92,7 @@ Resumen operativo:
 - La fecha de inicio freelance procede del CV disponible `CV/CV_Antonio_Zurano.pdf`, que indica diseñador web freelance desde 2022. Esa fecha no se presenta como años de experiencia con Python.
 - La página no nombra clientes, no publica resultados y no describe funciones de proyectos en desarrollo.
 - Email y teléfono permanecen en `contacto.html`.
-- Canonical, Open Graph y JSON-LD de esta página quedan para F07.
+- F07 añade canonical, Open Graph y Twitter a Sobre mí. JSON-LD permanece solo en Inicio.
 - La validación de esta fase se ha hecho en local, en ambos temas y en las resoluciones pedidas, sin lector de pantalla y sin pruebas contra producción.
 - Esta fase no incluía la validación visual de F02.3. Esa revisión queda registrada más abajo.
 
@@ -105,13 +105,13 @@ Resumen operativo:
 
 ## Hallazgos de F00 todavía abiertos
 
-El sitio publicado en `main` sigue mostrando el contenido anterior a v1.1.0. En la rama de trabajo, F02.1 sustituye la navegación lateral, aplica la base visual y los temas, F02.2 sustituye la portada provisional por la presentación profesional, F02.3 revisa ese sistema visual, F03 renueva Sobre mí, F04 renueva Currículum y el PDF descargable, F05 renueva Proyectos y F06 renueva Contacto y Agradecimiento. Siguen pendientes el SEO transversal y la imagen Open Graph definitiva. Las miniaturas nuevas de Proyectos están en WebP. Los PNG anteriores de varios megabytes se conservan y ya no se usan en `portafolio.html`.
+El sitio publicado en `main` sigue mostrando el contenido anterior a v1.1.0. En la rama de trabajo, F02.1 sustituye la navegación lateral, aplica la base visual y los temas, F02.2 sustituye la portada provisional por la presentación profesional, F02.3 revisa ese sistema visual, F03 renueva Sobre mí, F04 renueva Currículum y el PDF descargable, F05 renueva Proyectos y F06 renueva Contacto y Agradecimiento. F07 añade el SEO transversal y la imagen Open Graph definitiva. Las miniaturas nuevas de Proyectos están en WebP. Los PNG anteriores de varios megabytes se conservan y ya no se usan en `portafolio.html`.
 
 ## Próximos pasos
 
-1. Esperar la revisión del propietario de F06.
+1. Esperar la revisión del propietario de F07.
 2. No fusionar en `main` ni desplegar sin una fase posterior autorizada.
-3. Mantener F07 pendiente. No declarar verificada la entrega del formulario hasta una prueba controlada desde la web publicada.
+3. Mantener F08, F09 y F10 pendientes. No declarar verificada la entrega del formulario hasta una prueba controlada desde la web publicada. No declarar comprobada la respuesta del servidor de producción.
 
 ## Continuidad para un agente nuevo
 
@@ -120,7 +120,7 @@ No usar el historial de una conversación anterior como fuente principal.
 1. Leer `AGENTS.md`, este archivo, `PROJECT_PLAN.md`, `WORKFLOW.md` y `README.md`.
 2. Verificar que el remoto es `AntonioZurano/PortFolio-Web`.
 3. Verificar la rama y el SHA aprobado. Si el propietario ha aprobado un SHA posterior, ese SHA prevalece.
-4. Tratar F02.2, F02.3, F03, F04, F05 y F06 como persistidas. El SHA de F06 se comprueba en el remoto después del push. F02.3, F03, F04, F05 y F06 siguen pendientes de revisión del propietario. No iniciar F07 sin autorización expresa.
+4. Tratar F02.2, F02.3, F03, F04, F05, F06 y F07 como persistidas. El SHA de F07 se comprueba en el remoto después del push. F02.3, F03, F04, F05, F06 y F07 siguen pendientes de revisión del propietario. No iniciar F08 sin autorización expresa.
 
 ## Limitaciones reales de F04
 
@@ -130,8 +130,8 @@ No usar el historial de una conversación anterior como fuente principal.
 - El proyecto de extractos financieros se describe según el CV aprobado. Currículum no le atribuye publicación ni un despliegue verificado aparte.
 - CashFlow Control enlaza únicamente el caso de estudio público.
 - En F04, `portafolio.html` conservaba los proyectos anteriores y Currículum no enlazaba esa página desde las fichas de proyecto. F05 renueva Proyectos y añade esos enlaces.
-- Canonical, Open Graph y JSON-LD de Currículum quedan para F07.
-- Los PDF históricos `CV Antonio Zurano_1.pdf` y `CV_Antonio_Zurano_2.pdf` se conservan y no están enlazados.
+- F07 añade canonical, Open Graph y Twitter a Currículum. JSON-LD permanece solo en Inicio.
+- F07 retira los PDF históricos `CV Antonio Zurano_1.pdf` y `CV_Antonio_Zurano_2.pdf` porque ninguna página ni recurso publicado los enlazaba. Se conservan `CV/CV_Antonio_Zurano.pdf` y `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf`.
 - La validación de esta fase se ha hecho en local, en ambos temas y en las resoluciones pedidas, sin lector de pantalla y sin pruebas contra producción.
 - Esta fase no incluía la validación visual de F02.3. Esa revisión queda registrada más abajo.
 
@@ -145,7 +145,7 @@ No usar el historial de una conversación anterior como fuente principal.
 - Los cuatro trabajos WordPress se describen con el alcance confirmado por el propietario: desarrollo desde el inicio hasta la puesta en producción en su VPS, y mantenimiento actual de PHP, WordPress y plugins. WooCommerce solo se menciona en Trofeos Zurano y Correduría Tomás Periago, donde el sitio público lo muestra. No se publican versiones de WordPress, PHP o plugins, ni se atribuye SEO o desarrollo PHP a medida.
 - Zurano y Blazquez usa la forma pública de la marca, sin tilde. La ficha enlaza `https://zuranoyblazquez.com/` y el caso de estudio público. No enlaza el repositorio privado del código.
 - Inicio y Currículum enlazan las fichas de RentFlow Control, CashFlow Control y RetailFlow Backend. CashFlow conserva el enlace al caso de estudio. El botón «Ver proyectos» de la portada sigue apuntando a `#proyectos`. Separador de Nóminas no aparece en esas páginas, así que no se añade una ficha nueva allí.
-- Canonical, Open Graph y JSON-LD de Proyectos quedan para F07.
+- F07 añade canonical, Open Graph y Twitter a Proyectos. JSON-LD permanece solo en Inicio.
 - La validación de esta fase se ha hecho en local, en ambos temas y en las resoluciones pedidas, sin lector de pantalla y sin pruebas contra producción.
 - LinkedIn ha respondido con el bloqueo habitual a peticiones automatizadas. El enlace del pie se conserva.
 - Esta fase no incluía F02.3 ni F06. Esas fases quedan registradas más abajo.
@@ -170,6 +170,17 @@ No usar el historial de una conversación anterior como fuente principal.
 - Se mantienen `_captcha=true`, la autorespuesta «Gracias por contactar conmigo. En breve me pondré en contacto contigo.» y `_next` hacia `https://dev.antoniozurano.com/gracias.html`.
 - `map.js`, `alert.js` y `loader.css` no se enlazan. `map.js` conserva el embed antiguo y queda para una limpieza posterior.
 - La validación local no envió el formulario. No se ha comprobado la recepción en Gmail, la copia en Outlook, el captcha ni la redirección real. Esa prueba requiere un envío controlado desde la web publicada.
-- Canonical, Open Graph y JSON-LD de Contacto y Agradecimiento quedan para F07.
+- F07 añade canonical, Open Graph y Twitter a Contacto. Agradecimiento queda en `noindex, follow` y fuera del sitemap. JSON-LD permanece solo en Inicio.
 - La revisión se ha hecho en local, en ambos temas y en las resoluciones pedidas, sin lector de pantalla y sin pruebas contra producción.
 - No se ha publicado ni desplegado esta rama.
+
+## Limitaciones reales de F07
+
+- La revisión local cubre Inicio, Sobre mí, Currículum, Proyectos, Contacto, Agradecimiento y Blog, en tema claro y oscuro, a 360, 390, 768, 1024, 1440 y 1920 px. No hubo desbordamiento horizontal, imágenes locales rotas ni errores de JavaScript en esas comprobaciones.
+- El menú móvil se abre con Enter y Espacio, mueve el foco al primer enlace, se cierra con Escape y devuelve el foco al botón, y se cierra con clic exterior, al elegir un enlace y al pasar a escritorio. Si Tab o Shift+Tab sacan el foco del menú abierto, el menú se cierra y el foco permanece en el destino. Shift+Tab desde el primer enlace llega al botón y el menú sigue abierto. No hay ciclo de Tab ni diálogo modal.
+- El blog sigue fuera del menú principal. Recibe solo la corrección mínima de accesibilidad y navegación. La fecha del cuarto artículo permanece como estaba: el texto visible es `01/06/2024` y `datetime` es `2023-08-30`. No se ha podido verificar cuál es la fecha correcta.
+- Los contrastes comprobados de texto, enlaces, botón principal y pie superan 4,5:1 en ambos temas, y el foco visible se observa en el enlace del pie. Esto no es una auditoría WCAG completa. No se ha usado lector de pantalla.
+- `robots.txt` permite CSS, JavaScript, imágenes y el CV. Esa regla no garantiza que un PDF deje de indexarse. La respuesta del servidor de producción corresponde a F10 y no se ha comprobado aquí.
+- No se ha enviado el formulario. La prueba real de FormSubmit sigue pendiente para después de publicar.
+- F07 no añade canonical ni tarjetas sociales a `gracias.html` ni a `blog.html`.
+- F08, F09 y F10 siguen pendientes. No se ha publicado ni desplegado esta rama.

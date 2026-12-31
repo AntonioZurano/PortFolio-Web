@@ -139,6 +139,15 @@
             }
         });
 
+        document.addEventListener("focusin", function (event) {
+            if (!mobileQuery.matches || !nav.classList.contains("is-open")) {
+                return;
+            }
+            if (!nav.contains(event.target) && !navToggle.contains(event.target)) {
+                closeMenu(false);
+            }
+        });
+
         if (typeof mobileQuery.addEventListener === "function") {
             mobileQuery.addEventListener("change", syncMenu);
         } else if (typeof mobileQuery.addListener === "function") {
@@ -148,21 +157,44 @@
         syncMenu();
     }
 
-    /* Legacy sidebar used only by blog.html, which stays outside this phase. */
+    /* Legacy sidebar used only by blog.html. The blog stays outside the main menu. */
     var legacyToggle = document.querySelector(".layout__menu-toggle");
     var legacyAside = document.querySelector(".layout__aside");
+    var blogQuery = window.matchMedia("(max-width: 800px)");
+
+    function setBlogMenu(open, restoreFocus) {
+        if (!legacyToggle || !legacyAside) {
+            return;
+        }
+        legacyAside.classList.toggle("layout__aside--visible", open);
+        legacyToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        legacyToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+        if (restoreFocus) {
+            legacyToggle.focus();
+        }
+    }
+
     if (legacyToggle && legacyAside) {
-        legacyToggle.setAttribute("role", "button");
-        legacyToggle.setAttribute("tabindex", "0");
-        legacyToggle.setAttribute("aria-label", "Abrir menú");
         legacyToggle.addEventListener("click", function () {
-            legacyAside.classList.toggle("layout__aside--visible");
+            setBlogMenu(!legacyAside.classList.contains("layout__aside--visible"), false);
         });
-        legacyToggle.addEventListener("keydown", function (event) {
-            if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                legacyAside.classList.toggle("layout__aside--visible");
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && legacyAside.classList.contains("layout__aside--visible")) {
+                setBlogMenu(false, true);
             }
         });
+
+        function syncBlogMenu() {
+            if (!blogQuery.matches) {
+                setBlogMenu(false, false);
+            }
+        }
+
+        if (typeof blogQuery.addEventListener === "function") {
+            blogQuery.addEventListener("change", syncBlogMenu);
+        } else if (typeof blogQuery.addListener === "function") {
+            blogQuery.addListener(syncBlogMenu);
+        }
     }
 })();
