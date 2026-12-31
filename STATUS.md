@@ -25,7 +25,7 @@ El SHA aprobado expresamente por el propietario tiene prioridad cuando es poster
 | F02.1.2 | Ajustes visuales y persistencia | Completada y persistida |
 | F02.2 | Diseño y contenido de la portada | Completada y persistida |
 | F02.3 | Validación visual y responsive | Pendiente |
-| F03 | Renovación de Sobre mí | Pendiente |
+| F03 | Renovación de Sobre mí | Completada y persistida |
 | F04 | Currículum y formación | Pendiente |
 | F05 | Portfolio de proyectos | Pendiente |
 | F06 | Contacto y agradecimiento | Pendiente |
@@ -34,7 +34,9 @@ El SHA aprobado expresamente por el propietario tiene prioridad cuando es poster
 | F09 | Revisión final y Pull Request | Pendiente |
 | F10 | Publicación y validación | Pendiente |
 
-F01, F01.1, F02.1 y F02.2 están persistidas en `feature/portfolio-v1.1.0`. F02.3 no debe iniciarse sin autorización expresa. No hay Pull Request ni merge de esta versión.
+F01, F01.1, F02.1, F02.2 y F03 están persistidas en `feature/portfolio-v1.1.0`. F02.3 no debe iniciarse sin autorización expresa. F03 queda pendiente de revisión del propietario. No hay Pull Request ni merge de esta versión.
+
+El SHA del commit de F03 se verifica después del push y no se registra dentro de ese mismo commit.
 
 ## Decisiones confirmadas
 
@@ -70,7 +72,7 @@ Resumen operativo:
 
 ## Limitaciones reales de F02.2
 
-- La portada presenta el perfil profesional. Las páginas interiores conservan textos y estructuras anteriores.
+- La portada presenta el perfil profesional. Sobre mí ya recoge la trayectoria, el trabajo actual y las especialidades. Currículum, proyectos y contacto conservan textos y estructuras anteriores.
 - En móvil, por debajo de 768 px, las tres acciones de la presentación quedan en una columna, con el mismo ancho y la misma separación. Desde 768 px conservan la fila del diseño de escritorio.
 - El PDF de currículum sigue siendo el archivo provisional de julio de 2025 hasta F04.
 - RentFlow Control se presenta como gestión de alquileres en desarrollo con Django y PostgreSQL: contratos, cargos de renta y cobros. En `development`, HEAD `005286dd1910b2e2d815e1cc93c6ff306474d088`, existen esos servicios y no hay interfaz de negocio. `docs/STATUS.md` y el README de esa rama siguen desfasados respecto al merge de M06.2. La generación automática de rentas, la interfaz y el despliegue siguen pendientes. La portada no enlaza el repositorio privado ni presenta el producto como terminado.
@@ -84,6 +86,16 @@ Resumen operativo:
 - LinkedIn ha respondido con un bloqueo habitual a peticiones automatizadas. El enlace se conserva porque ya figura en el sitio; no se ha comprobado la página en un navegador con sesión.
 - No se ha publicado ni desplegado esta rama.
 
+## Limitaciones reales de F03
+
+- Sobre mí distingue la experiencia consolidada en sistemas y telecomunicaciones, el trabajo freelance en desarrollo web desde 2022 y la formación reciente. No nombra centros, títulos, fechas ni certificaciones; ese detalle sigue en F04.
+- La fecha de inicio freelance procede del CV disponible `CV/CV_Antonio_Zurano.pdf`, que indica diseñador web freelance desde 2022. Esa fecha no se presenta como años de experiencia con Python.
+- La página no nombra clientes, no publica resultados y no describe funciones de proyectos en desarrollo.
+- Email y teléfono permanecen en `contacto.html`.
+- Canonical, Open Graph y JSON-LD de esta página quedan para F07.
+- La validación de esta fase se ha hecho en local, en ambos temas y en las resoluciones pedidas, sin lector de pantalla y sin pruebas contra producción.
+- F02.3 sigue pendiente y no forma parte de esta fase.
+
 ## Bloqueos y dependencias externas
 
 - Autorización para iniciar F02.3: pendiente.
@@ -91,12 +103,12 @@ Resumen operativo:
 - Documentación y validación del rollback: pendiente.
 - CV actualizado: pendiente de incorporar.
 - Información y estado de los proyectos candidatos restantes de F05: pendiente de verificar. La portada ya resume RentFlow Control, CashFlow Control y RetailFlow Backend con el estado comprobado en esta fase.
-- Textos profesionales definitivos de las páginas interiores: pendientes de las fases correspondientes.
+- Textos profesionales de currículum, proyectos y contacto: pendientes de las fases correspondientes.
 - Cifras, testimonios y clientes sin acreditar: no deben reutilizarse.
 
 ## Hallazgos de F00 todavía abiertos
 
-El sitio publicado en `main` sigue mostrando el contenido anterior a v1.1.0. En la rama de trabajo, F02.1 sustituye la navegación lateral, aplica la base visual y los temas, y F02.2 sustituye la portada provisional por la presentación profesional. Siguen pendientes los textos interiores, el CV de julio de 2025, el portfolio, las imágenes pesadas, el formulario, el mapa, el SEO transversal y la imagen Open Graph definitiva.
+El sitio publicado en `main` sigue mostrando el contenido anterior a v1.1.0. En la rama de trabajo, F02.1 sustituye la navegación lateral, aplica la base visual y los temas, F02.2 sustituye la portada provisional por la presentación profesional y F03 renueva Sobre mí. Siguen pendientes el CV de julio de 2025, el currículum, el portfolio, las imágenes pesadas, el formulario, el mapa, el SEO transversal y la imagen Open Graph definitiva.
 
 ## Próximos pasos
 
@@ -111,4 +123,4 @@ No usar el historial de una conversación anterior como fuente principal.
 1. Leer `AGENTS.md`, este archivo, `PROJECT_PLAN.md`, `WORKFLOW.md` y `README.md`.
 2. Verificar que el remoto es `AntonioZurano/PortFolio-Web`.
 3. Verificar la rama y el SHA aprobado. Si el propietario ha aprobado un SHA posterior, ese SHA prevalece.
-4. Tratar F02.2 como persistida. No iniciar F02.3 sin autorización expresa. El SHA de F02.2 se comprueba en el remoto después del push.
+4. Tratar F02.2 y F03 como persistidas. No iniciar F02.3 sin autorización expresa. El SHA de F03 se comprueba en el remoto después del push. F03 sigue pendiente de revisión del propietario.

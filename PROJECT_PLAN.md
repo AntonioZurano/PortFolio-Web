@@ -154,11 +154,12 @@ Resoluciones de referencia:
 
 - Objetivo: explicar trayectoria, servicios y forma de trabajo con datos confirmados.
 - Alcance: `sobre-mi.html`.
-- Archivos previstos: `sobre-mi.html`.
+- Archivos previstos: `sobre-mi.html` y el CSS acotado que esa página necesite.
 - Criterios de aceptación: el texto distingue experiencia consolidada y formación; se retiran cifras y testimonios sin acreditar; no quedan enlaces `#` de clientes sin destino real.
 - Dependencias: F02.
 - Validaciones: revisión de contenido y enlaces.
-- Estado: pendiente.
+- Realizado: presentación, trayectoria, trabajo actual, especialidades, forma de trabajo y cierre con datos confirmados. La trayectoria distingue más de 20 años en sistemas y telecomunicaciones, el trabajo freelance en desarrollo web desde 2022 según el CV disponible, y la formación reciente sin centros, títulos ni fechas. Email y teléfono quedan en Contacto. Se retiran reseñas, logos de clientes, contadores y el bloque comentado de precios. La página tiene título y descripción propios. Canonical, Open Graph y JSON-LD siguen en F07. Los estilos nuevos están en `assets/css/about.css`.
+- Estado: completada y persistida. El SHA se verifica después del push y no se registra en este mismo cambio. Queda pendiente la revisión del propietario.
 
 ### F04 — Currículum y formación
 

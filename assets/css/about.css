@@ -1,0 +1,139 @@
+/* About page layout for v1.1.0. Scoped to sobre-mi.html. */
+
+.content__about .about__title {
+    margin: 0;
+}
+
+.about__intro,
+.about__section,
+.about__close {
+    margin-top: var(--space-7);
+}
+
+.about__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(14rem, 0.8fr);
+    gap: var(--space-6);
+    align-items: start;
+    margin-top: var(--space-5);
+}
+
+.about__lead,
+.about__text {
+    margin: 0 0 var(--space-4);
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+}
+
+.about__lead:last-child,
+.about__text:last-child {
+    margin-bottom: 0;
+}
+
+.about__facts {
+    margin: 0;
+    padding: var(--space-5);
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.about__fact + .about__fact {
+    margin-top: var(--space-4);
+}
+
+.about__fact dt {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.about__fact dd {
+    margin: var(--space-1) 0 0;
+    color: var(--color-text);
+}
+
+.about__section h2,
+.about__close h2 {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-xl);
+}
+
+.about__specialties {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.about__specialty {
+    min-width: 0;
+    padding: var(--space-5);
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.about__specialty h3 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-lg);
+}
+
+.about__specialty p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+}
+
+.about__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.about__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-card);
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.about__link:hover {
+    text-decoration: underline;
+}
+
+.about__link--primary {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.about__more {
+    margin: var(--space-4) 0 0;
+}
+
+@media (max-width: 900px) {
+    .about__intro,
+    .about__specialties {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .about__links {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .about__link {
+        width: 100%;
+    }
+}

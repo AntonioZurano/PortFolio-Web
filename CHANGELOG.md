@@ -22,6 +22,7 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - Declaraciones `font-face` de Poppins para los pesos 600 y 700 usados por la tipografía de títulos.
 - Portada profesional en `index.html`, con estilos propios en `assets/css/home.css`.
 - Presentación de tecnologías principales, tres proyectos destacados, especialidades, trayectoria resumida y cierre de contacto.
+- Página Sobre mí renovada, con estilos acotados en `assets/css/about.css`.
 
 ### Changed
 
@@ -41,9 +42,13 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - En pantallas de menos de 768 px, las acciones «Ver proyectos», «Descargar CV» y «Contactar» quedan en una columna, con botones del mismo ancho y separación uniforme.
 - Las tarjetas de RentFlow Control y RetailFlow Backend describen la utilidad verificada de cada proyecto y conservan la etiqueta «En desarrollo · código privado».
 - La tarjeta de CashFlow Control explica la gestión de caja y tesorería y mantiene el enlace al caso de estudio, la versión 3.3.1 y el despliegue documentado en Ubuntu.
+- `sobre-mi.html` presenta la trayectoria en sistemas y telecomunicaciones, el trabajo freelance en desarrollo web desde 2022, el trabajo actual Full Stack Python, las especialidades y la forma de trabajo.
+- Sobre mí deja el email y el teléfono en Contacto y enlaza Currículum, Proyectos y Contacto.
+- El título y la descripción de Sobre mí describen el contenido visible. Canonical, Open Graph y JSON-LD siguen pendientes de F07.
 
 ### Fixed
 
 - Las tecnologías de cada proyecto vuelven a quedar dentro de su tarjeta, con separación respecto a la tarjeta siguiente y sin recortar descripciones.
 - La fotografía de la portada deja de adelantarse al texto en pantallas estrechas.
 - Las tarjetas privadas de la portada dejan de repetir la ausencia de despliegue y de repositorio público como descripción principal.
+- Sobre mí deja de publicar reseñas, logos de clientes, contadores y el bloque comentado de precios sin acreditar.
