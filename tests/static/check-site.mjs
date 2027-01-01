@@ -154,6 +154,17 @@ if (!existsSync(resolve(root, "CV/CV_Antonio_Zurano_Desarrollador_Python_FullSta
   fail("Falta CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf");
 }
 
+const contactHtml = read("contacto.html");
+if (/formsubmit\.co/i.test(contactHtml)) fail("contacto.html todavía envía a formsubmit.co");
+if (/<form[\s>]/i.test(contactHtml)) fail("contacto.html todavía incluye un formulario");
+if (/Enviar mensaje/.test(contactHtml)) fail("contacto.html todavía muestra el botón Enviar mensaje");
+if (!contactHtml.includes("El formulario de contacto no está disponible temporalmente. Puedes escribirme directamente por correo electrónico.")) {
+  fail("contacto.html no muestra el aviso temporal de contacto");
+}
+if (!contactHtml.includes('href="mailto:azurano@outlook.es"')) fail("contacto.html no enlaza el correo profesional");
+if (!contactHtml.includes(">Escribir por correo</a>")) fail("contacto.html no ofrece la acción Escribir por correo");
+if (/gracias\.html/.test(contactHtml)) fail("contacto.html no debe dirigir el contacto temporal a gracias.html");
+
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);

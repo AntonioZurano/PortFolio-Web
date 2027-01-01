@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Actualizar el portfolio publicado en https://dev.antoniozurano.com para presentar a Antonio Zurano Blázquez como desarrollador Full Stack Python, con experiencia en backend, datos, APIs REST, automatización e inteligencia artificial, y con trayectoria previa en sistemas y telecomunicaciones.
+Actualizar el portfolio publicado en https://dev.antoniozurano.com para presentar a Antonio Zurano Blázquez como desarrollador Full Stack Python, con experiencia en backend, datos, APIs REST, automatización e inteligencia artificial, y con trayectoria previa en sistemas y telecomunicaciones. v1.1.0 quedó publicada el 1 de enero de 2027 en `main` `32c9869317757d89e9b4bb2b65dbd39fa1061981`. No hay tag ni GitHub Release. La corrección temporal de Contacto es posterior a esa publicación y no forma parte del alcance original de las fases F00 a F10.
 
 El sitio debe servir a reclutadores y a clientes profesionales. No se inventan experiencia, certificaciones, clientes, métricas ni estados de proyecto.
 
@@ -14,9 +14,9 @@ El sitio debe servir a reclutadores y a clientes profesionales. No se inventan e
 | D02 | Reservar Astro y TypeScript para v2.0.0. |
 | D03 | Mantener el alojamiento actual mediante Plesk. |
 | D04 | Mantener `main` como rama de producción. |
-| D05 | Trabajar en `feature/portfolio-v1.1.0`. |
+| D05 | El trabajo de v1.1.0 se hizo en `feature/portfolio-v1.1.0`. Una corrección posterior autorizada parte del `main` publicado, en la rama indicada para ese trabajo. |
 | D06 | No integrar la rama histórica `dev`. |
-| D07 | Mantener provisionalmente FormSubmit. |
+| D07 | FormSubmit quedó como solución provisional de F06 y estaba en la web publicada observada el 1 de enero de 2027. Tras el fallo observado por el propietario, la corrección temporal propone el correo directo. Esa corrección no se da por publicada hasta observarla en el sitio. El formulario propio en el VPS se hará más adelante, en otra rama, y todavía no está implementado. |
 | D08 | Retirar el mapa de Google Maps en F06. |
 | D09 | Optimizar imágenes y utilizar WebP. |
 | D10 | Incorporar Playwright y GitHub Actions en F08. |
@@ -149,7 +149,7 @@ Resoluciones de referencia:
 - Dependencias: F02.2.
 - Validaciones: revisión local en navegador.
 - Realizado: revisión local en Chrome, en tema claro y oscuro, a 360, 390, 768, 1024, 1440 y 1920 px, sobre Inicio, Sobre mí, Currículum, Proyectos, Contacto y Agradecimiento. El blog se revisó porque carga los tokens visuales. No hubo desbordamiento horizontal ni imágenes locales rotas. La portada mantiene el texto antes de la fotografía en pantallas estrechas, la fotografía junto al texto desde escritorio y las tres acciones de la presentación con el mismo ancho por debajo de 768 px. El enlace de salto, la navegación, el menú móvil, Escape, el retorno del foco y el selector de tema se recorrieron con teclado. El tema elegido persiste entre páginas y, sin elección guardada, se aplica la preferencia del sistema. No hizo falta un ajuste de código. Quedan documentados, fuera de esta fase, el formulario y el mapa de Contacto, la página de agradecimiento, el blog fuera del sistema compartido y el foco que sale del menú móvil abierto al seguir tabulando.
-- Estado: completada y persistida. El SHA se verifica después del push y no se registra en este mismo cambio. Queda pendiente la revisión del propietario.
+- Estado: completada y persistida. El SHA se verifica después del push y no se registra en este mismo cambio. Al cerrar la fase quedó pendiente la revisión del propietario. La integración posterior quedó en el Pull Request #3.
 
 ### F03 — Renovación de Sobre mí
 
@@ -160,7 +160,7 @@ Resoluciones de referencia:
 - Dependencias: F02.
 - Validaciones: revisión de contenido y enlaces.
 - Realizado: presentación, trayectoria, trabajo actual, especialidades, forma de trabajo y cierre con datos confirmados. La trayectoria distingue más de 20 años en sistemas y telecomunicaciones, el trabajo freelance en desarrollo web desde 2022 según el CV disponible, y la formación reciente sin centros, títulos ni fechas. Email y teléfono quedan en Contacto. Se retiran reseñas, logos de clientes, contadores y el bloque comentado de precios. La página tiene título y descripción propios. F07 añade canonical, Open Graph y Twitter. JSON-LD permanece solo en Inicio. Los estilos nuevos están en `assets/css/about.css`.
-- Estado: completada y persistida. El SHA se verifica después del push y no se registra en este mismo cambio. Queda pendiente la revisión del propietario.
+- Estado: completada y persistida. El SHA se verifica después del push y no se registra en este mismo cambio. Al cerrar la fase quedó pendiente la revisión del propietario. La integración posterior quedó en el Pull Request #3.
 
 ### F04 — Currículum y formación
 
@@ -171,7 +171,7 @@ Resoluciones de referencia:
 - Dependencias: F03 y CV actualizado.
 - Validaciones: descarga local del PDF y revisión de contenido.
 - Realizado: `curriculum.html` resume el CV aprobado, con perfil, experiencia, competencias, formación, certificación, proyectos, idiomas y disponibilidad. Formación y experiencia quedan separadas. Las barras y los identificadores de certificado se retiran. El correo profesional visible es `azurano@outlook.es`. `contacto.html` no se modifica. RentFlow Control figura con Django 5.2 y PostgreSQL. RetailFlow Backend y RentFlow Control se identifican como proyectos en desarrollo y de código privado. El proyecto de extractos financieros se describe según el CV, sin presentar publicación ni despliegue. CashFlow Control enlaza su caso de estudio público. La ruta pública de descarga sigue siendo `CV/CV_Antonio_Zurano.pdf`, con los bytes del PDF aprobado. Se conserva también `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf`. Los estilos nuevos están en `assets/css/curriculum.css`. El título y la descripción son propios. F07 añade canonical, Open Graph y Twitter. JSON-LD permanece solo en Inicio.
-- Estado: completada y persistida. El SHA se verifica después del push y no se registra en este mismo cambio. Queda pendiente la revisión del propietario.
+- Estado: completada y persistida. El SHA se verifica después del push y no se registra en este mismo cambio. Al cerrar la fase quedó pendiente la revisión del propietario. La integración posterior quedó en el Pull Request #3.
 
 ### F05 — Portfolio de proyectos
 
@@ -182,7 +182,7 @@ Resoluciones de referencia:
 - Dependencias: F04 e información confirmada de cada proyecto.
 - Validaciones: enlaces, peso de imágenes y revisión visual.
 - Realizado: `portafolio.html` presenta primero CashFlow Control, RentFlow Control, RetailFlow Backend y Separador de Nóminas, y después Trofeos Zurano, Garbi Contraincendios, Correduría Tomás Periago, Carri Aluminios y Zurano y Blazquez. Cada ficha dice qué es el proyecto, el trabajo realizado, las tecnologías, el estado actual y el enlace público cuando existe. CashFlow, RentFlow y RetailFlow usan tarjetas tipográficas. Las miniaturas nuevas están en WebP y por debajo de 300 KB. Los estilos nuevos están en `assets/css/portfolio.css`. El título y la descripción son propios. Inicio y Currículum enlazan las fichas de los tres proyectos que ya mostraban. El botón «Ver proyectos» sigue apuntando a `#proyectos`. Quedan fuera Esther Moreno Psicología, el procesamiento de extractos financieros, E.S. Aguaderas y las automatizaciones sin caso público comprobado. F07 añade canonical, Open Graph y Twitter. JSON-LD permanece solo en Inicio.
-- Estado: completada y persistida. El SHA se verifica después del push y no se registra en este mismo cambio. Queda pendiente la revisión del propietario.
+- Estado: completada y persistida. El SHA se verifica después del push y no se registra en este mismo cambio. Al cerrar la fase quedó pendiente la revisión del propietario. La integración posterior quedó en el Pull Request #3.
 
 La portada de F02.2 ya presenta tres proyectos con el estado comprobado en esa fase. F05 renueva `portafolio.html` y enlaza esas fichas.
 
@@ -201,13 +201,13 @@ En proyectos privados se usarán casos de estudio públicos, capturas anonimizad
 ### F06 — Contacto y agradecimiento
 
 - Objetivo: dejar un contacto usable, accesible y sin mapa de Google.
-- Alcance: `contacto.html` y `gracias.html`. FormSubmit se mantiene de forma provisional.
+- Alcance: `contacto.html` y `gracias.html`. En F06, FormSubmit se mantuvo de forma provisional.
 - Archivos previstos: `contacto.html`, `gracias.html`, y JavaScript o CSS asociados si hacen falta.
 - Criterios de aceptación: el mapa de Google Maps queda retirado; las etiquetas quedan asociadas a los campos; el tipo del campo nombre es válido; `gracias.html` es coherente con el resto del sitio; las pruebas no envían mensajes reales.
 - Dependencias: F05.
 - Validaciones: revisión del formulario sin envío real y navegación hasta la página de agradecimiento mediante acceso directo.
-- Realizado: `contacto.html` muestra Lorca, Murcia, el interés en oportunidades remotas, el teléfono `+34 617 414 350` como enlace `tel:`, el correo `azurano@outlook.es` como enlace `mailto:` y el perfil Desarrollador Full Stack Python. El mapa, el loader y el hueco vacío quedan retirados. El formulario usa etiquetas visibles asociadas a los campos, `type="text"` en nombre y asunto, `type="email"` en el correo y los cuatro campos obligatorios. La acción sigue siendo `https://formsubmit.co/azubla75@gmail.com`. `_cc` pasa a `azurano@outlook.es`. Se mantienen `_captcha`, `_autoresponse` y `_next`. `gracias.html` tiene un único `h1` «Mensaje enviado», el texto aprobado y el enlace «Volver al inicio», y se abre de forma directa. Los estilos nuevos están en `assets/css/contact.css`. En F06, `map.js`, `alert.js` y `loader.css` seguían en el repositorio y no se enlazaban. F09 retira `map.js`. `alert.js` y `loader.css` siguen sin enlazarse. F07 añade canonical, Open Graph y Twitter a Contacto. Agradecimiento queda en `noindex, follow` y fuera del sitemap. JSON-LD permanece solo en Inicio.
-- Estado: completada y persistida. El SHA se verifica después del push y no se registra en este mismo cambio. Queda pendiente la revisión del propietario. La entrega real del formulario no se ha verificado.
+- Realizado: `contacto.html` muestra Lorca, Murcia, el interés en oportunidades remotas, el teléfono `+34 617 414 350` como enlace `tel:`, el correo `azurano@outlook.es` como enlace `mailto:` y el perfil Desarrollador Full Stack Python. El mapa, el loader y el hueco vacío quedan retirados. El formulario usa etiquetas visibles asociadas a los campos, `type="text"` en nombre y asunto, `type="email"` en el correo y los cuatro campos obligatorios. En F06 la acción era `https://formsubmit.co/azubla75@gmail.com`. `_cc` pasó a `azurano@outlook.es`. Esa acción estaba en la web publicada observada el 1 de enero de 2027. En F06 se mantuvieron `_captcha`, `_autoresponse` y `_next`. `gracias.html` tiene un único `h1` «Mensaje enviado», el texto aprobado y el enlace «Volver al inicio», y se abre de forma directa. Los estilos nuevos están en `assets/css/contact.css`. En F06, `map.js`, `alert.js` y `loader.css` seguían en el repositorio y no se enlazaban. F09 retira `map.js`. `alert.js` y `loader.css` siguen sin enlazarse. F07 añade canonical, Open Graph y Twitter a Contacto. Agradecimiento queda en `noindex, follow` y fuera del sitemap. JSON-LD permanece solo en Inicio.
+- Estado: completada y persistida. El SHA se verifica después del push y no se registra en este mismo cambio. Al cerrar la fase quedó pendiente la revisión del propietario. La integración posterior quedó en el Pull Request #3. La entrega real del formulario no se ha verificado. El intento posterior del propietario sobre la web publicada falló con `ERR_NAME_NOT_RESOLVED`.
 
 ### F07 — SEO, accesibilidad y responsive
 
@@ -218,7 +218,7 @@ En proyectos privados se usarán casos de estudio públicos, capturas anonimizad
 - Dependencias: F02 a F06.
 - Validaciones: revisión de teclado, contraste, responsive y metadatos.
 - Realizado: Inicio, Sobre mí, Currículum, Proyectos y Contacto conservan su título y descripción y reciben canonical, Open Graph y Twitter con URL absolutas de `https://dev.antoniozurano.com` y la imagen `assets/img/og-image.jpg` (1200 × 630, 48 700 bytes). El JSON-LD `Person` de Inicio usa esa imagen y no se duplica en las demás páginas. `gracias.html` y `blog.html` quedan en `noindex, follow` y fuera del sitemap. El blog sigue fuera del menú principal. Se corrigen su título, su descripción, el enlace de salto, el destino `main`, el botón de menú, los nombres accesibles, los enlaces `href="#"` y la jerarquía de encabezados. La corrección posterior `d4452416fb695387c95ef5cbfe837cfd5f148115` conserva la fecha visible `01/06/2024` del cuarto artículo y cambia su `datetime` a `2024-06-01`. `robots.txt` permite el rastreo y declara el sitemap. El sitemap contiene solo las cinco páginas indexables, con `lastmod` `2027-01-01` porque F07 modifica los metadatos de esas páginas. `manifest.json` describe el perfil Full Stack Python. Se retiran `CV/CV Antonio Zurano_1.pdf` y `CV/CV_Antonio_Zurano_2.pdf` porque ninguna página ni recurso publicado los enlazaba. Se conservan `CV/CV_Antonio_Zurano.pdf` y `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf`. En móvil, si el foco sale del menú abierto, el menú se cierra y el foco permanece en el destino. No hay ciclo de Tab ni diálogo modal. Los enlaces del pie y varios controles de acción aumentan su área interactiva.
-- Estado: completada y persistida. El SHA se verifica después del push y no se registra en este mismo cambio. Queda pendiente la revisión del propietario. No se ha comprobado la respuesta del servidor de producción.
+- Estado: completada y persistida. El SHA se verifica después del push y no se registra en este mismo cambio. Al cerrar la fase quedó pendiente la revisión del propietario. La integración posterior quedó en el Pull Request #3. En F07 no se comprobó la respuesta del servidor de producción. F10 la comprobó después para v1.1.0.
 
 ### F08 — Pruebas automatizadas y CI
 
@@ -229,7 +229,7 @@ En proyectos privados se usarán casos de estudio públicos, capturas anonimizad
 - Dependencias: F07 y autorización para instalar dependencias y crear el workflow.
 - Validaciones: ejecución local de las pruebas y lectura del resultado de CI cuando exista.
 - Realizado: la suite usa `@playwright/test` 1.66.1, Chromium y un servidor estático local en el puerto 4173. `npm test` ejecuta la comprobación estática y las pruebas E2E. El workflow `Validate static site` corre en push a `feature/portfolio-v1.1.0` y en pull request hacia `main`, con Node 22 y permisos `contents: read`. No despliega ni llama a Plesk.
-- Estado: completada. El CI del run `53059741159` terminó correctamente sobre `2416440ff04b3987753e7571d2841a5e7ec3c6bd`. F10 sigue pendiente.
+- Estado: completada. El CI del run `53059741159` terminó correctamente sobre `2416440ff04b3987753e7571d2841a5e7ec3c6bd`. Al cerrar F08, F10 seguía pendiente. F10 quedó cerrada después con la publicación de v1.1.0.
 
 ### F09 — Revisión final y Pull Request
 
@@ -239,8 +239,8 @@ En proyectos privados se usarán casos de estudio públicos, capturas anonimizad
 - Criterios de aceptación: el Pull Request describe alcance, validaciones y limitaciones; no se fusiona sin autorización.
 - Dependencias: F08 y autorización para abrir el Pull Request.
 - Validaciones: revisión del diff, comprobación estática, 23 pruebas E2E y lectura del CI del SHA publicado.
-- Realizado: revisión del diff frente a `main`, subida de las acciones de CI, registro del CI correcto de F08, retirada de `assets/js/map.js`, de los PNG de la primera versión sin uso y de `Maquetacion-Web/`. El workflow sigue sin desplegar. El Pull Request se abre en borrador hacia `main` solo después de que el CI del SHA publicado termine correctamente.
-- Estado: revisión y limpieza persistidas en la rama de trabajo. El SHA se verifica después del push y no se registra en este mismo cambio. El Pull Request queda pendiente de ese CI. No se fusiona y no se publica. F10 sigue pendiente.
+- Realizado: revisión del diff frente a `main`, subida de las acciones de CI, registro del CI correcto de F08, retirada de `assets/js/map.js`, de los PNG de la primera versión sin uso y de `Maquetacion-Web/`. El workflow sigue sin desplegar. En F09 el Pull Request #3 se abrió en borrador hacia `main` después del CI del SHA de entonces. Ese Pull Request se fusionó después.
+- Estado: el Pull Request #3 se fusionó en `main`. El SHA resultante es `32c9869317757d89e9b4bb2b65dbd39fa1061981`.
 
 ### F10 — Publicación y validación
 
@@ -250,8 +250,8 @@ En proyectos privados se usarán casos de estudio públicos, capturas anonimizad
 - Criterios de aceptación: el SHA de `main` está verificado; el propietario confirma el despliegue en Plesk; el contenido publicado corresponde a ese commit; el rollback sigue sin presentarse como probado si no se ha ensayado.
 - Dependencias: F09, decisión de despliegue documentada y autorización de merge.
 - Validaciones: comprobación posterior en producción, incluida la caché de Cloudflare.
-- Realizado: el propietario confirma, con las capturas actuales de Plesk, que el directorio de despliegue y la raíz del documento coinciden en `/dev.antoniozurano.com`, que `main` está seleccionada y que el modo es Automático. No hay webhooks configurados en GitHub. Después de un merge autorizado hará falta «Pull ahora», y quedará por verificar si ese pull desencadena el despliegue. El propietario acepta que, en v1.1.0, archivos auxiliares sin secretos puedan servirse desde el dominio. No se afirma que todas esas URL respondan ya. Esos archivos no pueden contener secretos, credenciales ni URLs privadas de webhook.
-- Estado: decisión documentada. Siguen pendientes la copia de seguridad verificable antes del merge, la comprobación de archivos antiguos en la carpeta pública, el merge autorizado, el pull manual y la validación del sitio publicado. El rollback no está probado. No se ha publicado ni desplegado.
+- Realizado: el Pull Request #3 quedó fusionado. El commit publicado de v1.1.0 es `32c9869317757d89e9b4bb2b65dbd39fa1061981`. El propietario confirma que https://dev.antoniozurano.com corresponde a ese commit y que el SHA desplegado en Plesk coincide. Este entorno no tiene acceso al panel, así que esa coincidencia se registra como confirmación del propietario. La publicación se observó el 1 de enero de 2027. La revisión del sitio publicado comprobó las siete páginas HTML, el CV aprobado con SHA-256 `8d263637350524d04e258e131bc9d4adf1e60cd0e44b926a7767ffaaa071dcad`, los recursos examinados, la navegación, los temas, el diseño responsive, `robots.txt` y `sitemap.xml`. El propietario hizo y descargó una copia completa de Plesk ese día a las 01:45, de 357 MB. La restauración no se ha probado. Los archivos auxiliares revisados responden 200 y coinciden con `main`; la muestra no mostró secretos y no se presenta como garantía absoluta. Las URL retiradas comprobadas responden 404. Los JPEG antiguos que siguen en el repositorio no forman parte de esta limpieza.
+- Estado: v1.1.0 está publicada. No hay tag ni GitHub Release. La revisión automatizada anterior no envió el formulario. El propietario intentó después el envío publicado: el navegador abrió `https://formsubmit.co/azubla75@gmail.com` y mostró `ERR_NAME_NOT_RESOLVED`. No apareció el agradecimiento ni se recibió el mensaje. La entrega no queda verificada. Una corrección temporal propone sustituir el formulario por el aviso de indisponibilidad y el enlace `mailto:azurano@outlook.es`. Esa corrección no se da por desplegada hasta observarla en el sitio. El formulario propio en el VPS queda para otra rama y todavía no está implementado. Siguen pendientes el rollback, no ensayado, la restauración de la copia descargada, no probada, y la observación de la caché de Cloudflare tras un cambio posterior. La confirmación del SHA de Plesk ya no está pendiente.
 
 ## Trabajo diferido a v2.0.0
 
