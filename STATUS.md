@@ -31,10 +31,10 @@ El SHA aprobado expresamente por el propietario tiene prioridad cuando es poster
 | F06 | Contacto y agradecimiento | Completada y persistida |
 | F07 | SEO, accesibilidad y responsive | Completada y persistida |
 | F08 | Pruebas automatizadas y CI | Completada; CI correcto |
-| F09 | Revisión final y Pull Request | En revisión; el Pull Request se abre después del CI de este SHA |
-| F10 | Publicación y validación | Pendiente |
+| F09 | Revisión final y Pull Request | Pull Request #3 abierto en borrador |
+| F10 | Publicación y validación | Decisión de despliegue documentada; publicación pendiente |
 
-F01, F01.1, F02.1, F02.2, F02.3, F03, F04, F05, F06, F07 y F08 están persistidas en `feature/portfolio-v1.1.0`. El CI de F08 terminó correctamente en el run `53059741159` sobre `2416440ff04b3987753e7571d2841a5e7ec3c6bd`. F02.3, F03, F04, F05, F06, F07 y F08 quedan pendientes de revisión del propietario. F09 prepara la revisión final. El Pull Request en borrador se abre solo después de que el CI de su SHA termine correctamente. No hay merge de esta versión.
+F01, F01.1, F02.1, F02.2, F02.3, F03, F04, F05, F06, F07 y F08 están persistidas en `feature/portfolio-v1.1.0`. El CI de F08 terminó correctamente en el run `53059741159` sobre `2416440ff04b3987753e7571d2841a5e7ec3c6bd`. F02.3, F03, F04, F05, F06, F07 y F08 quedan pendientes de revisión del propietario. F09 dejó el Pull Request #3 en borrador hacia `main`. F10 documenta la decisión de despliegue. No hay merge de esta versión. El SHA de este cambio documental se verifica después del push y no se registra dentro de ese mismo commit.
 
 El SHA del commit de F07 se verifica después del push y no se registra dentro de ese mismo commit. El commit `4bc5cdb26e443c1d999c1aeaa05ea31c98645c2f` añadió el PDF aprobado `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf` y forma parte de esta rama.
 
@@ -61,10 +61,10 @@ Resumen operativo:
 - `main` no está protegida.
 - No hay tags publicados.
 - GitHub Pages no está activo.
-- Plesk tiene seleccionada la rama `main` y el modo de despliegue automático.
-- El directorio de publicación confirmado se documenta en los procedimientos como `<DEPLOY_PATH>`.
-- Las acciones posteriores al despliegue en Plesk están desactivadas.
-- Plesk muestra una URL de webhook generada. La revisión de GitHub no mostró webhooks registrados. El disparador automático sigue pendiente de verificación.
+- Las capturas actuales de Plesk muestran la rama `main` seleccionada y el modo Automático.
+- El directorio de despliegue y la raíz del documento coinciden en `/dev.antoniozurano.com`.
+- No hay webhooks configurados en GitHub. Después de un merge autorizado hará falta «Pull ahora» en Plesk. Queda por verificar si ese pull desencadena el despliegue.
+- El propietario acepta que, en v1.1.0, archivos auxiliares sin secretos puedan servirse desde el dominio. No se afirma que todas esas URL respondan ya.
 - El rollback no está documentado como procedimiento probado.
 - La fotografía personal sigue en `assets/img/default-user.jpg`.
 - El CV enlazado sigue en la ruta pública `CV/CV_Antonio_Zurano.pdf`. Desde F04 ese archivo contiene el PDF aprobado, idéntico a `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf`.
@@ -98,7 +98,9 @@ Resumen operativo:
 
 ## Bloqueos y dependencias externas
 
-- Verificación del mecanismo real de sincronización entre GitHub y Plesk: pendiente.
+- Comprobar si «Pull ahora» desencadena el despliegue: pendiente.
+- Copia de seguridad verificable antes del merge: pendiente.
+- Comprobar si permanecen archivos antiguos en `/dev.antoniozurano.com`: pendiente.
 - Documentación y validación del rollback: pendiente.
 - Prueba controlada de entrega del formulario desde la web publicada: pendiente.
 - Cifras, testimonios y clientes sin acreditar: no deben reutilizarse.
@@ -109,9 +111,9 @@ El sitio publicado en `main` sigue mostrando el contenido anterior a v1.1.0. En 
 
 ## Próximos pasos
 
-1. Confirmar el CI del SHA de F09 y, solo entonces, abrir el Pull Request en borrador hacia `main`.
-2. No fusionar en `main`, no marcar el Pull Request como listo y no desplegar.
-3. Mantener F10 pendiente. No declarar verificada la entrega del formulario hasta una prueba controlada desde la web publicada. No declarar comprobada la respuesta del servidor de producción.
+1. Mantener el Pull Request #3 en borrador. No fusionar en `main` y no desplegar.
+2. Antes del merge, preparar una copia de seguridad verificable y no pulsar «Pull ahora» ni «Desplegar ahora».
+3. No declarar publicado el sitio ni verificada la entrega del formulario. Después del despliegue habrá que comprobar las URL auxiliares y los archivos antiguos que pudieran permanecer.
 
 ## Continuidad para un agente nuevo
 
@@ -120,7 +122,7 @@ No usar el historial de una conversación anterior como fuente principal.
 1. Leer `AGENTS.md`, este archivo, `PROJECT_PLAN.md`, `WORKFLOW.md` y `README.md`.
 2. Verificar que el remoto es `AntonioZurano/PortFolio-Web`.
 3. Verificar la rama y el SHA aprobado. Si el propietario ha aprobado un SHA posterior, ese SHA prevalece.
-4. Tratar F02.2, F02.3, F03, F04, F05, F06, F07 y F08 como persistidas. La corrección de la fecha del blog está en `d4452416fb695387c95ef5cbfe837cfd5f148115`. El CI de F08 terminó correctamente en el run `53059741159` sobre `2416440ff04b3987753e7571d2841a5e7ec3c6bd`. El SHA de F09 se verifica después del push y no se registra dentro de ese mismo commit. F02.3, F03, F04, F05, F06, F07 y F08 siguen pendientes de revisión del propietario. F10 no se inicia sin autorización expresa.
+4. Tratar F02.2, F02.3, F03, F04, F05, F06, F07 y F08 como persistidas. La corrección de la fecha del blog está en `d4452416fb695387c95ef5cbfe837cfd5f148115`. El CI de F08 terminó correctamente en el run `53059741159` sobre `2416440ff04b3987753e7571d2841a5e7ec3c6bd`. El Pull Request #3 permanece en borrador. F10 tiene documentada la decisión de despliegue y sigue sin publicar. El SHA de un commit documental se verifica después del push y no se registra dentro de ese mismo commit.
 
 ## Limitaciones reales de F04
 
@@ -202,4 +204,14 @@ No usar el historial de una conversación anterior como fuente principal.
 - El workflow pasa a `actions/checkout@v7`, `actions/setup-node@v7` y `actions/upload-artifact@v6`. Las pruebas del proyecto siguen en Node 22. Esas acciones usan el runtime Node 24 y los runners hospedados por GitHub cumplen el requisito mínimo de runner 2.327.1. El workflow no despliega.
 - La revisión local no es una auditoría WCAG completa y no usa lector de pantalla.
 - El Pull Request se abre en borrador solo después del CI del SHA publicado. No se fusiona, no se marca listo y no se activa auto-merge.
-- F10 sigue siendo la fase de publicación, comprobación de Plesk y prueba real del formulario. El disparador de GitHub a Plesk, el directorio servido, la copia de seguridad y el rollback siguen sin verificarse.
+- F10 sigue siendo la fase de publicación, comprobación de Plesk y prueba real del formulario. La decisión de directorio, rama, modo automático, ausencia de webhook y archivos auxiliares queda documentada. Siguen pendientes la copia de seguridad, el pull manual, la comprobación del despliegue y el rollback.
+
+## Limitaciones reales de F10
+
+- Esta actualización solo documenta la decisión del propietario. No fusiona, no pulsa «Pull ahora» ni «Desplegar ahora» y no modifica producción.
+- El directorio de despliegue y la raíz del documento coinciden en `/dev.antoniozurano.com` según las capturas actuales de Plesk. `main` está seleccionada y el modo es Automático.
+- No hay webhooks configurados en GitHub. Tras un merge autorizado hará falta «Pull ahora». Todavía no está verificado si ese pull desencadena el despliegue.
+- El propietario acepta que archivos auxiliares sin secretos puedan servirse desde el dominio en v1.1.0. Eso no afirma que todas las URL respondan ya.
+- Esos archivos no pueden contener secretos, credenciales ni URLs privadas de webhook.
+- Siguen pendientes una copia de seguridad verificable antes del merge y la comprobación de archivos antiguos que pudieran permanecer en la carpeta pública.
+- El rollback no está probado. La entrega real del formulario tampoco.

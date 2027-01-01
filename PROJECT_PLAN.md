@@ -248,9 +248,10 @@ En proyectos privados se usarán casos de estudio públicos, capturas anonimizad
 - Alcance: merge autorizado, verificación del commit y comprobación del sitio publicado.
 - Archivos previstos: ninguno, salvo documentación de estado posterior.
 - Criterios de aceptación: el SHA de `main` está verificado; el propietario confirma el despliegue en Plesk; el contenido publicado corresponde a ese commit; el rollback sigue sin presentarse como probado si no se ha ensayado.
-- Dependencias: F09, verificación previa del disparador de despliegue y autorización de merge.
+- Dependencias: F09, decisión de despliegue documentada y autorización de merge.
 - Validaciones: comprobación posterior en producción, incluida la caché de Cloudflare.
-- Estado: pendiente.
+- Realizado: el propietario confirma, con las capturas actuales de Plesk, que el directorio de despliegue y la raíz del documento coinciden en `/dev.antoniozurano.com`, que `main` está seleccionada y que el modo es Automático. No hay webhooks configurados en GitHub. Después de un merge autorizado hará falta «Pull ahora», y quedará por verificar si ese pull desencadena el despliegue. El propietario acepta que, en v1.1.0, archivos auxiliares sin secretos puedan servirse desde el dominio. No se afirma que todas esas URL respondan ya. Esos archivos no pueden contener secretos, credenciales ni URLs privadas de webhook.
+- Estado: decisión documentada. Siguen pendientes la copia de seguridad verificable antes del merge, la comprobación de archivos antiguos en la carpeta pública, el merge autorizado, el pull manual y la validación del sitio publicado. El rollback no está probado. No se ha publicado ni desplegado.
 
 ## Trabajo diferido a v2.0.0
 
