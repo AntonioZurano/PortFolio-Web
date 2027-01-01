@@ -2,18 +2,17 @@
 
 Portfolio publicado en [dev.antoniozurano.com](https://dev.antoniozurano.com).
 
-El sitio publicado es una web estática. `main` contiene el merge `ee66c9dae1c975a9a6bb0827b43411967a33cd8a` de la corrección temporal de Contacto. El propietario hizo pull en Plesk y comprobó que Contacto publicado muestra el aviso temporal y el enlace `mailto:azurano@outlook.es`. Esta rama añade un formulario propio. La Pull Request #5 sigue en borrador y no está fusionada. Presenta el perfil profesional de desarrollador Full Stack Python, orientado a backend, datos, APIs REST, automatización e inteligencia artificial, junto con la experiencia previa en sistemas y telecomunicaciones.
+Las páginas publicadas son una web estática. `main` contiene el merge normal `25202f073ada1771c08c54708976480c9dd65b33` de la Pull Request #5, procedente de `feature/formulario-propio`. Esa rama permanece y ya no es la ubicación exclusiva del formulario. El propietario hizo pull en Plesk y comprobó que Contacto publicado muestra el formulario y el enlace `mailto:azurano@outlook.es`. El sitio presenta el perfil profesional de desarrollador Full Stack Python, orientado a backend, datos, APIs REST, automatización e inteligencia artificial, junto con la experiencia previa en sistemas y telecomunicaciones.
 
-No hay tag ni GitHub Release. La publicación se identifica por el commit desplegado y por el contenido servido.
+No hay tag ni GitHub Release. El workflow validó la cabeza de la Pull Request #5. El push del merge a `main` no disparó CI. La publicación del formulario se identifica por la comprobación del propietario del contenido servido y por el envío real. Este entorno no ha verificado en Plesk el SHA exacto desplegado.
 
-El formulario propio está implementado en esta rama y el propietario lo ha probado en staging. No está publicado: producción conserva el enlace temporal por correo. El diseño y los límites están en [docs/CONTACT_FORM.md](docs/CONTACT_FORM.md). La entrega en staging quedó comprobada por el propietario. Esa prueba no publica el formulario.
+El diseño, la prueba de staging, el envío real de producción, la aceptación «250 OK» del relay, la purga de `assets/css/contact.css` y las rutas con 403 están en [docs/CONTACT_FORM.md](docs/CONTACT_FORM.md). El propietario probó el formulario en staging y después realizó un envío real en producción: apareció «Mensaje enviado», llegó el acuse y el mensaje principal llegó a `azurano@outlook.es`. Outlook lo clasificó inicialmente como spam. La prueba funcional queda verificada. No se promete que los mensajes futuros entren en la bandeja de entrada. El certificado de `antoniozurano.com` y `mail.antoniozurano.com` vence el 1 de abril de 2027. La renovación automática no está verificada.
 
 ## Estado del proyecto
 
-- Publicado: corrección temporal de Contacto, comprobada por el propietario
-- En esta rama: formulario propio, sin publicar
-- Staging: conectado a esta rama y probado por el propietario. No es producción
-- Stack publicado: HTML5, CSS3 y JavaScript. El formulario de esta rama añade un endpoint PHP
+- Publicado: formulario propio, comprobado por el propietario en https://dev.antoniozurano.com. El enlace `mailto:azurano@outlook.es` permanece visible
+- Staging: conectado a `feature/formulario-propio` y probado por el propietario. No es producción
+- Stack publicado: HTML5, CSS3 y JavaScript en las páginas, y un endpoint PHP para el formulario
 - Rama de producción: `main`
 - Plan de fases: [PROJECT_PLAN.md](PROJECT_PLAN.md)
 - Estado de continuidad: [STATUS.md](STATUS.md)
@@ -28,7 +27,7 @@ v2.0.0, prevista más adelante, contempla Astro y TypeScript. Esa migración no 
 - CSS3, con variables CSS y metodología BEM
 - JavaScript para el menú responsive y el tema
 - Poppins e iconos Font Awesome servidos desde el repositorio
-- Contacto publicado: aviso temporal y correo directo. El formulario propio está probado en staging y todavía no está publicado.
+- Contacto publicado: formulario propio y correo directo. El propietario comprobó un envío real en producción.
 
 ## Estructura principal
 
@@ -72,8 +71,8 @@ v2.0.0, prevista más adelante, contempla Astro y TypeScript. Esa migración no 
 | Sobre mí | `sobre-mi.html` | Perfil y servicios |
 | Currículum | `curriculum.html` | Formación, experiencia y certificaciones |
 | Portfolio | `portafolio.html` | Proyectos publicados |
-| Contacto | `contacto.html` | En esta rama: formulario propio y enlace de correo. En la web publicada, el propietario comprobó el aviso temporal y el correo directo |
-| Agradecimiento | `gracias.html` | En staging, destino tras un envío aceptado. Producción no usa todavía ese flujo |
+| Contacto | `contacto.html` | Formulario propio y enlace de correo. El propietario comprobó ambos en la web publicada |
+| Agradecimiento | `gracias.html` | Destino tras un envío aceptado. El propietario vio «Mensaje enviado» en la prueba real de producción |
 | Blog | `blog.html` | Contenido antiguo, fuera de la navegación |
 
 ## Desarrollo
@@ -106,13 +105,13 @@ npm test
 
 El flujo de trabajo está en [WORKFLOW.md](WORKFLOW.md). El plan de fases está en [PROJECT_PLAN.md](PROJECT_PLAN.md). El despliegue se describe, de forma anonimizada, en [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-Los cambios se revisan y solo se publican con autorización expresa. La integración continua y el despliegue en producción son responsabilidades distintas. Un resultado correcto de CI no publica el sitio. El formulario de esta rama no está en `main` ni en la web publicada.
+Los cambios se revisan y solo se publican con autorización expresa. La integración continua y el despliegue en producción son responsabilidades distintas. Un resultado correcto de CI no publica el sitio. El formulario está en `main` y el propietario lo comprobó en la web publicada.
 
 ## Desarrollo asistido por inteligencia artificial
 
 v1.1.0 se desarrolló con agentes de IA bajo dirección del propietario. El propietario define los requisitos, dirige el trabajo y toma las decisiones de arquitectura.
 
-La supervisión y la revisión corresponden al propietario. La revisión del sitio publicado cubrió las páginas, el CV y los recursos examinados. El propietario comprobó la entrega del formulario en staging. Producción sigue con el enlace temporal por correo.
+La supervisión y la revisión corresponden al propietario. La revisión del sitio publicado cubrió las páginas, el CV y los recursos examinados. El propietario comprobó el formulario y un envío real en producción. El mensaje principal llegó a `azurano@outlook.es` y Outlook lo había clasificado como spam. Esa llegada no promete la bandeja de entrada en envíos futuros.
 
 La publicación del sitio sigue siendo responsabilidad del propietario.
 

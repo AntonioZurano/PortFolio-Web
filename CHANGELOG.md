@@ -6,9 +6,11 @@ El formato sigue Keep a Changelog. Este archivo registra solo cambios realizados
 
 Este apartado registra cambios del repositorio. v1.1.0 se publicó en https://dev.antoniozurano.com desde el commit `32c9869317757d89e9b4bb2b65dbd39fa1061981`. No hay tag ni GitHub Release.
 
-La corrección temporal de Contacto quedó después en `main` `ee66c9dae1c975a9a6bb0827b43411967a33cd8a`. El propietario comprobó en el sitio publicado el aviso y el correo directo.
+La corrección temporal de Contacto quedó después en `main` `ee66c9dae1c975a9a6bb0827b43411967a33cd8a`. El propietario comprobó entonces en el sitio publicado el aviso y el correo directo. Ese estado es histórico.
 
-El formulario propio de esta rama todavía no está en `main` ni publicado. El propietario lo ha probado en staging: llegaron el mensaje principal y el acuse, y Responder apuntaba a la dirección introducida. La Pull Request #5 sigue en borrador.
+La Pull Request #5 se fusionó después en `main` mediante merge normal. El commit resultante es `25202f073ada1771c08c54708976480c9dd65b33`. La rama `feature/formulario-propio` permanece. El propietario hizo pull en Plesk y comprobó el formulario en https://dev.antoniozurano.com. El enlace `mailto:azurano@outlook.es` permanece visible. Un envío real mostró «Mensaje enviado», entregó el acuse y el mensaje principal llegó a `azurano@outlook.es`. Outlook lo clasificó inicialmente como spam. La prueba funcional queda verificada. No se promete la bandeja de entrada en envíos futuros. El SHA exacto desplegado en Plesk no está verificado. El workflow validó la cabeza de la Pull Request #5. El push del merge a `main` no disparó CI.
+
+Esta actualización documental describe esa publicación. No cambia código ni configuración. El SHA de este commit se verifica después del push y no se registra dentro de ese mismo commit.
 
 ### Added
 
@@ -38,15 +40,16 @@ El formulario propio de esta rama todavía no está en `main` ni publicado. El p
 - Registro de que el CI de F08 terminó correctamente en el run `53059741159` sobre `2416440ff04b3987753e7571d2841a5e7ec3c6bd`.
 - Documentación del despliegue real de v1.1.0: `main` publicado, confirmación del propietario sobre el SHA de Plesk, copia de seguridad descargada y revisión del sitio publicado.
 - Aviso temporal en Contacto y acción «Escribir por correo» hacia `mailto:azurano@outlook.es`.
-- Formulario propio en `feature/formulario-propio`: campos obligatorios, endpoint PHP, PHPMailer 7.5.3 y acuse breve al visitante. Este cambio no está publicado. Las pruebas automatizadas no usan credenciales reales.
-- `docs/CONTACT_FORM.md`, con el diseño, los tres estados y los límites del formulario.
+- Formulario propio: campos obligatorios, endpoint PHP, PHPMailer 7.5.3 y acuse breve al visitante. Se desarrolló en `feature/formulario-propio` y quedó en `main` con el merge de la Pull Request #5. Las pruebas automatizadas no usan credenciales reales.
+- `docs/CONTACT_FORM.md`, con el diseño, los estados y los límites del formulario.
 - Límite de frecuencia que no trata la IP del proxy como si fuera cada visitante, y comprobaciones para que los scripts de prueba no se ejecuten por HTTP.
-- Documentación del estado real: staging probado por el propietario, producción todavía con el enlace temporal, y certificado de `antoniozurano.com` y `mail.antoniozurano.com` con vencimiento el 1 de abril de 2027. La renovación automática no está verificada.
+- Documentación de la prueba de staging y, después, de la publicación y la prueba real en producción. El certificado de `antoniozurano.com` y `mail.antoniozurano.com` vence el 1 de abril de 2027. La renovación automática no está verificada.
+- Registro del envío real de producción, de la aceptación «250 OK» del relay de Profesional Hosting en el log de las 15:50 del 1 de enero de 2027, de la clasificación inicial como spam en Outlook, de la purga de `assets/css/contact.css` en Cloudflare y de las rutas sensibles que el propietario comprobó con 403 en producción.
 
 ### Changed
 
 - `README.md` describe la versión publicada, cómo ejecutar las pruebas, el estado de Contacto y dónde consultar el plan.
-- En esta rama, Contacto vuelve a mostrar el formulario y conserva el enlace directo a `azurano@outlook.es`. Las pruebas usan un transporte de correo simulado.
+- Contacto vuelve a mostrar el formulario y conserva el enlace directo a `azurano@outlook.es`. El propietario lo comprobó en la web publicada. Las pruebas automatizadas usan un transporte de correo simulado.
 - La navegación lateral de las páginas principales pasa a una cabecera superior.
 - La fotografía personal se integra de forma provisional en la página de inicio.
 - `STATUS.md`, `AGENTS.md` y `PROJECT_PLAN.md` registran la aprobación de F01 y el avance de F02.1.
@@ -72,8 +75,8 @@ El formulario propio de esta rama todavía no está en `main` ni publicado. El p
 - Inicio y Currículum enlazan las fichas de RentFlow Control, CashFlow Control y RetailFlow Backend. CashFlow Control conserva el enlace al caso de estudio. El botón «Ver proyectos» de la portada sigue apuntando a `#proyectos`.
 - `STATUS.md`, `PROJECT_PLAN.md` y este archivo registran la validación visual, responsive y de teclado de F02.3. La revisión no requirió cambios de HTML, CSS ni JavaScript.
 - `contacto.html` muestra Lorca, Murcia, el teléfono como enlace `tel:` y `azurano@outlook.es` como enlace `mailto:`. El perfil visible es Desarrollador Full Stack Python.
-- El formulario de contacto de F06 asociaba cada etiqueta con su campo y usaba tipos válidos. El destino de FormSubmit era `azubla75@gmail.com` y `_cc` pasó a `azurano@outlook.es`. Esa vía falló en la web publicada. La corrección temporal propone retirarla de Contacto.
-- Las pruebas de Contacto de esta corrección comprueban el aviso temporal, el enlace de correo y la ausencia de envío a `formsubmit.co`. No envían correos ni comprueban la web publicada.
+- El formulario de contacto de F06 asociaba cada etiqueta con su campo y usaba tipos válidos. El destino de FormSubmit era `azubla75@gmail.com` y `_cc` pasó a `azurano@outlook.es`. Esa vía falló en la web publicada. La corrección temporal la retiró de Contacto. Ese cambio es histórico.
+- Las pruebas de la corrección temporal comprobaban el aviso temporal, el enlace de correo y la ausencia de envío a `formsubmit.co`. No enviaban correos ni comprobaban la web publicada. Las pruebas actuales del formulario usan un transporte simulado.
 - `gracias.html` usa el título «Mensaje enviado» y el texto «Gracias por tu mensaje. Te responderé en cuanto pueda.»
 - Inicio, Sobre mí, Currículum, Proyectos y Contacto publican canonical, Open Graph y Twitter con el dominio `https://dev.antoniozurano.com`.
 - `gracias.html` y `blog.html` usan `noindex, follow` y quedan fuera del sitemap.
@@ -98,7 +101,7 @@ El formulario propio de esta rama todavía no está en `main` ni publicado. El p
 - Currículum deja de mezclar formación con experiencia, de usar barras y porcentajes de habilidades y de publicar identificadores de certificado sin verificar. El HTML cierra su estructura.
 - Proyectos deja de publicar Esther Moreno Psicología, de atribuir SEO o PHP a medida sin evidencia y de usar las capturas PNG de varios megabytes.
 - Contacto deja de mostrar el hueco del mapa, las etiquetas sin asociar, `type="name"` y el correo `info@antoniozurano.com`.
-- En esta corrección del repositorio, Contacto deja de mostrar campos y el botón «Enviar mensaje» mientras el formulario no está disponible. No redirige a `gracias.html` al usar el correo. La web publicada observada el 1 de enero de 2027 todavía mostraba el formulario.
+- En la corrección temporal del repositorio, Contacto dejó de mostrar campos y el botón «Enviar mensaje» mientras el formulario no estaba disponible. No redirigía a `gracias.html` al usar el correo. La web publicada observada el 1 de enero de 2027 todavía mostraba el formulario de FormSubmit. Ese estado es histórico. El formulario propio volvió después a Contacto.
 - El blog recibe el enlace de salto, un botón de menú con un solo icono según el estado, cierre con Escape, nombres accesibles y una jerarquía de encabezados que empieza en el `h1`. Los enlaces `href="#"` sin destino real quedan retirados.
 - El cuarto artículo del blog, «Cómo maquetar una web», conserva la fecha visible `01/06/2024` y su atributo `datetime` pasa a `2024-06-01`.
 - El workflow de validación usa `actions/checkout@v7`, `actions/setup-node@v7` y `actions/upload-artifact@v6`. Las pruebas del proyecto siguen en Node 22 y el workflow sigue sin desplegar.

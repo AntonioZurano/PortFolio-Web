@@ -9,31 +9,33 @@ Este documento separa lo confirmado, lo pendiente, el procedimiento y lo realmen
 - El repositorio es público.
 - Rama de producción: `main`.
 - El commit publicado de v1.1.0 es `32c9869317757d89e9b4bb2b65dbd39fa1061981`, resultado del merge del Pull Request #3 en `main` el 1 de enero de 2027.
-- `main` contiene después el merge `ee66c9dae1c975a9a6bb0827b43411967a33cd8a` de la corrección temporal de Contacto. El propietario hizo pull en Plesk y comprobó el aviso temporal y el enlace `mailto:azurano@outlook.es`.
-- El formulario propio de `feature/formulario-propio` no está en `main` ni publicado. La Pull Request #5 sigue en borrador.
-- El propietario confirma que `staging.antoniozurano.com` está conectado a Git, despliega manualmente esa rama, usa PHP 8.4.29 y está protegido con contraseña. Este entorno no ha abierto staging ni el panel de Plesk.
-- Este entorno no tiene acceso al panel de Plesk. La coincidencia del SHA de Plesk queda como confirmación del propietario, no como una comprobación directa de este agente.
+- Después de v1.1.0, `main` recibió el merge `ee66c9dae1c975a9a6bb0827b43411967a33cd8a` de la corrección temporal de Contacto. El propietario hizo pull en Plesk y comprobó entonces el aviso temporal y el enlace `mailto:azurano@outlook.es`. Ese estado es histórico.
+- `main` contiene ahora el merge normal `25202f073ada1771c08c54708976480c9dd65b33` de la Pull Request #5, procedente de `feature/formulario-propio`. Esa rama permanece y ya no es la ubicación exclusiva del formulario.
+- El propietario hizo pull en Plesk y comprobó que https://dev.antoniozurano.com muestra el formulario. El enlace `mailto:azurano@outlook.es` permanece visible. Este entorno no ha abierto producción ni el panel de Plesk. Esa observación y la prueba real no verifican el SHA exacto desplegado en Plesk.
+- El propietario confirma que `staging.antoniozurano.com` está conectado a Git, despliega manualmente `feature/formulario-propio`, usa PHP 8.4.29 y está protegido con contraseña. Este entorno no ha abierto staging.
+- Este entorno no tiene acceso al panel de Plesk. La coincidencia del SHA de Plesk con v1.1.0 `32c9869317757d89e9b4bb2b65dbd39fa1061981` queda como confirmación del propietario para esa publicación. No se extiende al formulario.
+- El workflow validó la cabeza de la Pull Request #5. El push del merge a `main` no disparó CI. No hay tag ni GitHub Release.
 - Las capturas anteriores de Plesk mostraban la rama `main` seleccionada y el modo Automático.
 - El directorio de despliegue y la raíz del documento coinciden en `/dev.antoniozurano.com`, según esas capturas.
 - No hay webhooks configurados en GitHub.
 - El origen responde como Plesk. Cloudflare está delante del dominio público.
-- F08 añade un workflow de GitHub Actions solo para validar. F09 actualiza sus acciones a `actions/checkout@v7`, `actions/setup-node@v7` y `actions/upload-artifact@v6`. Las pruebas de la rama del formulario usan Node 22 y PHP 8.4. Ese workflow no despliega.
+- F08 añade un workflow de GitHub Actions solo para validar. F09 actualiza sus acciones a `actions/checkout@v7`, `actions/setup-node@v7` y `actions/upload-artifact@v6`. Las pruebas del formulario usan Node 22 y PHP 8.4. Ese workflow no despliega. El push del merge a `main` no lo disparó.
 - No hay GitHub Pages.
 - La publicación de v1.1.0 se observó el 1 de enero de 2027.
 - El propietario hizo y descargó una copia completa de Plesk ese día a las 01:45, de 357 MB. La restauración de esa copia no se ha probado.
 - El propietario acepta que, en v1.1.0, archivos auxiliares sin secretos puedan quedar accesibles por URL.
 
-## Comprobado en la web publicada
+## Comprobado en la web publicada de v1.1.0
 
-La revisión del 1 de enero de 2027 comprobó https://dev.antoniozurano.com después de la publicación:
+La revisión del 1 de enero de 2027 comprobó https://dev.antoniozurano.com después de la publicación de v1.1.0. Esa revisión no describe el formulario propio, que se comprobó después:
 
 - Las siete páginas HTML responden y corresponden al contenido del commit publicado `32c9869317757d89e9b4bb2b65dbd39fa1061981`, una vez descontada la reescritura que Cloudflare añade al HTML.
 - El CV público `CV/CV_Antonio_Zurano.pdf` tiene SHA-256 `8d263637350524d04e258e131bc9d4adf1e60cd0e44b926a7767ffaaa071dcad`.
 - Los recursos examinados coinciden con ese commit.
 - La navegación, los temas claro y oscuro, y el diseño responsive se recorrieron en el sitio publicado.
-- `robots.txt` y `sitemap.xml` responden y coinciden con `main`.
+- `robots.txt` y `sitemap.xml` respondían y coincidían con el `main` de esa publicación.
 - Las URL retiradas de `map.js`, los mockups, `fondo.png` y los PDF históricos responden 404.
-- Los archivos auxiliares revisados responden 200 y coinciden con `main`. La muestra no mostró secretos, credenciales ni URL privadas de webhook. Esa muestra no es una garantía absoluta sobre todos los archivos que el dominio pueda servir.
+- Los archivos auxiliares revisados respondían 200 y coincidían con el `main` de esa publicación. La muestra no mostró secretos, credenciales ni URL privadas de webhook. Esa muestra no es una garantía absoluta sobre todos los archivos que el dominio pueda servir.
 - Permanecen JPEG antiguos que siguen en el repositorio. No forman parte de la limpieza de esta corrección.
 
 ## Formulario publicado
@@ -44,17 +46,34 @@ Después, el propietario intentó enviar el formulario publicado. El navegador a
 
 Ese fallo corresponde al formulario que entonces estaba en producción.
 
-En la revisión anterior del 1 de enero de 2027, Contacto publicado todavía mostraba ese formulario. Después, la corrección temporal quedó en `main` y el propietario comprobó en el sitio publicado el aviso y `mailto:azurano@outlook.es`. El formulario propio está en `feature/formulario-propio`. El propietario lo ha probado en staging y no está publicado. El diseño y los límites están en `docs/CONTACT_FORM.md`.
+En la revisión anterior del 1 de enero de 2027, Contacto publicado todavía mostraba ese formulario. Después, la corrección temporal quedó en `main` y el propietario comprobó entonces el aviso y `mailto:azurano@outlook.es`. Esos hechos son históricos. El formulario propio se desarrolló en `feature/formulario-propio` y se probó en staging. Luego la Pull Request #5 se fusionó y el propietario comprobó el formulario en producción. El diseño, la prueba de staging y la prueba de producción están en `docs/CONTACT_FORM.md`.
+
+## Publicación del formulario propio
+
+El propietario hizo pull en Plesk y comprobó que https://dev.antoniozurano.com muestra el formulario. El enlace `mailto:azurano@outlook.es` permanece visible.
+
+En el envío real de producción apareció «Mensaje enviado», llegó el acuse al visitante y el mensaje principal llegó a `azurano@outlook.es`. Outlook lo clasificó inicialmente como spam y el propietario lo encontró allí. La prueba funcional queda verificada. No se promete que los mensajes futuros entren en la bandeja de entrada.
+
+Log Browser de Plesk se instaló para investigar ese envío. El registro del 1 de enero de 2027 a las 15:50 muestra que el relay de Profesional Hosting aceptó el mensaje principal con «250 OK». Eso demuestra la aceptación por el relay. La llegada final quedó confirmada después, al encontrarlo en el spam de Outlook. Esta nota no incluye IP, hosts internos ni el contenido del mensaje.
+
+El primer aspecto incorrecto de los campos se resolvió purgando en Cloudflare la URL de `assets/css/contact.css` y recargando la página. Ese incidente no se atribuye a un cambio de código.
+
+Según las comprobaciones comunicadas por el propietario, las rutas sensibles probadas en producción devolvieron 403. Las doce rutas de staging se registran aparte, en `docs/CONTACT_FORM.md`.
+
+La configuración SMTP y el directorio del límite de frecuencia siguen fuera del repositorio y de la raíz pública. Este documento no copia rutas privadas, usuarios SMTP, contraseñas ni el contenido de la configuración.
+
+Este entorno no ha verificado en Plesk el SHA exacto desplegado. Solo consta la observación del formulario y la prueba real.
 
 ## Pendiente de verificación
 
 - El procedimiento real de rollback en Plesk. No se ha ensayado.
 - La restauración de la copia descargada. No se ha probado.
-- La caché efectiva de Cloudflare tras un cambio de contenido posterior a esta publicación.
-- La publicación del formulario propio. No está en `main`. La prueba de staging no sustituye esa publicación.
 - La renovación automática del certificado de `antoniozurano.com` y `mail.antoniozurano.com`. El certificado actual vence el 1 de abril de 2027.
+- El SHA exacto desplegado en Plesk para el formulario propio. Solo consta la observación del formulario y la prueba real.
 
-La confirmación del SHA desplegado en Plesk ya no está pendiente: el propietario la ha proporcionado.
+La confirmación del SHA desplegado en Plesk para v1.1.0 ya no está pendiente: el propietario la proporcionó para `32c9869317757d89e9b4bb2b65dbd39fa1061981`. Esa confirmación no se aplica al formulario.
+
+La caché de Cloudflare sí se observó al publicar el formulario: el primer aspecto incorrecto de los campos se resolvió purgando la URL de `assets/css/contact.css` y recargando. Esa observación corresponde a este cambio.
 
 ## Diferencia entre pull y despliegue
 
@@ -71,7 +90,7 @@ La integración continua de F08 solo comprueba calidad. El workflow `Validate st
 
 La publicación en producción depende de Plesk y de la rama `main`. Una validación correcta no despliega. Un despliegue no sustituye la revisión del contenido publicado.
 
-El propietario ya comprobó la corrección temporal en el sitio publicado. El formulario de esta rama está probado en staging y no está publicado. Un resultado correcto de CI no despliega.
+El propietario comprobó después la corrección temporal en el sitio publicado. Más tarde comprobó el formulario propio y un envío real en producción. Un resultado correcto de CI no despliega. El workflow validó la cabeza de la Pull Request #5. El push del merge a `main` no disparó CI.
 
 ## Procedimiento para un cambio posterior
 
@@ -105,7 +124,7 @@ Plesk despliega el repositorio en la raíz servida de producción. En v1.1.0 pue
 
 La configuración SMTP, la contraseña y el directorio del límite de frecuencia no pueden entrar en el repositorio ni en esa raíz servida. El detalle está en `docs/CONTACT_FORM.md`.
 
-En la revisión del 1 de enero de 2027, los archivos auxiliares examinados respondieron 200 y coincidieron con `main`. Esa comprobación es una muestra.
+En la revisión de v1.1.0 del 1 de enero de 2027, los archivos auxiliares examinados respondieron 200 y coincidieron con el `main` de entonces. Esa comprobación es una muestra. No se ha repetido desde este entorno tras la publicación del formulario.
 
 Esos archivos no pueden incluir secretos, credenciales ni URLs privadas de webhook.
 
@@ -115,9 +134,9 @@ El dominio público es `dev.antoniozurano.com`.
 
 El propietario confirma que `staging.antoniozurano.com` está conectado a Git y despliega manualmente `feature/formulario-propio`. Usa PHP 8.4.29, `open_basedir` `none` y protección con contraseña. La configuración SMTP y el directorio del límite de frecuencia están fuera de la raíz pública. PHP-FPM puede leer la configuración privada.
 
-En la prueba real comunicada por el propietario llegaron el mensaje principal y el acuse, y Responder apuntaba a la dirección introducida. Las doce rutas sensibles enumeradas en `docs/CONTACT_FORM.md` respondieron 403 con el acceso a staging iniciado. Este entorno no ha repetido esas comprobaciones.
+En la prueba real de staging comunicada por el propietario llegaron el mensaje principal y el acuse, y Responder apuntaba a la dirección introducida. Las doce rutas sensibles enumeradas en `docs/CONTACT_FORM.md` respondieron 403 con el acceso a staging iniciado. Este entorno no ha repetido esas comprobaciones.
 
-Staging no es producción. Un despliegue manual de la rama en staging no publica el formulario en https://dev.antoniozurano.com.
+Staging no es producción. Un despliegue manual de la rama en staging no publica el formulario. La publicación posterior en https://dev.antoniozurano.com se registra en el apartado del formulario propio. Las rutas sensibles probadas en producción, con 403 según el propietario, no se confunden con las doce de staging.
 
 ## Certificado
 
