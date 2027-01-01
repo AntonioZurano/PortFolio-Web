@@ -43,14 +43,14 @@ Después, el propietario intentó enviar el formulario publicado. El navegador a
 
 La entrega de mensajes no está verificada.
 
-En la revisión anterior del 1 de enero de 2027, Contacto publicado todavía mostraba ese formulario. Después, la corrección temporal quedó en `main` y el propietario comprobó en el sitio publicado el aviso y `mailto:azurano@outlook.es`. El formulario propio está implementado solo en `feature/formulario-propio`. No está probado en staging ni publicado. El diseño y el bloqueo de staging están en `docs/CONTACT_FORM.md`.
+En la revisión anterior del 1 de enero de 2027, Contacto publicado todavía mostraba ese formulario. Después, la corrección temporal quedó en `main` y el propietario comprobó en el sitio publicado el aviso y `mailto:azurano@outlook.es`. El formulario propio está implementado solo en `feature/formulario-propio`. No está probado en staging ni publicado. El diseño y los límites están en `docs/CONTACT_FORM.md`.
 
 ## Pendiente de verificación
 
 - El procedimiento real de rollback en Plesk. No se ha ensayado.
 - La restauración de la copia descargada. No se ha probado.
 - La caché efectiva de Cloudflare tras un cambio de contenido posterior a esta publicación.
-- La prueba del formulario propio en staging. Sigue bloqueada hasta verificar `open_basedir`, la configuración privada y la cuenta SMTP.
+- La prueba del formulario propio en staging. `open_basedir` de staging ya figura como `none`. Siguen pendientes la configuración privada, la cuenta SMTP y las comprobaciones por URL.
 - La publicación del formulario propio. No está en `main`.
 
 La confirmación del SHA desplegado en Plesk ya no está pendiente: el propietario la ha proporcionado.

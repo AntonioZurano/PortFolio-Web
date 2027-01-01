@@ -40,6 +40,7 @@ El formulario propio de esta rama todavía no está en `main`, no se ha probado 
 - Aviso temporal en Contacto y acción «Escribir por correo» hacia `mailto:azurano@outlook.es`.
 - Formulario propio en `feature/formulario-propio`: campos obligatorios, endpoint PHP, PHPMailer 7.5.3 y acuse breve al visitante. Este cambio no está publicado y no usa credenciales reales en las pruebas.
 - `docs/CONTACT_FORM.md`, con el diseño, los tres estados y los límites del formulario.
+- Límite de frecuencia que no trata la IP del proxy como si fuera cada visitante, y comprobaciones para que los scripts de prueba no se ejecuten por HTTP.
 
 ### Changed
 

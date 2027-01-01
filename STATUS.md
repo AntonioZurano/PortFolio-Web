@@ -70,7 +70,7 @@ Resumen operativo:
 - Los archivos auxiliares publicados que se revisaron responden 200 y coinciden con `main`. La muestra no mostró secretos. Esa muestra no es una garantía absoluta sobre todos los archivos servidos.
 - El rollback no está documentado como procedimiento probado.
 - Tras el fallo de FormSubmit, la corrección temporal quedó en `main`. El propietario hizo pull en Plesk y comprobó el aviso y `mailto:azurano@outlook.es`. Este entorno no ha vuelto a observar esa página en esta fase.
-- El formulario propio está implementado en `feature/formulario-propio`. Staging no está conectado a Git. El `open_basedir` real no se ha leído, así que el despliegue de staging sigue bloqueado. No se ha enviado correo real. La cuenta SMTP todavía no está configurada.
+- El formulario propio está implementado en `feature/formulario-propio`. Staging no está conectado a Git. El propietario comprobó que staging usa PHP 8.4.29 y que `open_basedir` es `none`. No se ha enviado correo real. La cuenta SMTP todavía no está configurada. La IP del visitante detrás de Cloudflare no está verificada.
 - La fotografía personal sigue en `assets/img/default-user.jpg`.
 - El CV enlazado sigue en la ruta pública `CV/CV_Antonio_Zurano.pdf`. Desde F04 ese archivo contiene el PDF aprobado, idéntico a `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf`.
 - La imagen social es `assets/img/og-image.jpg`, de 1200 × 630 y 48 700 bytes. Open Graph, Twitter y el JSON-LD de Inicio usan `https://dev.antoniozurano.com/assets/img/og-image.jpg`.
@@ -122,7 +122,7 @@ Los hallazgos de F00 describen la auditoría inicial. El 1 de enero de 2027 la w
 
 1. Revisar `feature/formulario-propio` sin fusionarla ni desplegarla.
 2. No declarar verificada la entrega de mensajes.
-3. No conectar staging a Git hasta verificar `open_basedir` y dejar la configuración privada fuera de la raíz servida.
+3. No conectar staging a Git hasta dejar la configuración privada fuera de la raíz servida y revisar por URL `vendor/`, `contact/lib/` y `tests/`.
 4. El rollback sigue sin ensayarse.
 
 ## Continuidad para un agente nuevo

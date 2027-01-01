@@ -59,6 +59,22 @@ function contact_load_config(): array
         throw new RuntimeException('config_unavailable');
     }
 
+    if (!array_key_exists('trusted_proxies', $config)) {
+        $config['trusted_proxies'] = [];
+    }
+    if (!is_array($config['trusted_proxies'])) {
+        throw new RuntimeException('config_unavailable');
+    }
+    foreach ($config['trusted_proxies'] as $proxy) {
+        if (!is_string($proxy) || $proxy === '') {
+            throw new RuntimeException('config_unavailable');
+        }
+        $candidate = str_contains($proxy, '/') ? explode('/', $proxy, 2)[0] : $proxy;
+        if (filter_var($candidate, FILTER_VALIDATE_IP) === false) {
+            throw new RuntimeException('config_unavailable');
+        }
+    }
+
     if (!filter_var($config['from_email'], FILTER_VALIDATE_EMAIL)) {
         throw new RuntimeException('config_unavailable');
     }

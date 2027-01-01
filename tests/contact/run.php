@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require __DIR__ . '/cli_only.php';
+
 $root = dirname(__DIR__, 2);
 $failures = [];
 
@@ -58,15 +60,16 @@ function contact_test_mailbox(string $directory): array
     return $messages;
 }
 
-function contact_test_start(string $root, string $runtime, int $port, string $fail = ''): void
+function contact_test_start(string $root, string $runtime, int $port, string $fail = '', bool $allowSimulated = true): void
 {
     $origin = 'http://127.0.0.1:' . $port;
     passthru('php ' . escapeshellarg($root . '/tests/contact/write-config.php') . ' ' . escapeshellarg($runtime) . ' ' . escapeshellarg($origin) . ' ' . escapeshellarg($fail), $code);
     if ($code !== 0) {
         throw new RuntimeException('config');
     }
+    $allow = $allowSimulated ? ' PORTFOLIO_CONTACT_ALLOW_SIMULATED=1' : '';
     $command = 'PORTFOLIO_CONTACT_CONFIG=' . escapeshellarg($runtime . '/config.php')
-        . ' PORTFOLIO_CONTACT_ALLOW_SIMULATED=1 php -S 127.0.0.1:' . $port
+        . $allow . ' php -S 127.0.0.1:' . $port
         . ' -t ' . escapeshellarg($root)
         . ' > ' . escapeshellarg($runtime . '/server.log') . ' 2>&1 & echo $!';
     $pid = trim((string) shell_exec($command));
@@ -180,8 +183,27 @@ foreach ($cases as $case) {
             for ($attempt = 0; $attempt < 6; $attempt++) {
                 $limited = contact_test_request($endpoint, $valid, $headers);
             }
-            contact_test_assert(is_array($limited) && $limited['status'] === 429, 'El límite de frecuencia debe responder 429');
+            contact_test_assert(is_array($limited) && $limited['status'] === 429, 'El límite por correo debe responder 429');
             contact_test_assert(is_array($limited) && !str_contains($limited['body'], 'smtp_password'), 'El límite de frecuencia no debe publicar configuración');
+
+            $spoofed = $headers;
+            $spoofed['CF-Connecting-IP'] = '203.0.113.50';
+            $spoofedLimit = contact_test_request($endpoint, $valid, $spoofed);
+            contact_test_assert($spoofedLimit['status'] === 429, 'Una cabecera CF-Connecting-IP no autorizada no debe saltarse el límite');
+
+            $other = $valid;
+            $other['email'] = 'otra-persona@example.com';
+            $otherSend = contact_test_request($endpoint, $other, $spoofed);
+            contact_test_assert($otherSend['status'] === 303, 'Otro correo no debe quedar bloqueado por la IP compartida de la conexión');
+
+            $lib = contact_test_request($origin . '/contact/lib/config.php', [], [], 'GET');
+            contact_test_assert($lib['status'] === 404, 'contact/lib debe responder 404');
+            contact_test_assert(!str_contains($lib['body'], 'contact_load_config'), 'contact/lib no debe devolver el código fuente');
+
+            $write = contact_test_request($origin . '/tests/contact/write-config.php', ['runtime' => '/tmp/portfolio-web-sim'], [], 'GET');
+            contact_test_assert($write['status'] === 403, 'write-config.php no debe ejecutarse por HTTP');
+            $run = contact_test_request($origin . '/tests/contact/run.php', [], [], 'GET');
+            contact_test_assert($run['status'] === 403, 'run.php no debe ejecutarse por HTTP');
         }
 
         if ($case['fail'] === 'primary') {
@@ -208,6 +230,23 @@ foreach ($cases as $case) {
         contact_test_stop($runtime);
     }
 }
+
+$runtime = sys_get_temp_dir() . '/portfolio-contact-nosim-' . bin2hex(random_bytes(4));
+mkdir($runtime, 0700, true);
+try {
+    contact_test_start($root, $runtime, 4184, '', false);
+    $origin = 'http://127.0.0.1:4184';
+    $blocked = contact_test_request($origin . '/contact/send.php', $valid, ['Origin' => $origin]);
+    contact_test_assert($blocked['status'] === 503, 'Sin permiso explícito, el transporte simulado debe fallar cerrado');
+    contact_test_assert(contact_test_mailbox($runtime . '/mailbox') === [], 'El transporte simulado no debe enviar si no está permitido');
+    contact_test_assert(!str_contains(strtolower($blocked['body']), 'smtp'), 'El fallo del transporte simulado no debe publicar detalles SMTP');
+} catch (Throwable $exception) {
+    $failures[] = 'No se pudo ejecutar el caso sin transporte simulado: ' . $exception->getMessage();
+} finally {
+    contact_test_stop($runtime);
+}
+
+require __DIR__ . '/identity.php';
 
 if ($failures !== []) {
     fwrite(STDERR, implode("\n", $failures) . "\n");

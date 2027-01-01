@@ -171,6 +171,11 @@ if (!existsSync(resolve(root, "contact/send.php"))) fail("Falta contact/send.php
 if (!existsSync(resolve(root, "vendor/autoload.php"))) fail("Falta vendor/autoload.php");
 if (!existsSync(resolve(root, "contact/lib/.htaccess"))) fail("Falta la denegación de contact/lib");
 if (!existsSync(resolve(root, "vendor/.htaccess"))) fail("Falta la denegación de vendor");
+if (!existsSync(resolve(root, "tests/.htaccess"))) fail("Falta la denegación de tests");
+if (!read("tests/contact/write-config.php").includes("cli_only.php")) fail("write-config.php debe limitarse a CLI");
+if (!read("tests/contact/run.php").includes("cli_only.php")) fail("run.php debe limitarse a CLI");
+if (!read("contact/lib/rate_limit.php").includes("HTTP_CF_CONNECTING_IP")) fail("El límite de frecuencia debe revisar la cabecera de Cloudflare");
+if (read("contact/lib/rate_limit.php").includes("hash('sha256', $ip)")) fail("El límite no debe seguir usando solo REMOTE_ADDR");
 if (existsSync(resolve(root, "contact-config.php"))) fail("Hay una configuración privada dentro del repositorio");
 const sendPhp = read("contact/send.php");
 if (!sendPhp.includes("CONTACT_RECIPIENT") && !read("contact/lib/bootstrap.php").includes("azurano@outlook.es")) {

@@ -10,6 +10,7 @@ if (!defined('CONTACT_ENTRY')) {
 const CONTACT_RECIPIENT = 'azurano@outlook.es';
 const CONTACT_MAX_BODY_BYTES = 16384;
 const CONTACT_RATE_LIMIT = 5;
+const CONTACT_SITE_RATE_LIMIT = 60;
 const CONTACT_RATE_WINDOW = 900;
 
 function contact_fail_closed(string $code): void

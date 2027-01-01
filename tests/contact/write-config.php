@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require __DIR__ . '/cli_only.php';
+
 $runtime = $argv[1] ?? '';
 $origin = $argv[2] ?? '';
 $fail = $argv[3] ?? '';

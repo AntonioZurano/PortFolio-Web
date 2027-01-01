@@ -8,6 +8,7 @@ require dirname(__DIR__) . '/vendor/autoload.php';
 require __DIR__ . '/lib/bootstrap.php';
 require __DIR__ . '/lib/config.php';
 require __DIR__ . '/lib/validate.php';
+require __DIR__ . '/lib/cloudflare_ips.php';
 require __DIR__ . '/lib/rate_limit.php';
 require __DIR__ . '/lib/mailer.php';
 require __DIR__ . '/lib/response.php';
@@ -55,7 +56,7 @@ if (is_string($honeypot) && trim($honeypot) !== '') {
 }
 
 try {
-    if (contact_rate_limited($config['rate_limit_dir'])) {
+    if (contact_site_rate_limited($config['rate_limit_dir'])) {
         contact_render_error(429, 'Has enviado varios mensajes en poco tiempo. Espera unos minutos e inténtalo de nuevo.', contact_posted_values());
     }
 } catch (Throwable $exception) {
@@ -68,6 +69,14 @@ if (!$validated['ok']) {
 }
 
 $values = $validated['values'];
+
+try {
+    if (contact_identity_rate_limited($config['rate_limit_dir'], contact_resolve_client($config), $values['email'])) {
+        contact_render_error(429, 'Has enviado varios mensajes en poco tiempo. Espera unos minutos e inténtalo de nuevo.', $values);
+    }
+} catch (Throwable $exception) {
+    contact_fail_closed('rate_unavailable');
+}
 
 try {
     contact_deliver($config, [
