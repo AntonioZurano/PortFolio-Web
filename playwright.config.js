@@ -7,7 +7,7 @@ module.exports = defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: {
-    baseURL: "http://127.0.0.1:4173",
+    baseURL: "http://127.0.0.1:4175",
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
@@ -18,9 +18,9 @@ module.exports = defineConfig({
     },
   ],
   webServer: {
-    command: "python3 -m http.server 4173 --bind 127.0.0.1",
-    url: "http://127.0.0.1:4173/index.html",
-    reuseExistingServer: !process.env.CI,
+    command: "bash tests/contact/serve.sh 4175",
+    url: "http://127.0.0.1:4175/index.html",
+    reuseExistingServer: false,
     timeout: 30000,
   },
 });

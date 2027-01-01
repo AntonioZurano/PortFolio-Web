@@ -7,8 +7,9 @@
   },
   "scripts": {
     "test:static": "node tests/static/check-site.mjs",
+    "test:contact": "php tests/contact/run.php",
     "test:e2e": "playwright test",
-    "test": "npm run test:static && npm run test:e2e"
+    "test": "npm run test:static && npm run test:contact && npm run test:e2e"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1"

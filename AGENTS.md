@@ -4,7 +4,7 @@
 
 Este repositorio contiene el portfolio profesional de Antonio Zurano Blázquez, publicado en https://dev.antoniozurano.com.
 
-La versión publicada es **v1.1.0**, el commit `32c9869317757d89e9b4bb2b65dbd39fa1061981`, servida en https://dev.antoniozurano.com. No hay tag ni GitHub Release. El stack sigue siendo HTML, CSS y JavaScript. Una corrección temporal de Contacto queda pendiente de observar en el sitio después de publicarla. El formulario propio en el VPS no está implementado.
+`main` contiene el merge `ee66c9dae1c975a9a6bb0827b43411967a33cd8a` de la corrección temporal de Contacto. El propietario hizo pull en Plesk y comprobó que Contacto publicado muestra el aviso temporal y el enlace `mailto:azurano@outlook.es`. No hay tag ni GitHub Release. El sitio publicado sigue siendo HTML, CSS y JavaScript. El formulario propio está implementado solo en `feature/formulario-propio`. No está probado en staging ni publicado.
 
 ## Arquitectura actual
 
@@ -17,11 +17,12 @@ La versión publicada es **v1.1.0**, el commit `32c9869317757d89e9b4bb2b65dbd39f
 ## Tecnologías permitidas en el sitio actual
 
 - HTML5, CSS3 y JavaScript.
+- En esta rama, un endpoint PHP de contacto y PHPMailer 7.5.3. Esa pieza no está publicada.
 - Recursos estáticos: imágenes, fuentes, PDF, sitemap y robots.
 - Documentación Markdown.
-- Playwright y GitHub Actions, incorporados en F08 solo para validación. No forman parte del sitio publicado ni del despliegue.
+- Playwright, PHP y GitHub Actions solo para validación. No despliegan.
 
-Astro, TypeScript, backend, base de datos y un formulario propio quedan fuera del sitio actual. El formulario propio en el VPS es trabajo posterior y todavía no está implementado.
+Astro, TypeScript y una base de datos quedan fuera de este trabajo. El formulario de esta rama no usa base de datos ni panel de administración. La configuración SMTP permanece fuera del repositorio y de la raíz servida.
 
 ## Alcance
 

@@ -31,7 +31,7 @@ flowchart TD
 ```
 
 1. Partir de `main`.
-2. Trabajar en la rama autorizada. v1.1.0 se hizo en `feature/portfolio-v1.1.0`. Una corrección posterior parte del `main` publicado, en la rama indicada para ese trabajo.
+2. Trabajar en la rama autorizada. v1.1.0 se hizo en `feature/portfolio-v1.1.0`. Una corrección posterior parte del `main` publicado, en la rama indicada para ese trabajo. El formulario propio usa `feature/formulario-propio`.
 3. Desarrollar una fase cada vez.
 4. Validar.
 5. Actualizar `STATUS.md` cuando la fase lo requiera.
@@ -108,8 +108,8 @@ Debe incluir el alcance, las validaciones realizadas, las limitaciones y las evi
 
 ## Integración continua y despliegue
 
-- CI: el workflow `Validate static site` ejecuta las comprobaciones de calidad en push a `feature/portfolio-v1.1.0` y en pull request hacia `main`. No despliega. Un push a otra rama de trabajo no dispara ese workflow por sí solo; el pull request hacia `main` sí.
-- CD: publicación del sitio. Las capturas anteriores de Plesk mostraban la rama `main` seleccionada y el modo automático. El propietario confirma que el SHA desplegado de v1.1.0 coincide con `main` `32c9869317757d89e9b4bb2b65dbd39fa1061981`. Este entorno no leyó el panel de Plesk. La publicación de un cambio posterior queda pendiente de observar en https://dev.antoniozurano.com. Un merge en `main` no basta para darla por hecha.
+- CI: el workflow `Validate static site` ejecuta las comprobaciones de calidad en push a `feature/portfolio-v1.1.0` y en pull request hacia `main`. En la rama del formulario esas comprobaciones incluyen PHP 8.4 y un transporte de correo simulado. No despliega. Un push a otra rama de trabajo no dispara ese workflow por sí solo; el pull request hacia `main` sí.
+- CD: publicación del sitio. Las capturas anteriores de Plesk mostraban la rama `main` seleccionada y el modo automático. El propietario comprobó después la corrección temporal de Contacto en el sitio publicado. El formulario de `feature/formulario-propio` no está publicado. Un merge en `main` no basta para dar una publicación por hecha.
 
 Una comprobación de CI en verde no publica el sitio. Un merge en `main` no debe darse por publicado hasta verificar el resultado.
 

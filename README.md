@@ -2,23 +2,23 @@
 
 Portfolio publicado en [dev.antoniozurano.com](https://dev.antoniozurano.com).
 
-El sitio es una web estática. La versión publicada es **v1.1.0**, correspondiente al commit `32c9869317757d89e9b4bb2b65dbd39fa1061981` de `main` y servida en https://dev.antoniozurano.com. El propietario confirma que el SHA desplegado en Plesk coincide con ese commit. Presenta el perfil profesional de desarrollador Full Stack Python, orientado a backend, datos, APIs REST, automatización e inteligencia artificial, junto con la experiencia previa en sistemas y telecomunicaciones.
+El sitio publicado es una web estática. `main` contiene el merge `ee66c9dae1c975a9a6bb0827b43411967a33cd8a` de la corrección temporal de Contacto. El propietario hizo pull en Plesk y comprobó que Contacto publicado muestra el aviso temporal y el enlace `mailto:azurano@outlook.es`. Esta rama añade un formulario propio, todavía no integrado ni publicado. Presenta el perfil profesional de desarrollador Full Stack Python, orientado a backend, datos, APIs REST, automatización e inteligencia artificial, junto con la experiencia previa en sistemas y telecomunicaciones.
 
-No hay tag ni GitHub Release de v1.1.0. La publicación se identifica por ese commit de `main` y por el contenido servido.
+No hay tag ni GitHub Release. La publicación se identifica por el commit desplegado y por el contenido servido.
 
-En la revisión del 1 de enero de 2027, Contacto publicado seguía usando FormSubmit. El propietario intentó enviar el formulario: el navegador abrió `https://formsubmit.co/azubla75@gmail.com` y mostró `ERR_NAME_NOT_RESOLVED`. No se recibió el mensaje. La entrega no está verificada.
-
-La corrección temporal propone que Contacto muestre un aviso y el correo directo `azurano@outlook.es`. Mientras no se observe el sitio después de publicarla, esa corrección no se da por desplegada. El formulario propio en el VPS queda para más adelante y todavía no está implementado.
+El formulario propio está implementado solo en esta rama. No está probado en staging ni publicado. El diseño y los límites están en [docs/CONTACT_FORM.md](docs/CONTACT_FORM.md). La entrega de mensajes no está verificada.
 
 ## Estado del proyecto
 
-- Versión publicada: v1.1.0, sin tag ni release de GitHub
-- Stack: HTML5, CSS3 y JavaScript
-- Sitio estático sin bundler. Node y Playwright se usan solo para las pruebas
+- Publicado: corrección temporal de Contacto, comprobada por el propietario
+- En esta rama: formulario propio, sin publicar
+- Staging: no probado
+- Stack publicado: HTML5, CSS3 y JavaScript. El formulario de esta rama añade un endpoint PHP
 - Rama de producción: `main`
 - Plan de fases: [PROJECT_PLAN.md](PROJECT_PLAN.md)
 - Estado de continuidad: [STATUS.md](STATUS.md)
 - Despliegue: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+- Formulario: [docs/CONTACT_FORM.md](docs/CONTACT_FORM.md)
 
 v2.0.0, prevista más adelante, contempla Astro y TypeScript. Esa migración no forma parte de v1.1.0.
 
@@ -28,7 +28,7 @@ v2.0.0, prevista más adelante, contempla Astro y TypeScript. Esa migración no 
 - CSS3, con variables CSS y metodología BEM
 - JavaScript para el menú responsive y el tema
 - Poppins e iconos Font Awesome servidos desde el repositorio
-- Contacto publicado, en la última observación, mediante FormSubmit. La corrección propuesta usa el correo directo. El formulario propio en el VPS no está implementado
+- Contacto publicado: aviso temporal y correo directo. El formulario propio de esta rama todavía no está publicado.
 
 ## Estructura principal
 
@@ -70,8 +70,8 @@ v2.0.0, prevista más adelante, contempla Astro y TypeScript. Esa migración no 
 | Sobre mí | `sobre-mi.html` | Perfil y servicios |
 | Currículum | `curriculum.html` | Formación, experiencia y certificaciones |
 | Portfolio | `portafolio.html` | Proyectos publicados |
-| Contacto | `contacto.html` | En esta revisión del repositorio: datos de contacto, aviso temporal y correo directo. En la web publicada observada el 1 de enero de 2027 seguía el formulario de FormSubmit |
-| Agradecimiento | `gracias.html` | Página conservada. La corrección propuesta ya no redirige aquí desde Contacto |
+| Contacto | `contacto.html` | En esta rama: formulario propio y enlace de correo. En la web publicada, el propietario comprobó el aviso temporal y el correo directo |
+| Agradecimiento | `gracias.html` | Destino previsto tras un envío aceptado del formulario de esta rama |
 | Blog | `blog.html` | Contenido antiguo, fuera de la navegación |
 
 ## Desarrollo
@@ -90,7 +90,7 @@ El servidor de desarrollo debe permanecer en local. No exponerlo públicamente s
 
 ## Pruebas
 
-Hace falta Node 22 o posterior. En GitHub Actions se usa Node 22.
+Hace falta Node 22 o posterior y PHP 8.3 o posterior. En GitHub Actions se usan Node 22 y PHP 8.4.
 
 ```bash
 npm ci
@@ -98,13 +98,13 @@ npx playwright install --with-deps chromium
 npm test
 ```
 
-`npm test` ejecuta `tests/static/check-site.mjs` y después la suite `@playwright/test` en Chromium. Playwright levanta un servidor estático local en `http://127.0.0.1:4173`. Las pruebas comprueban los archivos de esta revisión del repositorio. No envían correos, no visitan producción y no dependen de GitHub, Gmail, Outlook ni otros sitios externos. Un resultado correcto de CI no publica el sitio ni sustituye la comprobación de Contacto en la web publicada.
+`npm test` ejecuta la comprobación estática, las pruebas del endpoint y la suite `@playwright/test` en Chromium. Las pruebas del formulario usan un transporte de correo simulado. No envían correos reales, no visitan producción y no usan credenciales SMTP. Un resultado correcto de CI no publica el sitio.
 
 ## Metodología
 
 El flujo de trabajo está en [WORKFLOW.md](WORKFLOW.md). El plan de fases está en [PROJECT_PLAN.md](PROJECT_PLAN.md). El despliegue se describe, de forma anonimizada, en [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-Los cambios se revisan y solo se publican con autorización expresa. La integración continua y el despliegue en producción son responsabilidades distintas. Un resultado correcto de CI no publica el sitio. La publicación de la corrección de Contacto queda pendiente de comprobar en https://dev.antoniozurano.com después de autorizarla.
+Los cambios se revisan y solo se publican con autorización expresa. La integración continua y el despliegue en producción son responsabilidades distintas. Un resultado correcto de CI no publica el sitio. El formulario de esta rama no está en `main` ni en la web publicada.
 
 ## Desarrollo asistido por inteligencia artificial
 
@@ -124,6 +124,7 @@ Las prácticas son el trabajo por fases, la revisión humana y la persistencia e
 - [WORKFLOW.md](WORKFLOW.md)
 - [CHANGELOG.md](CHANGELOG.md)
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+- [docs/CONTACT_FORM.md](docs/CONTACT_FORM.md)
 
 ## Contacto
 
