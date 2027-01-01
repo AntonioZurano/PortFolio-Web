@@ -31,6 +31,7 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - Página de Agradecimiento renovada, con el mismo sistema visual.
 - Imagen social `assets/img/og-image.jpg` de 1200 × 630 con el nombre, el perfil Full Stack Python y la fotografía actual.
 - Pruebas estáticas y E2E con Playwright, y workflow de GitHub Actions para validar la rama de trabajo y los pull request hacia `main`.
+- Registro de que el CI de F08 terminó correctamente en el run `53059741159` sobre `2416440ff04b3987753e7571d2841a5e7ec3c6bd`.
 
 ### Changed
 
@@ -74,6 +75,7 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 ### Removed
 
 - Los PDF históricos `CV/CV Antonio Zurano_1.pdf` y `CV/CV_Antonio_Zurano_2.pdf`, que no estaban enlazados desde ninguna página ni recurso publicado.
+- `assets/js/map.js`, los PNG de la primera versión que ya no se usaban ni se enlazaban, y el directorio `Maquetacion-Web/` con sus mockups.
 
 ### Fixed
 
@@ -86,3 +88,5 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - Contacto deja de mostrar el hueco del mapa, las etiquetas sin asociar, `type="name"` y el correo `info@antoniozurano.com`.
 - El blog recibe el enlace de salto, un botón de menú con un solo icono según el estado, cierre con Escape, nombres accesibles y una jerarquía de encabezados que empieza en el `h1`. Los enlaces `href="#"` sin destino real quedan retirados.
 - El cuarto artículo del blog, «Cómo maquetar una web», conserva la fecha visible `01/06/2024` y su atributo `datetime` pasa a `2024-06-01`.
+- El workflow de validación usa `actions/checkout@v7`, `actions/setup-node@v7` y `actions/upload-artifact@v6`. Las pruebas del proyecto siguen en Node 22 y el workflow sigue sin desplegar.
+- `WORKFLOW.md` deja de afirmar que no existen GitHub Actions.

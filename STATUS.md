@@ -30,11 +30,11 @@ El SHA aprobado expresamente por el propietario tiene prioridad cuando es poster
 | F05 | Portfolio de proyectos | Completada y persistida |
 | F06 | Contacto y agradecimiento | Completada y persistida |
 | F07 | SEO, accesibilidad y responsive | Completada y persistida |
-| F08 | Pruebas automatizadas y CI | Implementada; CI pendiente de confirmar |
-| F09 | Revisión final y Pull Request | Pendiente |
+| F08 | Pruebas automatizadas y CI | Completada; CI correcto |
+| F09 | Revisión final y Pull Request | En revisión; el Pull Request se abre después del CI de este SHA |
 | F10 | Publicación y validación | Pendiente |
 
-F01, F01.1, F02.1, F02.2, F02.3, F03, F04, F05, F06 y F07 están persistidas en `feature/portfolio-v1.1.0`. F02.3, F03, F04, F05, F06 y F07 quedan pendientes de revisión del propietario. No hay Pull Request ni merge de esta versión.
+F01, F01.1, F02.1, F02.2, F02.3, F03, F04, F05, F06, F07 y F08 están persistidas en `feature/portfolio-v1.1.0`. El CI de F08 terminó correctamente en el run `53059741159` sobre `2416440ff04b3987753e7571d2841a5e7ec3c6bd`. F02.3, F03, F04, F05, F06, F07 y F08 quedan pendientes de revisión del propietario. F09 prepara la revisión final. El Pull Request en borrador se abre solo después de que el CI de su SHA termine correctamente. No hay merge de esta versión.
 
 El SHA del commit de F07 se verifica después del push y no se registra dentro de ese mismo commit. El commit `4bc5cdb26e443c1d999c1aeaa05ea31c98645c2f` añadió el PDF aprobado `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf` y forma parte de esta rama.
 
@@ -105,13 +105,13 @@ Resumen operativo:
 
 ## Hallazgos de F00 todavía abiertos
 
-El sitio publicado en `main` sigue mostrando el contenido anterior a v1.1.0. En la rama de trabajo, F02.1 sustituye la navegación lateral, aplica la base visual y los temas, F02.2 sustituye la portada provisional por la presentación profesional, F02.3 revisa ese sistema visual, F03 renueva Sobre mí, F04 renueva Currículum y el PDF descargable, F05 renueva Proyectos y F06 renueva Contacto y Agradecimiento. F07 añade el SEO transversal y la imagen Open Graph definitiva. Las miniaturas nuevas de Proyectos están en WebP. Los PNG anteriores de varios megabytes se conservan y ya no se usan en `portafolio.html`.
+El sitio publicado en `main` sigue mostrando el contenido anterior a v1.1.0. En la rama de trabajo, F02.1 sustituye la navegación lateral, aplica la base visual y los temas, F02.2 sustituye la portada provisional por la presentación profesional, F02.3 revisa ese sistema visual, F03 renueva Sobre mí, F04 renueva Currículum y el PDF descargable, F05 renueva Proyectos y F06 renueva Contacto y Agradecimiento. F07 añade el SEO transversal y la imagen Open Graph definitiva. Las miniaturas nuevas de Proyectos están en WebP. F09 retira los PNG de la primera versión que ya no se usan ni se enlazan, y también los mockups de `Maquetacion-Web/`.
 
 ## Próximos pasos
 
-1. Confirmar el CI del SHA publicado de F08 y esperar la revisión del propietario.
-2. No fusionar en `main` ni desplegar sin una fase posterior autorizada.
-3. Mantener F09 y F10 pendientes. No declarar verificada la entrega del formulario hasta una prueba controlada desde la web publicada. No declarar comprobada la respuesta del servidor de producción.
+1. Confirmar el CI del SHA de F09 y, solo entonces, abrir el Pull Request en borrador hacia `main`.
+2. No fusionar en `main`, no marcar el Pull Request como listo y no desplegar.
+3. Mantener F10 pendiente. No declarar verificada la entrega del formulario hasta una prueba controlada desde la web publicada. No declarar comprobada la respuesta del servidor de producción.
 
 ## Continuidad para un agente nuevo
 
@@ -120,7 +120,7 @@ No usar el historial de una conversación anterior como fuente principal.
 1. Leer `AGENTS.md`, este archivo, `PROJECT_PLAN.md`, `WORKFLOW.md` y `README.md`.
 2. Verificar que el remoto es `AntonioZurano/PortFolio-Web`.
 3. Verificar la rama y el SHA aprobado. Si el propietario ha aprobado un SHA posterior, ese SHA prevalece.
-4. Tratar F02.2, F02.3, F03, F04, F05, F06 y F07 como persistidas. La corrección de la fecha del blog está en `d4452416fb695387c95ef5cbfe837cfd5f148115`. F08 queda pendiente de confirmar el CI del SHA publicado. F02.3, F03, F04, F05, F06 y F07 siguen pendientes de revisión del propietario. No iniciar F09 sin autorización expresa.
+4. Tratar F02.2, F02.3, F03, F04, F05, F06, F07 y F08 como persistidas. La corrección de la fecha del blog está en `d4452416fb695387c95ef5cbfe837cfd5f148115`. El CI de F08 terminó correctamente en el run `53059741159` sobre `2416440ff04b3987753e7571d2841a5e7ec3c6bd`. El SHA de F09 se verifica después del push y no se registra dentro de ese mismo commit. F02.3, F03, F04, F05, F06, F07 y F08 siguen pendientes de revisión del propietario. F10 no se inicia sin autorización expresa.
 
 ## Limitaciones reales de F04
 
@@ -168,7 +168,7 @@ No usar el historial de una conversación anterior como fuente principal.
 - Contacto muestra Lorca, Murcia, sin la dirección de calle del antiguo script del mapa. El mapa, el loader y el hueco vacío quedan retirados de la página.
 - El correo visible es `azurano@outlook.es`. El destino de FormSubmit sigue siendo `azubla75@gmail.com`. La copia `_cc` es `azurano@outlook.es`.
 - Se mantienen `_captcha=true`, la autorespuesta «Gracias por contactar conmigo. En breve me pondré en contacto contigo.» y `_next` hacia `https://dev.antoniozurano.com/gracias.html`.
-- `map.js`, `alert.js` y `loader.css` no se enlazan. `map.js` conserva el embed antiguo y queda para una limpieza posterior.
+- `alert.js` y `loader.css` siguen en el repositorio y no se enlazan. F09 retira `assets/js/map.js` porque ninguna página ni script vigente lo usaba.
 - La validación local no envió el formulario. No se ha comprobado la recepción en Gmail, la copia en Outlook, el captcha ni la redirección real. Esa prueba requiere un envío controlado desde la web publicada.
 - F07 añade canonical, Open Graph y Twitter a Contacto. Agradecimiento queda en `noindex, follow` y fuera del sitemap. JSON-LD permanece solo en Inicio.
 - La revisión se ha hecho en local, en ambos temas y en las resoluciones pedidas, sin lector de pantalla y sin pruebas contra producción.
@@ -193,3 +193,13 @@ No usar el historial de una conversación anterior como fuente principal.
 - Los enlaces externos se comprueban por `href`. No se visita producción ni servicios de terceros.
 - Los archivos de prueba no contienen secretos. Si Plesk sirve la raíz del repositorio, F10 debe verificar qué archivos auxiliares quedan accesibles.
 - El resultado de CI se confirma después del push y no se registra el SHA de ese mismo commit dentro del commit.
+- El run `53059741159` terminó correctamente sobre `2416440ff04b3987753e7571d2841a5e7ec3c6bd`, con la comprobación estática y las 23 pruebas E2E.
+
+## Limitaciones reales de F09
+
+- F09 retira `assets/js/map.js`, los PNG de la primera versión sin uso actual y el directorio `Maquetacion-Web/`. Conserva la fotografía, el favicon y los iconos, la imagen Open Graph, las seis miniaturas WebP, el CV aprobado y los JPEG antiguos que no forman parte de esta limpieza.
+- `assets/js/alert.js` y `assets/css/loader.css` siguen sin enlazarse. No se retiran porque no son PNG ni mockups y esa limpieza queda fuera del alcance autorizado.
+- El workflow pasa a `actions/checkout@v7`, `actions/setup-node@v7` y `actions/upload-artifact@v6`. Las pruebas del proyecto siguen en Node 22. Esas acciones usan el runtime Node 24 y los runners hospedados por GitHub cumplen el requisito mínimo de runner 2.327.1. El workflow no despliega.
+- La revisión local no es una auditoría WCAG completa y no usa lector de pantalla.
+- El Pull Request se abre en borrador solo después del CI del SHA publicado. No se fusiona, no se marca listo y no se activa auto-merge.
+- F10 sigue siendo la fase de publicación, comprobación de Plesk y prueba real del formulario. El disparador de GitHub a Plesk, el directorio servido, la copia de seguridad y el rollback siguen sin verificarse.

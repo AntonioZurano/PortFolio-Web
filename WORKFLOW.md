@@ -4,11 +4,11 @@
 
 Estas normas describen cómo debe trabajarse. No describen protecciones ya activas en GitHub.
 
-Estado real comprobado en F00:
+Estado real comprobado en F00, y vigente salvo donde se indica:
 
 - `main` no está protegida.
 - No hay rulesets.
-- No hay GitHub Actions.
+- F00 no encontró GitHub Actions. Desde F08 existe el workflow `Validate static site`, solo para validar. No despliega.
 - Un push directo a `main` sigue siendo técnicamente posible.
 
 Por norma del proyecto, `main` no se modifica directamente.
@@ -110,7 +110,7 @@ Debe incluir el alcance, las validaciones realizadas, las limitaciones y las evi
 
 ## Integración continua y despliegue
 
-- CI: comprobaciones de calidad. Están previstas para F08 mediante GitHub Actions. Todavía no existen.
+- CI: el workflow `Validate static site` ejecuta las comprobaciones de calidad en push a `feature/portfolio-v1.1.0` y en pull request hacia `main`. No despliega.
 - CD: publicación del sitio. Plesk tiene seleccionada la rama `main` y el modo automático. El disparador que hace llegar el cambio desde GitHub sigue pendiente de verificación.
 
 Una comprobación de CI en verde no publica el sitio. Un merge en `main` no debe darse por publicado hasta verificar el resultado.

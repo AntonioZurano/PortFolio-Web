@@ -15,7 +15,7 @@ Este documento separa lo confirmado, lo pendiente, el procedimiento propuesto y 
 - Plesk dispone de una URL de webhook generada, referenciada como `<WEBHOOK_URL>`.
 - En la revisión de GitHub no aparecieron webhooks registrados.
 - El origen responde como Plesk. Cloudflare está delante del dominio público.
-- F08 añade un workflow de GitHub Actions solo para validar. Ese workflow no despliega.
+- F08 añade un workflow de GitHub Actions solo para validar. F09 actualiza sus acciones a `actions/checkout@v7`, `actions/setup-node@v7` y `actions/upload-artifact@v6`. Las pruebas siguen en Node 22. Ese workflow no despliega.
 - No hay GitHub Pages.
 
 ## Pendiente de verificación
@@ -72,9 +72,9 @@ Este procedimiento no se ha ejecutado en esta fase.
 
 ## Archivos publicables
 
-Si Plesk publica la raíz completa del repositorio, pueden quedar accesibles archivos auxiliares: Markdown, mockups, `package.json`, `package-lock.json`, `tests/`, el workflow y otros recursos que no forman parte del sitio. Esos archivos de prueba no contienen secretos. `node_modules`, los informes y los resultados generados no se versionan.
+Si Plesk publica la raíz completa del repositorio, pueden quedar accesibles archivos auxiliares: Markdown, `package.json`, `package-lock.json`, `tests/`, el workflow y otros recursos que no forman parte del sitio. Los mockups de la primera versión ya no están en el repositorio. Esos archivos de prueba no contienen secretos. `node_modules`, los informes y los resultados generados no se versionan.
 
-Antes de F10 hay que revisar qué debe publicarse y qué debe quedar solo en el repositorio. Esa revisión no se ha hecho todavía. F08 no cambia la configuración de Plesk.
+Antes de F10 hay que revisar qué debe publicarse y qué debe quedar solo en el repositorio. Esa revisión del directorio servido no se ha hecho todavía. F09 no cambia la configuración de Plesk.
 
 Usar `<PRODUCTION_DOMAIN>` cuando el procedimiento necesite referirse al dominio sin repetir comprobaciones. El dominio público actual es `dev.antoniozurano.com`.
 

@@ -55,7 +55,7 @@ v2.0.0, prevista más adelante, contempla Astro y TypeScript. Esa migración no 
 └── README.md
 ```
 
-`blog.html` existe y permanece fuera del menú. `Maquetacion-Web/` conserva mockups antiguos rastreados por Git.
+`blog.html` existe y permanece fuera del menú. Los mockups de la primera versión ya no forman parte del repositorio.
 
 ## Páginas
 

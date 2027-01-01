@@ -73,13 +73,13 @@ Resoluciones de referencia:
 - Imágenes de proyecto muy pesadas y recursos sin uso.
 - Contraste insuficiente, menú móvil en un `div` y falta de enlace para saltar al contenido.
 - Formulario con etiquetas mal asociadas y `type="name"`.
-- Mapa de contacto sin cargar. `map.js`, `alert.js` y `loader.css` no están enlazados.
+- Mapa de contacto sin cargar. En la auditoría, `map.js`, `alert.js` y `loader.css` no estaban enlazados. F09 retira después `map.js`.
 - Errores de marcado y detalles CSS.
 - SEO genérico fuera de la home e imagen Open Graph inexistente.
 - `robots.txt` restringe CSS y JavaScript.
 - Enlaces con destino `#`.
 - Copyright, README y blog desactualizados.
-- Mockups antiguos rastreados por Git.
+- Mockups antiguos rastreados por Git. F09 retira después `Maquetacion-Web/` y los PNG de la primera versión que ya no se usan.
 - `main` sin protección y sin GitHub Actions.
 - El commit exclusivo de `dev` no se recupera.
 
@@ -206,7 +206,7 @@ En proyectos privados se usarán casos de estudio públicos, capturas anonimizad
 - Criterios de aceptación: el mapa de Google Maps queda retirado; las etiquetas quedan asociadas a los campos; el tipo del campo nombre es válido; `gracias.html` es coherente con el resto del sitio; las pruebas no envían mensajes reales.
 - Dependencias: F05.
 - Validaciones: revisión del formulario sin envío real y navegación hasta la página de agradecimiento mediante acceso directo.
-- Realizado: `contacto.html` muestra Lorca, Murcia, el interés en oportunidades remotas, el teléfono `+34 617 414 350` como enlace `tel:`, el correo `azurano@outlook.es` como enlace `mailto:` y el perfil Desarrollador Full Stack Python. El mapa, el loader y el hueco vacío quedan retirados. El formulario usa etiquetas visibles asociadas a los campos, `type="text"` en nombre y asunto, `type="email"` en el correo y los cuatro campos obligatorios. La acción sigue siendo `https://formsubmit.co/azubla75@gmail.com`. `_cc` pasa a `azurano@outlook.es`. Se mantienen `_captcha`, `_autoresponse` y `_next`. `gracias.html` tiene un único `h1` «Mensaje enviado», el texto aprobado y el enlace «Volver al inicio», y se abre de forma directa. Los estilos nuevos están en `assets/css/contact.css`. `map.js`, `alert.js` y `loader.css` siguen en el repositorio y no se enlazan. F07 añade canonical, Open Graph y Twitter a Contacto. Agradecimiento queda en `noindex, follow` y fuera del sitemap. JSON-LD permanece solo en Inicio.
+- Realizado: `contacto.html` muestra Lorca, Murcia, el interés en oportunidades remotas, el teléfono `+34 617 414 350` como enlace `tel:`, el correo `azurano@outlook.es` como enlace `mailto:` y el perfil Desarrollador Full Stack Python. El mapa, el loader y el hueco vacío quedan retirados. El formulario usa etiquetas visibles asociadas a los campos, `type="text"` en nombre y asunto, `type="email"` en el correo y los cuatro campos obligatorios. La acción sigue siendo `https://formsubmit.co/azubla75@gmail.com`. `_cc` pasa a `azurano@outlook.es`. Se mantienen `_captcha`, `_autoresponse` y `_next`. `gracias.html` tiene un único `h1` «Mensaje enviado», el texto aprobado y el enlace «Volver al inicio», y se abre de forma directa. Los estilos nuevos están en `assets/css/contact.css`. En F06, `map.js`, `alert.js` y `loader.css` seguían en el repositorio y no se enlazaban. F09 retira `map.js`. `alert.js` y `loader.css` siguen sin enlazarse. F07 añade canonical, Open Graph y Twitter a Contacto. Agradecimiento queda en `noindex, follow` y fuera del sitemap. JSON-LD permanece solo en Inicio.
 - Estado: completada y persistida. El SHA se verifica después del push y no se registra en este mismo cambio. Queda pendiente la revisión del propietario. La entrega real del formulario no se ha verificado.
 
 ### F07 — SEO, accesibilidad y responsive
@@ -229,7 +229,7 @@ En proyectos privados se usarán casos de estudio públicos, capturas anonimizad
 - Dependencias: F07 y autorización para instalar dependencias y crear el workflow.
 - Validaciones: ejecución local de las pruebas y lectura del resultado de CI cuando exista.
 - Realizado: la suite usa `@playwright/test` 1.66.1, Chromium y un servidor estático local en el puerto 4173. `npm test` ejecuta la comprobación estática y las pruebas E2E. El workflow `Validate static site` corre en push a `feature/portfolio-v1.1.0` y en pull request hacia `main`, con Node 22 y permisos `contents: read`. No despliega ni llama a Plesk.
-- Estado: implementada. La finalización queda pendiente de que el CI del SHA publicado termine correctamente. F09 y F10 siguen pendientes.
+- Estado: completada. El CI del run `53059741159` terminó correctamente sobre `2416440ff04b3987753e7571d2841a5e7ec3c6bd`. F10 sigue pendiente.
 
 ### F09 — Revisión final y Pull Request
 
@@ -238,8 +238,9 @@ En proyectos privados se usarán casos de estudio públicos, capturas anonimizad
 - Archivos previstos: ajustes menores derivados de la revisión y actualización de `STATUS.md` y `CHANGELOG.md`.
 - Criterios de aceptación: el Pull Request describe alcance, validaciones y limitaciones; no se fusiona sin autorización.
 - Dependencias: F08 y autorización para abrir el Pull Request.
-- Validaciones: revisión del diff y de las evidencias.
-- Estado: pendiente.
+- Validaciones: revisión del diff, comprobación estática, 23 pruebas E2E y lectura del CI del SHA publicado.
+- Realizado: revisión del diff frente a `main`, subida de las acciones de CI, registro del CI correcto de F08, retirada de `assets/js/map.js`, de los PNG de la primera versión sin uso y de `Maquetacion-Web/`. El workflow sigue sin desplegar. El Pull Request se abre en borrador hacia `main` solo después de que el CI del SHA publicado termine correctamente.
+- Estado: revisión y limpieza persistidas en la rama de trabajo. El SHA se verifica después del push y no se registra en este mismo cambio. El Pull Request queda pendiente de ese CI. No se fusiona y no se publica. F10 sigue pendiente.
 
 ### F10 — Publicación y validación
 
