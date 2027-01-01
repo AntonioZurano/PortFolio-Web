@@ -4,7 +4,9 @@ El formato sigue Keep a Changelog. Este archivo registra solo cambios realizados
 
 ## [Unreleased]
 
-v1.1.0 está integrada en `main` `32c9869317757d89e9b4bb2b65dbd39fa1061981` y publicada en https://dev.antoniozurano.com. No hay tag ni release de GitHub. La corrección temporal de Contacto permanece sin publicar hasta la revisión del propietario.
+Este apartado registra cambios del repositorio. v1.1.0 está publicada en https://dev.antoniozurano.com desde el commit `32c9869317757d89e9b4bb2b65dbd39fa1061981`. No hay tag ni GitHub Release, así que esos cambios de v1.1.0 siguen listados aquí.
+
+La corrección temporal de Contacto también figura en este apartado. Su presencia en la web publicada queda pendiente de observar. La última observación, del 1 de enero de 2027, mostraba el formulario de FormSubmit. La entrega de mensajes no está verificada.
 
 ### Added
 
@@ -30,14 +32,14 @@ v1.1.0 está integrada en `main` `32c9869317757d89e9b4bb2b65dbd39fa1061981` y pu
 - Página de Contacto renovada, con estilos acotados en `assets/css/contact.css`.
 - Página de Agradecimiento renovada, con el mismo sistema visual.
 - Imagen social `assets/img/og-image.jpg` de 1200 × 630 con el nombre, el perfil Full Stack Python y la fotografía actual.
-- Pruebas estáticas y E2E con Playwright, y workflow de GitHub Actions para validar la rama de trabajo y los pull request hacia `main`.
+- Pruebas estáticas y E2E con Playwright, y workflow de GitHub Actions para validar `feature/portfolio-v1.1.0` y los pull request hacia `main`.
 - Registro de que el CI de F08 terminó correctamente en el run `53059741159` sobre `2416440ff04b3987753e7571d2841a5e7ec3c6bd`.
 - Documentación del despliegue real de v1.1.0: `main` publicado, confirmación del propietario sobre el SHA de Plesk, copia de seguridad descargada y revisión del sitio publicado.
-- Aviso temporal en Contacto y acción «Escribir por correo» hacia `mailto:azurano@outlook.es`, mientras el formulario no está disponible.
+- Aviso temporal en Contacto y acción «Escribir por correo» hacia `mailto:azurano@outlook.es`. Este cambio del repositorio no afirma que la corrección ya esté servida en la web publicada.
 
 ### Changed
 
-- `README.md` describe el estado real del sitio estático, el objetivo de v1.1.0, la documentación del repositorio y el desarrollo asistido por inteligencia artificial.
+- `README.md` describe la versión publicada, cómo ejecutar las pruebas, el estado de Contacto y dónde consultar el plan.
 - La navegación lateral de las páginas principales pasa a una cabecera superior.
 - La fotografía personal se integra de forma provisional en la página de inicio.
 - `STATUS.md`, `AGENTS.md` y `PROJECT_PLAN.md` registran la aprobación de F01 y el avance de F02.1.
@@ -63,8 +65,8 @@ v1.1.0 está integrada en `main` `32c9869317757d89e9b4bb2b65dbd39fa1061981` y pu
 - Inicio y Currículum enlazan las fichas de RentFlow Control, CashFlow Control y RetailFlow Backend. CashFlow Control conserva el enlace al caso de estudio. El botón «Ver proyectos» de la portada sigue apuntando a `#proyectos`.
 - `STATUS.md`, `PROJECT_PLAN.md` y este archivo registran la validación visual, responsive y de teclado de F02.3. La revisión no requirió cambios de HTML, CSS ni JavaScript.
 - `contacto.html` muestra Lorca, Murcia, el teléfono como enlace `tel:` y `azurano@outlook.es` como enlace `mailto:`. El perfil visible es Desarrollador Full Stack Python.
-- El formulario de contacto de F06 asociaba cada etiqueta con su campo y usaba tipos válidos. El destino de FormSubmit era `azubla75@gmail.com` y `_cc` pasó a `azurano@outlook.es`. Esa vía falló en la web publicada y esta corrección la retira de Contacto.
-- Las pruebas de Contacto comprueban el aviso temporal, el enlace de correo y la ausencia de envío a `formsubmit.co`. No envían correos.
+- El formulario de contacto de F06 asociaba cada etiqueta con su campo y usaba tipos válidos. El destino de FormSubmit era `azubla75@gmail.com` y `_cc` pasó a `azurano@outlook.es`. Esa vía falló en la web publicada. La corrección temporal propone retirarla de Contacto.
+- Las pruebas de Contacto de esta corrección comprueban el aviso temporal, el enlace de correo y la ausencia de envío a `formsubmit.co`. No envían correos ni comprueban la web publicada.
 - `gracias.html` usa el título «Mensaje enviado» y el texto «Gracias por tu mensaje. Te responderé en cuanto pueda.»
 - Inicio, Sobre mí, Currículum, Proyectos y Contacto publican canonical, Open Graph y Twitter con el dominio `https://dev.antoniozurano.com`.
 - `gracias.html` y `blog.html` usan `noindex, follow` y quedan fuera del sitemap.
@@ -89,7 +91,7 @@ v1.1.0 está integrada en `main` `32c9869317757d89e9b4bb2b65dbd39fa1061981` y pu
 - Currículum deja de mezclar formación con experiencia, de usar barras y porcentajes de habilidades y de publicar identificadores de certificado sin verificar. El HTML cierra su estructura.
 - Proyectos deja de publicar Esther Moreno Psicología, de atribuir SEO o PHP a medida sin evidencia y de usar las capturas PNG de varios megabytes.
 - Contacto deja de mostrar el hueco del mapa, las etiquetas sin asociar, `type="name"` y el correo `info@antoniozurano.com`.
-- Contacto deja de mostrar campos y el botón «Enviar mensaje» mientras el formulario no está disponible. No redirige a `gracias.html` al usar el correo.
+- En esta corrección del repositorio, Contacto deja de mostrar campos y el botón «Enviar mensaje» mientras el formulario no está disponible. No redirige a `gracias.html` al usar el correo. La web publicada observada el 1 de enero de 2027 todavía mostraba el formulario.
 - El blog recibe el enlace de salto, un botón de menú con un solo icono según el estado, cierre con Escape, nombres accesibles y una jerarquía de encabezados que empieza en el `h1`. Los enlaces `href="#"` sin destino real quedan retirados.
 - El cuarto artículo del blog, «Cómo maquetar una web», conserva la fecha visible `01/06/2024` y su atributo `datetime` pasa a `2024-06-01`.
 - El workflow de validación usa `actions/checkout@v7`, `actions/setup-node@v7` y `actions/upload-artifact@v6`. Las pruebas del proyecto siguen en Node 22 y el workflow sigue sin desplegar.

@@ -2,28 +2,33 @@
 
 Portfolio publicado en [dev.antoniozurano.com](https://dev.antoniozurano.com).
 
-El sitio es una web estática. La versión publicada es **v1.1.0**, integrada en `main` `32c9869317757d89e9b4bb2b65dbd39fa1061981` y servida en https://dev.antoniozurano.com. Presenta el perfil profesional de desarrollador Full Stack Python, orientado a backend, datos, APIs REST, automatización e inteligencia artificial, junto con la experiencia previa en sistemas y telecomunicaciones.
+El sitio es una web estática. La versión publicada es **v1.1.0**, correspondiente al commit `32c9869317757d89e9b4bb2b65dbd39fa1061981` de `main` y servida en https://dev.antoniozurano.com. El propietario confirma que el SHA desplegado en Plesk coincide con ese commit. Presenta el perfil profesional de desarrollador Full Stack Python, orientado a backend, datos, APIs REST, automatización e inteligencia artificial, junto con la experiencia previa en sistemas y telecomunicaciones.
 
-Una corrección temporal de Contacto está preparada y todavía no publicada. Sustituye el formulario, que falló en la web publicada, por un aviso y el correo directo.
+No hay tag ni GitHub Release de v1.1.0. La publicación se identifica por ese commit de `main` y por el contenido servido.
+
+En la revisión del 1 de enero de 2027, Contacto publicado seguía usando FormSubmit. El propietario intentó enviar el formulario: el navegador abrió `https://formsubmit.co/azubla75@gmail.com` y mostró `ERR_NAME_NOT_RESOLVED`. No se recibió el mensaje. La entrega no está verificada.
+
+La corrección temporal propone que Contacto muestre un aviso y el correo directo `azurano@outlook.es`. Mientras no se observe el sitio después de publicarla, esa corrección no se da por desplegada. El formulario propio en el VPS queda para más adelante y todavía no está implementado.
 
 ## Estado del proyecto
 
-- Versión objetivo: v1.1.0
-- Stack actual: HTML5, CSS3 y JavaScript
-- Sitio estático sin bundler. Node y Playwright se usan solo para las pruebas de F08
+- Versión publicada: v1.1.0, sin tag ni release de GitHub
+- Stack: HTML5, CSS3 y JavaScript
+- Sitio estático sin bundler. Node y Playwright se usan solo para las pruebas
 - Rama de producción: `main`
-- Rama de trabajo de la corrección temporal: `cursor/contacto-correo-temporal-8fde`
-- Documentación de continuidad: [STATUS.md](STATUS.md)
+- Plan de fases: [PROJECT_PLAN.md](PROJECT_PLAN.md)
+- Estado de continuidad: [STATUS.md](STATUS.md)
+- Despliegue: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 
 v2.0.0, prevista más adelante, contempla Astro y TypeScript. Esa migración no forma parte de v1.1.0.
 
-## Tecnologías utilizadas ahora
+## Tecnologías
 
 - HTML5
 - CSS3, con variables CSS y metodología BEM
-- JavaScript para el menú responsive
+- JavaScript para el menú responsive y el tema
 - Poppins e iconos Font Awesome servidos desde el repositorio
-- Contacto temporal mediante correo directo a `azurano@outlook.es`. El formulario propio en el VPS queda para más adelante
+- Contacto publicado, en la última observación, mediante FormSubmit. La corrección propuesta usa el correo directo. El formulario propio en el VPS no está implementado
 
 ## Estructura principal
 
@@ -59,14 +64,14 @@ v2.0.0, prevista más adelante, contempla Astro y TypeScript. Esa migración no 
 
 ## Páginas
 
-| Página | Archivo | Función actual |
+| Página | Archivo | Contenido |
 |---|---|---|
 | Inicio | `index.html` | Presentación breve |
 | Sobre mí | `sobre-mi.html` | Perfil y servicios |
 | Currículum | `curriculum.html` | Formación, experiencia y certificaciones |
 | Portfolio | `portafolio.html` | Proyectos publicados |
-| Contacto | `contacto.html` | Datos de contacto, aviso temporal y correo directo |
-| Agradecimiento | `gracias.html` | Página conservada; Contacto ya no redirige aquí |
+| Contacto | `contacto.html` | En esta revisión del repositorio: datos de contacto, aviso temporal y correo directo. En la web publicada observada el 1 de enero de 2027 seguía el formulario de FormSubmit |
+| Agradecimiento | `gracias.html` | Página conservada. La corrección propuesta ya no redirige aquí desde Contacto |
 | Blog | `blog.html` | Contenido antiguo, fuera de la navegación |
 
 ## Desarrollo
@@ -85,7 +90,7 @@ El servidor de desarrollo debe permanecer en local. No exponerlo públicamente s
 
 ## Pruebas
 
-Hace falta Node 22 o posterior. En GitHub Actions se usa Node 22. Cursor Cloud puede usar Node 24.
+Hace falta Node 22 o posterior. En GitHub Actions se usa Node 22.
 
 ```bash
 npm ci
@@ -93,25 +98,23 @@ npx playwright install --with-deps chromium
 npm test
 ```
 
-`npm test` ejecuta `tests/static/check-site.mjs` y después la suite `@playwright/test` en Chromium. Playwright levanta un servidor estático local en `http://127.0.0.1:4173`. Las pruebas no envían correos, no visitan producción y no dependen de GitHub, Gmail, Outlook ni otros sitios externos. Un resultado correcto de CI no publica el sitio.
+`npm test` ejecuta `tests/static/check-site.mjs` y después la suite `@playwright/test` en Chromium. Playwright levanta un servidor estático local en `http://127.0.0.1:4173`. Las pruebas comprueban los archivos de esta revisión del repositorio. No envían correos, no visitan producción y no dependen de GitHub, Gmail, Outlook ni otros sitios externos. Un resultado correcto de CI no publica el sitio ni sustituye la comprobación de Contacto en la web publicada.
 
 ## Metodología
 
-El trabajo de v1.1.0 se hace en Cursor Cloud. GitHub es la fuente de persistencia.
+El flujo de trabajo está en [WORKFLOW.md](WORKFLOW.md). El plan de fases está en [PROJECT_PLAN.md](PROJECT_PLAN.md). El despliegue se describe, de forma anonimizada, en [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-El flujo está descrito en [WORKFLOW.md](WORKFLOW.md). El plan de fases está en [PROJECT_PLAN.md](PROJECT_PLAN.md). Las instrucciones para agentes están en [AGENTS.md](AGENTS.md). El despliegue se describe, de forma anonimizada, en [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
-
-Los cambios se preparan por fases, se revisan y solo se confirman con autorización expresa. La integración continua y el despliegue en producción son responsabilidades distintas. El despliegue usa Plesk y la rama `main`. El propietario confirma que Plesk tiene desplegado `32c9869317757d89e9b4bb2b65dbd39fa1061981`. Este repositorio no sustituye esa confirmación por un acceso al panel. La corrección temporal de Contacto no está desplegada.
+Los cambios se revisan y solo se publican con autorización expresa. La integración continua y el despliegue en producción son responsabilidades distintas. Un resultado correcto de CI no publica el sitio. La publicación de la corrección de Contacto queda pendiente de comprobar en https://dev.antoniozurano.com después de autorizarla.
 
 ## Desarrollo asistido por inteligencia artificial
 
-Esta versión se desarrolla en Cursor Cloud con agentes de IA. El propietario define los requisitos, dirige el trabajo y toma las decisiones de arquitectura. Los agentes preparan cambios dentro de la fase autorizada.
+v1.1.0 se desarrolló con agentes de IA bajo dirección del propietario. El propietario define los requisitos, dirige el trabajo y toma las decisiones de arquitectura.
 
-La supervisión y la revisión de esos cambios corresponden al propietario. El código y la documentación generados se validan antes de aceptarlos. La revisión del sitio publicado cubrió las páginas, el CV y los recursos examinados. La entrega de mensajes no está verificada.
+La supervisión y la revisión corresponden al propietario. La revisión del sitio publicado cubrió las páginas, el CV y los recursos examinados. La entrega de mensajes no está verificada.
 
-La atribución de los commits conserva, cuando Cursor Cloud la genera, el trabajo del agente y la participación del propietario. La publicación del sitio sigue siendo responsabilidad del propietario.
+La publicación del sitio sigue siendo responsabilidad del propietario.
 
-Las prácticas actuales son el trabajo por fases, la revisión humana y la persistencia en GitHub. F08 añade pruebas automatizadas y GitHub Actions. El despliegue en producción permanece separado de esa integración continua.
+Las prácticas son el trabajo por fases, la revisión humana y la persistencia en GitHub. Las pruebas automatizadas y GitHub Actions validan el sitio. El despliegue en producción permanece separado de esa integración continua.
 
 ## Documentación relacionada
 

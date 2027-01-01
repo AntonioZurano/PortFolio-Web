@@ -8,8 +8,8 @@ Este documento separa lo confirmado, lo pendiente, el procedimiento y lo realmen
 - Repositorio: https://github.com/AntonioZurano/PortFolio-Web
 - El repositorio es público.
 - Rama de producción: `main`.
-- `main` está en `32c9869317757d89e9b4bb2b65dbd39fa1061981`, resultado del merge del Pull Request #3 el 1 de enero de 2027.
-- El propietario confirma que la web publicada corresponde a ese `main` y que el SHA desplegado en Plesk coincide con él.
+- El commit publicado de v1.1.0 es `32c9869317757d89e9b4bb2b65dbd39fa1061981`, resultado del merge del Pull Request #3 en `main` el 1 de enero de 2027. Un commit posterior en `main` no cambia esa identificación de lo ya publicado.
+- El propietario confirma que la web publicada corresponde a ese commit y que el SHA desplegado en Plesk coincide con él.
 - Este entorno no tiene acceso al panel de Plesk. La coincidencia del SHA de Plesk queda como confirmación del propietario, no como una comprobación directa de este agente.
 - Las capturas anteriores de Plesk mostraban la rama `main` seleccionada y el modo Automático.
 - El directorio de despliegue y la raíz del documento coinciden en `/dev.antoniozurano.com`, según esas capturas.
@@ -25,7 +25,7 @@ Este documento separa lo confirmado, lo pendiente, el procedimiento y lo realmen
 
 La revisión del 1 de enero de 2027 comprobó https://dev.antoniozurano.com después de la publicación:
 
-- Las siete páginas HTML responden y corresponden al contenido de `main` `32c9869317757d89e9b4bb2b65dbd39fa1061981`, una vez descontada la reescritura que Cloudflare añade al HTML.
+- Las siete páginas HTML responden y corresponden al contenido del commit publicado `32c9869317757d89e9b4bb2b65dbd39fa1061981`, una vez descontada la reescritura que Cloudflare añade al HTML.
 - El CV público `CV/CV_Antonio_Zurano.pdf` tiene SHA-256 `8d263637350524d04e258e131bc9d4adf1e60cd0e44b926a7767ffaaa071dcad`.
 - Los recursos examinados coinciden con ese commit.
 - La navegación, los temas claro y oscuro, y el diseño responsive se recorrieron en el sitio publicado.
@@ -42,14 +42,14 @@ Después, el propietario intentó enviar el formulario publicado. El navegador a
 
 La entrega de mensajes no está verificada.
 
-Una corrección temporal, todavía no publicada, sustituye ese formulario por un aviso visible y la acción `mailto:azurano@outlook.es`. El formulario propio alojado en el VPS se planificará e implementará más adelante, en otra rama. Esta corrección no lo implementa.
+En la revisión del 1 de enero de 2027, Contacto publicado seguía mostrando ese formulario. Una corrección temporal propone sustituirlo por un aviso visible y la acción `mailto:azurano@outlook.es`. Esa corrección no se da por publicada hasta observarla en https://dev.antoniozurano.com. El formulario propio alojado en el VPS se planificará e implementará más adelante, en otra rama. Esta corrección no lo implementa.
 
 ## Pendiente de verificación
 
 - El procedimiento real de rollback en Plesk. No se ha ensayado.
 - La restauración de la copia descargada. No se ha probado.
 - La caché efectiva de Cloudflare tras un cambio de contenido posterior a esta publicación.
-- La revisión y, si se autoriza, la publicación de la corrección temporal de Contacto.
+- La observación, en https://dev.antoniozurano.com, de si la corrección temporal de Contacto ha quedado publicada.
 - El formulario propio en el VPS, todavía sin implementar.
 
 La confirmación del SHA desplegado en Plesk ya no está pendiente: el propietario la ha proporcionado.
@@ -61,7 +61,7 @@ Actualizar la copia Git del servidor y publicar el sitio pueden ser pasos distin
 - Pull o fetch: el servidor obtiene commits nuevos.
 - Despliegue: esos archivos quedan servidos en `/dev.antoniozurano.com` y visibles en https://dev.antoniozurano.com.
 
-Para v1.1.0, el propietario confirma que el SHA desplegado coincide con `main` `32c9869317757d89e9b4bb2b65dbd39fa1061981`. Este documento no afirma qué botón de Plesk se pulsó, porque este entorno no observó el panel.
+Para v1.1.0, el propietario confirma que el SHA desplegado coincide con el commit `32c9869317757d89e9b4bb2b65dbd39fa1061981`. Este documento no afirma qué botón de Plesk se pulsó, porque este entorno no observó el panel.
 
 ## Integración continua y publicación
 
@@ -69,11 +69,11 @@ La integración continua de F08 solo comprueba calidad. El workflow `Validate st
 
 La publicación en producción depende de Plesk y de la rama `main`. Una validación correcta no despliega. Un despliegue no sustituye la revisión del contenido publicado.
 
-La corrección temporal de Contacto no debe fusionarse, ni publicarse, hasta que el propietario la revise.
+La publicación de la corrección temporal de Contacto queda pendiente de observar en el sitio. Un merge en `main` o un resultado correcto de CI no bastan para darla por desplegada.
 
 ## Procedimiento para un cambio posterior
 
-Este procedimiento no autoriza a publicar la corrección actual.
+Este procedimiento describe cómo publicar un cambio. No sustituye la observación del sitio después de publicarlo.
 
 ### Antes de publicar
 

@@ -1,4 +1,4 @@
-# Flujo de trabajo v1.1.0
+# Flujo de trabajo
 
 ## Normas del proyecto
 
@@ -17,21 +17,21 @@ Por norma del proyecto, `main` no se modifica directamente.
 
 ```mermaid
 flowchart TD
-    mainBranch[main] --> featureBranch[feature/portfolio-v1.1.0]
-    featureBranch --> phaseWork[Desarrollo por fases]
+    mainBranch[main] --> workBranch[Rama de trabajo autorizada]
+    workBranch --> phaseWork[Desarrollo por fases]
     phaseWork --> checks[Validaciones]
     checks --> ownerReview[Revisión del propietario]
     ownerReview --> authorizedCommit[Commit autorizado]
-    authorizedCommit --> featurePush[Push a la rama feature]
-    featurePush --> remoteCheck[Verificación del SHA remoto]
-    remoteCheck --> pullRequest[Pull Request final]
+    authorizedCommit --> workPush[Push a la rama de trabajo]
+    workPush --> remoteCheck[Verificación del SHA remoto]
+    remoteCheck --> pullRequest[Pull Request hacia main]
     pullRequest --> prReview[Revisión]
     prReview --> authorizedMerge[Merge autorizado a main]
     authorizedMerge --> publishCheck[Comprobación de publicación]
 ```
 
 1. Partir de `main`.
-2. Trabajar en `feature/portfolio-v1.1.0`.
+2. Trabajar en la rama autorizada. v1.1.0 se hizo en `feature/portfolio-v1.1.0`. Una corrección posterior parte del `main` publicado, en la rama indicada para ese trabajo.
 3. Desarrollar una fase cada vez.
 4. Validar.
 5. Actualizar `STATUS.md` cuando la fase lo requiera.
@@ -39,18 +39,16 @@ flowchart TD
 7. Esperar la revisión del propietario.
 8. Hacer commit y push solo con autorización expresa.
 9. Verificar el SHA en GitHub.
-10. Al cerrar la versión, abrir el Pull Request final, revisarlo y fusionarlo solo con autorización.
+10. Abrir el Pull Request hacia `main`, revisarlo y fusionarlo solo con autorización.
 11. Comprobar después si producción refleja el commit publicado. Esa comprobación de despliegue no forma parte de la integración continua.
 
 ## Rama de trabajo
 
-v1.1.0 usa una sola rama: `feature/portfolio-v1.1.0`.
-
-La rama se conserva después del merge, salvo que el propietario pida otra cosa. Las ramas históricas no se eliminan.
+v1.1.0 usó una sola rama: `feature/portfolio-v1.1.0`. Esa rama se conserva después del merge, salvo que el propietario pida otra cosa. Una corrección posterior usa la rama autorizada para ese cambio. Las ramas históricas no se eliminan.
 
 ## Desarrollo asistido mediante Cursor Cloud
 
-v1.1.0 se desarrolla en Cursor Cloud con agentes de IA, bajo dirección del propietario.
+v1.1.0 se desarrolló en Cursor Cloud con agentes de IA, bajo dirección del propietario. Las correcciones posteriores siguen la misma dirección y las mismas autorizaciones.
 
 - El propietario define requisitos, prioridades y decisiones de arquitectura.
 - El agente implementa únicamente la fase autorizada.
@@ -104,14 +102,14 @@ ci: validate static website on pull requests
 
 ## Pull Request
 
-El Pull Request se reserva para el cierre de la versión, salvo autorización distinta.
+El Pull Request se reserva para el cierre de una versión o para un cambio posterior autorizado hacia `main`.
 
 Debe incluir el alcance, las validaciones realizadas, las limitaciones y las evidencias disponibles. No debe afirmar que producción ya se actualizó.
 
 ## Integración continua y despliegue
 
-- CI: el workflow `Validate static site` ejecuta las comprobaciones de calidad en push a `feature/portfolio-v1.1.0` y en pull request hacia `main`. No despliega.
-- CD: publicación del sitio. Plesk tiene seleccionada la rama `main` y el modo automático. El propietario confirma que el SHA desplegado de v1.1.0 coincide con `main` `32c9869317757d89e9b4bb2b65dbd39fa1061981`. Este entorno no leyó el panel de Plesk. Un cambio posterior sigue sin publicarse hasta la revisión del propietario.
+- CI: el workflow `Validate static site` ejecuta las comprobaciones de calidad en push a `feature/portfolio-v1.1.0` y en pull request hacia `main`. No despliega. Un push a otra rama de trabajo no dispara ese workflow por sí solo; el pull request hacia `main` sí.
+- CD: publicación del sitio. Las capturas anteriores de Plesk mostraban la rama `main` seleccionada y el modo automático. El propietario confirma que el SHA desplegado de v1.1.0 coincide con `main` `32c9869317757d89e9b4bb2b65dbd39fa1061981`. Este entorno no leyó el panel de Plesk. La publicación de un cambio posterior queda pendiente de observar en https://dev.antoniozurano.com. Un merge en `main` no basta para darla por hecha.
 
 Una comprobación de CI en verde no publica el sitio. Un merge en `main` no debe darse por publicado hasta verificar el resultado.
 
@@ -142,7 +140,7 @@ No resolver un bloqueo con reset destructivo, force push, borrado de ramas o pub
 
 Después de un push autorizado:
 
-1. Comprobar el SHA remoto de `feature/portfolio-v1.1.0`.
+1. Comprobar el SHA remoto de la rama de trabajo autorizada.
 2. Comprobar que coincide con el commit local autorizado.
-3. Si en el futuro existe CI, revisar su resultado.
+3. Revisar el resultado del workflow `Validate static site` cuando el push o el pull request lo hayan disparado.
 4. Actualizar `STATUS.md` en la siguiente fase autorizada con el SHA ya verificado.
