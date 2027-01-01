@@ -9,7 +9,7 @@ La versión en curso es **v1.1.0**. El objetivo es actualizar el contenido, la c
 ## Arquitectura actual
 
 - Sitio estático en HTML5, CSS3 y JavaScript.
-- Sin `package.json`, bundler ni dependencias npm.
+- El sitio publicado sigue siendo HTML, CSS y JavaScript, sin bundler ni framework de aplicación. F08 añade `package.json` solo para las pruebas con Playwright.
 - Páginas independientes. F02.1 sustituye la barra lateral por una cabecera superior compartida y añade temas claro y oscuro.
 - Publicación prevista desde la rama `main` mediante la integración Git de Plesk.
 - Cloudflare está delante del dominio público. Su configuración no se modifica desde este repositorio.
@@ -19,7 +19,7 @@ La versión en curso es **v1.1.0**. El objetivo es actualizar el contenido, la c
 - HTML5, CSS3 y JavaScript.
 - Recursos estáticos: imágenes, fuentes, PDF, sitemap y robots.
 - Documentación Markdown.
-- En F08, y solo con autorización: Playwright y GitHub Actions para validación.
+- Playwright y GitHub Actions, incorporados en F08 solo para validación. No forman parte del sitio publicado ni del despliegue.
 
 Astro, TypeScript, backend, base de datos y un formulario propio quedan fuera de v1.1.0.
 

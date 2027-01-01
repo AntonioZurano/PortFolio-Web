@@ -30,7 +30,7 @@ El SHA aprobado expresamente por el propietario tiene prioridad cuando es poster
 | F05 | Portfolio de proyectos | Completada y persistida |
 | F06 | Contacto y agradecimiento | Completada y persistida |
 | F07 | SEO, accesibilidad y responsive | Completada y persistida |
-| F08 | Pruebas automatizadas y CI | Pendiente |
+| F08 | Pruebas automatizadas y CI | Implementada; CI pendiente de confirmar |
 | F09 | Revisión final y Pull Request | Pendiente |
 | F10 | Publicación y validación | Pendiente |
 
@@ -56,8 +56,8 @@ Resumen operativo:
 
 ## Estado técnico conocido
 
-- Aplicación estática, sin `package.json` y sin pruebas automatizadas.
-- No hay GitHub Actions.
+- Aplicación estática. `package.json` existe solo para las pruebas de F08.
+- F08 añade el workflow `Validate static site`. No despliega.
 - `main` no está protegida.
 - No hay tags publicados.
 - GitHub Pages no está activo.
@@ -109,9 +109,9 @@ El sitio publicado en `main` sigue mostrando el contenido anterior a v1.1.0. En 
 
 ## Próximos pasos
 
-1. Esperar la revisión del propietario de F07.
+1. Confirmar el CI del SHA publicado de F08 y esperar la revisión del propietario.
 2. No fusionar en `main` ni desplegar sin una fase posterior autorizada.
-3. Mantener F08, F09 y F10 pendientes. No declarar verificada la entrega del formulario hasta una prueba controlada desde la web publicada. No declarar comprobada la respuesta del servidor de producción.
+3. Mantener F09 y F10 pendientes. No declarar verificada la entrega del formulario hasta una prueba controlada desde la web publicada. No declarar comprobada la respuesta del servidor de producción.
 
 ## Continuidad para un agente nuevo
 
@@ -120,7 +120,7 @@ No usar el historial de una conversación anterior como fuente principal.
 1. Leer `AGENTS.md`, este archivo, `PROJECT_PLAN.md`, `WORKFLOW.md` y `README.md`.
 2. Verificar que el remoto es `AntonioZurano/PortFolio-Web`.
 3. Verificar la rama y el SHA aprobado. Si el propietario ha aprobado un SHA posterior, ese SHA prevalece.
-4. Tratar F02.2, F02.3, F03, F04, F05, F06 y F07 como persistidas. El SHA de F07 se comprueba en el remoto después del push. F02.3, F03, F04, F05, F06 y F07 siguen pendientes de revisión del propietario. No iniciar F08 sin autorización expresa.
+4. Tratar F02.2, F02.3, F03, F04, F05, F06 y F07 como persistidas. La corrección de la fecha del blog está en `d4452416fb695387c95ef5cbfe837cfd5f148115`. F08 queda pendiente de confirmar el CI del SHA publicado. F02.3, F03, F04, F05, F06 y F07 siguen pendientes de revisión del propietario. No iniciar F09 sin autorización expresa.
 
 ## Limitaciones reales de F04
 
@@ -183,4 +183,13 @@ No usar el historial de una conversación anterior como fuente principal.
 - `robots.txt` permite CSS, JavaScript, imágenes y el CV. Esa regla no garantiza que un PDF deje de indexarse. La respuesta del servidor de producción corresponde a F10 y no se ha comprobado aquí.
 - No se ha enviado el formulario. La prueba real de FormSubmit sigue pendiente para después de publicar.
 - F07 no añade canonical ni tarjetas sociales a `gracias.html` ni a `blog.html`.
-- F08, F09 y F10 siguen pendientes. No se ha publicado ni desplegado esta rama.
+- F09 y F10 siguen pendientes. No se ha publicado ni desplegado esta rama.
+
+## Limitaciones reales de F08
+
+- La suite local usa Node 24 y Chromium. GitHub Actions usa Node 22 y Chromium.
+- `npm test` comprueba rutas, metadatos, `robots.txt`, `sitemap.xml`, la imagen social y los flujos E2E acordados. No es una auditoría WCAG completa y no usa lector de pantalla.
+- Las pruebas del formulario interceptan `formsubmit.co` y no envían un formulario válido. La entrega real sigue pendiente.
+- Los enlaces externos se comprueban por `href`. No se visita producción ni servicios de terceros.
+- Los archivos de prueba no contienen secretos. Si Plesk sirve la raíz del repositorio, F10 debe verificar qué archivos auxiliares quedan accesibles.
+- El resultado de CI se confirma después del push y no se registra el SHA de ese mismo commit dentro del commit.

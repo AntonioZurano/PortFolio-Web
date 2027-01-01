@@ -10,7 +10,7 @@ Ese posicionamiento es el objetivo de la actualización. El contenido publicado 
 
 - Versión objetivo: v1.1.0
 - Stack actual: HTML5, CSS3 y JavaScript
-- Sin dependencias npm, bundler ni GitHub Actions
+- Sitio estático sin bundler. Node y Playwright se usan solo para las pruebas de F08
 - Rama de producción: `main`
 - Rama de trabajo: `feature/portfolio-v1.1.0`
 - Documentación de continuidad: [STATUS.md](STATUS.md)
@@ -83,6 +83,18 @@ Abrir `http://127.0.0.1:8080`.
 
 El servidor de desarrollo debe permanecer en local. No exponerlo públicamente sin autorización.
 
+## Pruebas
+
+Hace falta Node 22 o posterior. En GitHub Actions se usa Node 22. Cursor Cloud puede usar Node 24.
+
+```bash
+npm ci
+npx playwright install --with-deps chromium
+npm test
+```
+
+`npm test` ejecuta `tests/static/check-site.mjs` y después la suite `@playwright/test` en Chromium. Playwright levanta un servidor estático local en `http://127.0.0.1:4173`. Las pruebas no envían el formulario, no visitan producción y no dependen de GitHub, Gmail, Outlook ni otros sitios externos. Un resultado correcto de CI no publica el sitio.
+
 ## Metodología
 
 El trabajo de v1.1.0 se hace en Cursor Cloud. GitHub es la fuente de persistencia.
@@ -99,7 +111,7 @@ La supervisión y la revisión de esos cambios corresponden al propietario. El c
 
 La atribución de los commits conserva, cuando Cursor Cloud la genera, el trabajo del agente y la participación del propietario. La publicación del sitio sigue siendo responsabilidad del propietario.
 
-Las prácticas actuales son el trabajo por fases, la revisión humana y la persistencia en GitHub. Las pruebas automatizadas y GitHub Actions están planificadas para F08 y todavía no están implementadas. El despliegue en producción permanece separado de esa integración continua.
+Las prácticas actuales son el trabajo por fases, la revisión humana y la persistencia en GitHub. F08 añade pruebas automatizadas y GitHub Actions. El despliegue en producción permanece separado de esa integración continua.
 
 ## Documentación relacionada
 

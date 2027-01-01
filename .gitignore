@@ -131,4 +131,10 @@ dist
 
 # Maquetacion Web
 Maquetacion-Web
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
 ```

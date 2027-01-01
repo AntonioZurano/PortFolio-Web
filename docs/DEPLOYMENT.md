@@ -15,7 +15,7 @@ Este documento separa lo confirmado, lo pendiente, el procedimiento propuesto y 
 - Plesk dispone de una URL de webhook generada, referenciada como `<WEBHOOK_URL>`.
 - En la revisión de GitHub no aparecieron webhooks registrados.
 - El origen responde como Plesk. Cloudflare está delante del dominio público.
-- No hay GitHub Actions.
+- F08 añade un workflow de GitHub Actions solo para validar. Ese workflow no despliega.
 - No hay GitHub Pages.
 
 ## Pendiente de verificación
@@ -40,7 +40,7 @@ El modo automático de Plesk indica la intención de desplegar al detectar cambi
 
 ## Integración continua y publicación
 
-La integración continua, prevista para F08, solo comprueba calidad.
+La integración continua de F08 solo comprueba calidad. El workflow `Validate static site` no publica archivos, no hace push a `main` y no llama al webhook de Plesk.
 
 La publicación en producción depende de Plesk y de la rama `main`. Una validación correcta no despliega. Un despliegue no sustituye la revisión del contenido publicado.
 
@@ -72,9 +72,9 @@ Este procedimiento no se ha ejecutado en esta fase.
 
 ## Archivos publicables
 
-Si Plesk publica la raíz completa del repositorio, pueden quedar accesibles archivos auxiliares: Markdown, mockups, PDFs antiguos u otros recursos que no forman parte del sitio.
+Si Plesk publica la raíz completa del repositorio, pueden quedar accesibles archivos auxiliares: Markdown, mockups, `package.json`, `package-lock.json`, `tests/`, el workflow y otros recursos que no forman parte del sitio. Esos archivos de prueba no contienen secretos. `node_modules`, los informes y los resultados generados no se versionan.
 
-Antes de F10 hay que revisar qué debe publicarse y qué debe quedar solo en el repositorio. Esa revisión no se ha hecho todavía.
+Antes de F10 hay que revisar qué debe publicarse y qué debe quedar solo en el repositorio. Esa revisión no se ha hecho todavía. F08 no cambia la configuración de Plesk.
 
 Usar `<PRODUCTION_DOMAIN>` cuando el procedimiento necesite referirse al dominio sin repetir comprobaciones. El dominio público actual es `dev.antoniozurano.com`.
 

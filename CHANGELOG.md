@@ -30,6 +30,7 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - Página de Contacto renovada, con estilos acotados en `assets/css/contact.css`.
 - Página de Agradecimiento renovada, con el mismo sistema visual.
 - Imagen social `assets/img/og-image.jpg` de 1200 × 630 con el nombre, el perfil Full Stack Python y la fotografía actual.
+- Pruebas estáticas y E2E con Playwright, y workflow de GitHub Actions para validar la rama de trabajo y los pull request hacia `main`.
 
 ### Changed
 
