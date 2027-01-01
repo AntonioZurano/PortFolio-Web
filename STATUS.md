@@ -5,8 +5,9 @@
 - Versión objetivo: v1.1.0
 - Entorno de desarrollo: Cursor Cloud
 - Persistencia: GitHub, repositorio público `AntonioZurano/PortFolio-Web`
-- Rama de trabajo: `feature/portfolio-v1.1.0`
-- Commit base: `d6c19c77f5fd4189f266e470c7eccf930dd18e36`
+- Rama de producción publicada: `main` en `32c9869317757d89e9b4bb2b65dbd39fa1061981`
+- Rama de trabajo de esta corrección: `cursor/contacto-correo-temporal-8fde`, creada desde ese `main`
+- Commit base de v1.1.0: `d6c19c77f5fd4189f266e470c7eccf930dd18e36`
 - SHA de persistencia de F01, aprobado: `eee0eca4cd61fab6a9d3f8bce5d3e862b16ef06b`
 - SHA de persistencia de F02.1, aprobado: `7326986aff50840e318d850b4765f3fdcb1fb313`
 - Sitio público: https://dev.antoniozurano.com
@@ -31,12 +32,12 @@ El SHA aprobado expresamente por el propietario tiene prioridad cuando es poster
 | F06 | Contacto y agradecimiento | Completada y persistida |
 | F07 | SEO, accesibilidad y responsive | Completada y persistida |
 | F08 | Pruebas automatizadas y CI | Completada; CI correcto |
-| F09 | Revisión final y Pull Request | Pull Request #3 abierto en borrador |
-| F10 | Publicación y validación | Decisión de despliegue documentada; publicación pendiente |
+| F09 | Revisión final y Pull Request | Pull Request #3 fusionado en `main` |
+| F10 | Publicación y validación | v1.1.0 publicada en `32c9869317757d89e9b4bb2b65dbd39fa1061981`; corrección temporal de Contacto en revisión |
 
-F01, F01.1, F02.1, F02.2, F02.3, F03, F04, F05, F06, F07 y F08 están persistidas en `feature/portfolio-v1.1.0`. El CI de F08 terminó correctamente en el run `53059741159` sobre `2416440ff04b3987753e7571d2841a5e7ec3c6bd`. F02.3, F03, F04, F05, F06, F07 y F08 quedan pendientes de revisión del propietario. F09 dejó el Pull Request #3 en borrador hacia `main`. F10 documenta la decisión de despliegue. No hay merge de esta versión. El SHA de este cambio documental se verifica después del push y no se registra dentro de ese mismo commit.
+F01 a F09 quedaron integradas en `main` mediante el Pull Request #3, fusionado el 1 de enero de 2027. El commit resultante de `main` es `32c9869317757d89e9b4bb2b65dbd39fa1061981`. El propietario confirma que la web publicada en https://dev.antoniozurano.com y el SHA desplegado en Plesk corresponden a ese commit. Este entorno no tiene acceso al panel de Plesk, así que esa coincidencia del SHA de Plesk queda registrada como confirmación del propietario, no como una lectura directa del panel. El SHA de esta corrección documental se verifica después del push y no se registra dentro de ese mismo commit.
 
-El SHA del commit de F07 se verifica después del push y no se registra dentro de ese mismo commit. El commit `4bc5cdb26e443c1d999c1aeaa05ea31c98645c2f` añadió el PDF aprobado `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf` y forma parte de esta rama.
+El SHA del commit de F07 se verifica después del push y no se registra dentro de ese mismo commit. El commit `4bc5cdb26e443c1d999c1aeaa05ea31c98645c2f` añadió el PDF aprobado `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf` y forma parte de `main`.
 
 ## Decisiones confirmadas
 
@@ -46,7 +47,7 @@ Resumen operativo:
 
 - v1.1.0 mantiene HTML, CSS y JavaScript.
 - `main` sigue siendo la rama de producción.
-- El trabajo de esta versión ocurre en `feature/portfolio-v1.1.0`.
+- El trabajo de v1.1.0 ocurrió en `feature/portfolio-v1.1.0`. La corrección temporal de Contacto parte del `main` publicado.
 - Cursor Cloud es el entorno de desarrollo.
 - GitHub es la fuente de continuidad.
 - Los commits y push requieren autorización por fase.
@@ -63,9 +64,11 @@ Resumen operativo:
 - GitHub Pages no está activo.
 - Las capturas actuales de Plesk muestran la rama `main` seleccionada y el modo Automático.
 - El directorio de despliegue y la raíz del documento coinciden en `/dev.antoniozurano.com`.
-- No hay webhooks configurados en GitHub. Después de un merge autorizado hará falta «Pull ahora» en Plesk. Queda por verificar si ese pull desencadena el despliegue.
-- El propietario acepta que, en v1.1.0, archivos auxiliares sin secretos puedan servirse desde el dominio. No se afirma que todas esas URL respondan ya.
+- No hay webhooks configurados en GitHub. El propietario confirma que Plesk tiene desplegado `32c9869317757d89e9b4bb2b65dbd39fa1061981`. El mecanismo exacto que llevó ese commit al servidor no se ha observado desde este entorno.
+- La revisión de la web publicada confirmó las siete páginas HTML, el CV aprobado y los recursos examinados. El CV público tiene SHA-256 `8d263637350524d04e258e131bc9d4adf1e60cd0e44b926a7767ffaaa071dcad`.
+- Los archivos auxiliares publicados que se revisaron responden 200 y coinciden con `main`. La muestra no mostró secretos. Esa muestra no es una garantía absoluta sobre todos los archivos servidos.
 - El rollback no está documentado como procedimiento probado.
+- Contacto, en esta corrección todavía no publicada, sustituye el formulario de FormSubmit por un aviso temporal y el enlace `mailto:azurano@outlook.es`. El formulario propio en el VPS queda para otra rama y aún no está implementado.
 - La fotografía personal sigue en `assets/img/default-user.jpg`.
 - El CV enlazado sigue en la ruta pública `CV/CV_Antonio_Zurano.pdf`. Desde F04 ese archivo contiene el PDF aprobado, idéntico a `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf`.
 - La imagen social es `assets/img/og-image.jpg`, de 1200 × 630 y 48 700 bytes. Open Graph, Twitter y el JSON-LD de Inicio usan `https://dev.antoniozurano.com/assets/img/og-image.jpg`.
@@ -80,7 +83,7 @@ Resumen operativo:
 - RetailFlow Backend se presenta como API de inventario con Python, FastAPI, SQLAlchemy y PostgreSQL, con movimientos de stock, validación de cantidades y fechas, y bloqueo del artículo ante salidas simultáneas. Esas reglas están documentadas en el README de `main` `8926ff78d89de07e3fa14ddfdf314bd77dd9e5f9`. El repositorio privado es más amplio que esa tarjeta y no se enlaza. No se afirma despliegue.
 - Proyectos presenta primero los proyectos de software y, como categoría secundaria, los trabajos web confirmados.
 - El currículum ya no usa barras ni porcentajes de habilidades.
-- Contacto mantiene FormSubmit de forma provisional. F06 retira el mapa y renueva el formulario.
+- En F02.2, Contacto todavía conservaba el formulario anterior. F06 retiró el mapa y renovó ese formulario con FormSubmit. La corrección temporal posterior retira ese formulario de la página.
 - El blog permanece fuera del menú principal. F07 le aplica la corrección mínima de accesibilidad y navegación, sin rediseñar su contenido editorial.
 - La validación de esta fase se ha hecho en Chrome headless del entorno Cloud, sin lector de pantalla y sin pruebas contra producción. No se ha enviado el formulario.
 - LinkedIn ha respondido con un bloqueo habitual a peticiones automatizadas. El enlace se conserva porque ya figura en el sitio; no se ha comprobado la página en un navegador con sesión.
@@ -98,22 +101,23 @@ Resumen operativo:
 
 ## Bloqueos y dependencias externas
 
-- Comprobar si «Pull ahora» desencadena el despliegue: pendiente.
-- Copia de seguridad verificable antes del merge: pendiente.
-- Comprobar si permanecen archivos antiguos en `/dev.antoniozurano.com`: pendiente.
-- Documentación y validación del rollback: pendiente.
-- Prueba controlada de entrega del formulario desde la web publicada: pendiente.
+- Documentación y validación del rollback: pendiente. No se ha ensayado.
+- Restauración de la copia de Plesk: no probada.
+- Caché de Cloudflare tras un cambio de contenido posterior: pendiente de observar cuando se publique otro cambio.
+- Entrega de mensajes: no verificada. El formulario publicado falló y esta corrección temporal todavía no está en producción.
+- Formulario propio alojado en el VPS: trabajo posterior, aún sin implementar.
 - Cifras, testimonios y clientes sin acreditar: no deben reutilizarse.
 
 ## Hallazgos de F00 todavía abiertos
 
-El sitio publicado en `main` sigue mostrando el contenido anterior a v1.1.0. En la rama de trabajo, F02.1 sustituye la navegación lateral, aplica la base visual y los temas, F02.2 sustituye la portada provisional por la presentación profesional, F02.3 revisa ese sistema visual, F03 renueva Sobre mí, F04 renueva Currículum y el PDF descargable, F05 renueva Proyectos y F06 renueva Contacto y Agradecimiento. F07 añade el SEO transversal y la imagen Open Graph definitiva. Las miniaturas nuevas de Proyectos están en WebP. F09 retira los PNG de la primera versión que ya no se usan ni se enlazan, y también los mockups de `Maquetacion-Web/`.
+El 1 de enero de 2027 la web publicada en https://dev.antoniozurano.com ya muestra v1.1.0, correspondiente a `main` `32c9869317757d89e9b4bb2b65dbd39fa1061981`. F02.1 sustituyó la navegación lateral, F02.2 la portada, F03 Sobre mí, F04 Currículum y el PDF, F05 Proyectos, F06 Contacto y Agradecimiento, y F07 el SEO transversal. F09 retiró los PNG sin uso y los mockups de `Maquetacion-Web/`. Los JPEG antiguos que permanecen en el repositorio no forman parte de esta corrección.
 
 ## Próximos pasos
 
-1. Mantener el Pull Request #3 en borrador. No fusionar en `main` y no desplegar.
-2. Antes del merge, preparar una copia de seguridad verificable y no pulsar «Pull ahora» ni «Desplegar ahora».
-3. No declarar publicado el sitio ni verificada la entrega del formulario. Después del despliegue habrá que comprobar las URL auxiliares y los archivos antiguos que pudieran permanecer.
+1. Revisar la corrección temporal de Contacto. No fusionarla, no hacer pull en Plesk y no desplegarla hasta que el propietario la revise.
+2. No declarar verificada la entrega de mensajes.
+3. El formulario propio en el VPS se planificará e implementará más adelante, en otra rama.
+4. El rollback sigue sin ensayarse.
 
 ## Continuidad para un agente nuevo
 
@@ -122,7 +126,7 @@ No usar el historial de una conversación anterior como fuente principal.
 1. Leer `AGENTS.md`, este archivo, `PROJECT_PLAN.md`, `WORKFLOW.md` y `README.md`.
 2. Verificar que el remoto es `AntonioZurano/PortFolio-Web`.
 3. Verificar la rama y el SHA aprobado. Si el propietario ha aprobado un SHA posterior, ese SHA prevalece.
-4. Tratar F02.2, F02.3, F03, F04, F05, F06, F07 y F08 como persistidas. La corrección de la fecha del blog está en `d4452416fb695387c95ef5cbfe837cfd5f148115`. El CI de F08 terminó correctamente en el run `53059741159` sobre `2416440ff04b3987753e7571d2841a5e7ec3c6bd`. El Pull Request #3 permanece en borrador. F10 tiene documentada la decisión de despliegue y sigue sin publicar. El SHA de un commit documental se verifica después del push y no se registra dentro de ese mismo commit.
+4. Tratar v1.1.0 como integrada en `main` `32c9869317757d89e9b4bb2b65dbd39fa1061981` y publicada en https://dev.antoniozurano.com, según la confirmación del propietario y la revisión del contenido servido. La corrección temporal de Contacto vive en su propia rama y no está publicada. El SHA de ese commit se verifica después del push y no se registra dentro de ese mismo commit.
 
 ## Limitaciones reales de F04
 
@@ -168,10 +172,10 @@ No usar el historial de una conversación anterior como fuente principal.
 ## Limitaciones reales de F06
 
 - Contacto muestra Lorca, Murcia, sin la dirección de calle del antiguo script del mapa. El mapa, el loader y el hueco vacío quedan retirados de la página.
-- El correo visible es `azurano@outlook.es`. El destino de FormSubmit sigue siendo `azubla75@gmail.com`. La copia `_cc` es `azurano@outlook.es`.
-- Se mantienen `_captcha=true`, la autorespuesta «Gracias por contactar conmigo. En breve me pondré en contacto contigo.» y `_next` hacia `https://dev.antoniozurano.com/gracias.html`.
+- En F06, el correo visible pasó a `azurano@outlook.es`. El destino de FormSubmit era `azubla75@gmail.com` y la copia `_cc` era `azurano@outlook.es`.
+- En F06 se mantuvieron `_captcha=true`, la autorespuesta y `_next` hacia `https://dev.antoniozurano.com/gracias.html`. Esa configuración ya no está en la corrección temporal de Contacto.
 - `alert.js` y `loader.css` siguen en el repositorio y no se enlazan. F09 retira `assets/js/map.js` porque ninguna página ni script vigente lo usaba.
-- La validación local no envió el formulario. No se ha comprobado la recepción en Gmail, la copia en Outlook, el captcha ni la redirección real. Esa prueba requiere un envío controlado desde la web publicada.
+- La validación local de F06 no envió el formulario. La entrega no quedó comprobada entonces. El intento posterior del propietario sobre la web publicada falló con `ERR_NAME_NOT_RESOLVED` y no verificó la entrega.
 - F07 añade canonical, Open Graph y Twitter a Contacto. Agradecimiento queda en `noindex, follow` y fuera del sitemap. JSON-LD permanece solo en Inicio.
 - La revisión se ha hecho en local, en ambos temas y en las resoluciones pedidas, sin lector de pantalla y sin pruebas contra producción.
 - No se ha publicado ni desplegado esta rama.
@@ -183,7 +187,7 @@ No usar el historial de una conversación anterior como fuente principal.
 - El blog sigue fuera del menú principal. Recibe solo la corrección mínima de accesibilidad y navegación. Tras F07, el cuarto artículo «Cómo maquetar una web» conserva la fecha visible `01/06/2024` y su `datetime` queda en `2024-06-01`. Las fechas de los otros tres artículos no cambian.
 - Los contrastes comprobados de texto, enlaces, botón principal y pie superan 4,5:1 en ambos temas, y el foco visible se observa en el enlace del pie. Esto no es una auditoría WCAG completa. No se ha usado lector de pantalla.
 - `robots.txt` permite CSS, JavaScript, imágenes y el CV. Esa regla no garantiza que un PDF deje de indexarse. La respuesta del servidor de producción corresponde a F10 y no se ha comprobado aquí.
-- No se ha enviado el formulario. La prueba real de FormSubmit sigue pendiente para después de publicar.
+- F07 no envió el formulario. El intento posterior del propietario sobre la web publicada falló y no verificó la entrega.
 - F07 no añade canonical ni tarjetas sociales a `gracias.html` ni a `blog.html`.
 - F09 y F10 siguen pendientes. No se ha publicado ni desplegado esta rama.
 
@@ -191,7 +195,7 @@ No usar el historial de una conversación anterior como fuente principal.
 
 - La suite local usa Node 24 y Chromium. GitHub Actions usa Node 22 y Chromium.
 - `npm test` comprueba rutas, metadatos, `robots.txt`, `sitemap.xml`, la imagen social y los flujos E2E acordados. No es una auditoría WCAG completa y no usa lector de pantalla.
-- Las pruebas del formulario interceptan `formsubmit.co` y no envían un formulario válido. La entrega real sigue pendiente.
+- Las pruebas de F08 interceptaban `formsubmit.co` y no enviaban un formulario válido. La entrega real no quedó verificada.
 - Los enlaces externos se comprueban por `href`. No se visita producción ni servicios de terceros.
 - Los archivos de prueba no contienen secretos. Si Plesk sirve la raíz del repositorio, F10 debe verificar qué archivos auxiliares quedan accesibles.
 - El resultado de CI se confirma después del push y no se registra el SHA de ese mismo commit dentro del commit.
@@ -204,14 +208,17 @@ No usar el historial de una conversación anterior como fuente principal.
 - El workflow pasa a `actions/checkout@v7`, `actions/setup-node@v7` y `actions/upload-artifact@v6`. Las pruebas del proyecto siguen en Node 22. Esas acciones usan el runtime Node 24 y los runners hospedados por GitHub cumplen el requisito mínimo de runner 2.327.1. El workflow no despliega.
 - La revisión local no es una auditoría WCAG completa y no usa lector de pantalla.
 - El Pull Request se abre en borrador solo después del CI del SHA publicado. No se fusiona, no se marca listo y no se activa auto-merge.
-- F10 sigue siendo la fase de publicación, comprobación de Plesk y prueba real del formulario. La decisión de directorio, rama, modo automático, ausencia de webhook y archivos auxiliares queda documentada. Siguen pendientes la copia de seguridad, el pull manual, la comprobación del despliegue y el rollback.
+- F10 publicó después v1.1.0. El estado actual de esa publicación, del formulario y del rollback queda en las limitaciones de F10.
 
 ## Limitaciones reales de F10
 
-- Esta actualización solo documenta la decisión del propietario. No fusiona, no pulsa «Pull ahora» ni «Desplegar ahora» y no modifica producción.
-- El directorio de despliegue y la raíz del documento coinciden en `/dev.antoniozurano.com` según las capturas actuales de Plesk. `main` está seleccionada y el modo es Automático.
-- No hay webhooks configurados en GitHub. Tras un merge autorizado hará falta «Pull ahora». Todavía no está verificado si ese pull desencadena el despliegue.
-- El propietario acepta que archivos auxiliares sin secretos puedan servirse desde el dominio en v1.1.0. Eso no afirma que todas las URL respondan ya.
-- Esos archivos no pueden contener secretos, credenciales ni URLs privadas de webhook.
-- Siguen pendientes una copia de seguridad verificable antes del merge y la comprobación de archivos antiguos que pudieran permanecer en la carpeta pública.
-- El rollback no está probado. La entrega real del formulario tampoco.
+- El Pull Request #3 se fusionó en `main`. El SHA resultante, verificado en GitHub, es `32c9869317757d89e9b4bb2b65dbd39fa1061981`.
+- El propietario confirma que https://dev.antoniozurano.com corresponde a ese `main` y que el SHA desplegado en Plesk coincide con él. Este entorno no accedió al panel de Plesk.
+- La publicación se observó el 1 de enero de 2027. La revisión del sitio publicado comprobó las siete páginas HTML, el CV aprobado, los recursos examinados, la navegación, los temas, el diseño responsive, `robots.txt` y `sitemap.xml`.
+- El propietario hizo y descargó una copia completa de Plesk el 1 de enero de 2027 a las 01:45, de 357 MB. No se ha probado su restauración.
+- Las URL retiradas de `map.js`, los mockups, `fondo.png` y los PDF históricos respondieron 404. Permanecen JPEG antiguos que siguen en el repositorio; no se limpian en esta corrección.
+- Los archivos auxiliares revisados responden 200 y coinciden con `main`. La muestra no mostró secretos. No se presenta como garantía absoluta.
+- La revisión automatizada anterior no envió el formulario. Después, el propietario intentó enviarlo desde la web publicada: el navegador abrió `https://formsubmit.co/azubla75@gmail.com` y mostró `ERR_NAME_NOT_RESOLVED`. No apareció la página de agradecimiento ni se recibió el mensaje.
+- Esta corrección sustituye, solo en la rama de trabajo, el formulario por el aviso temporal y el enlace de correo directo. No está fusionada ni desplegada. No declara verificada la entrega de mensajes.
+- El formulario propio alojado en el VPS se planificará e implementará más adelante, en otra rama.
+- El rollback no está probado. La caché de Cloudflare tras un cambio posterior tampoco se ha vuelto a observar.

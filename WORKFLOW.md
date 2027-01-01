@@ -111,7 +111,7 @@ Debe incluir el alcance, las validaciones realizadas, las limitaciones y las evi
 ## Integración continua y despliegue
 
 - CI: el workflow `Validate static site` ejecuta las comprobaciones de calidad en push a `feature/portfolio-v1.1.0` y en pull request hacia `main`. No despliega.
-- CD: publicación del sitio. Plesk tiene seleccionada la rama `main` y el modo automático. El disparador que hace llegar el cambio desde GitHub sigue pendiente de verificación.
+- CD: publicación del sitio. Plesk tiene seleccionada la rama `main` y el modo automático. El propietario confirma que el SHA desplegado de v1.1.0 coincide con `main` `32c9869317757d89e9b4bb2b65dbd39fa1061981`. Este entorno no leyó el panel de Plesk. Un cambio posterior sigue sin publicarse hasta la revisión del propietario.
 
 Una comprobación de CI en verde no publica el sitio. Un merge en `main` no debe darse por publicado hasta verificar el resultado.
 

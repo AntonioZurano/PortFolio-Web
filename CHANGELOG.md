@@ -4,7 +4,7 @@ El formato sigue Keep a Changelog. Este archivo registra solo cambios realizados
 
 ## [Unreleased]
 
-Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release de esta versión.
+v1.1.0 está integrada en `main` `32c9869317757d89e9b4bb2b65dbd39fa1061981` y publicada en https://dev.antoniozurano.com. No hay tag ni release de GitHub. La corrección temporal de Contacto permanece sin publicar hasta la revisión del propietario.
 
 ### Added
 
@@ -32,6 +32,8 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - Imagen social `assets/img/og-image.jpg` de 1200 × 630 con el nombre, el perfil Full Stack Python y la fotografía actual.
 - Pruebas estáticas y E2E con Playwright, y workflow de GitHub Actions para validar la rama de trabajo y los pull request hacia `main`.
 - Registro de que el CI de F08 terminó correctamente en el run `53059741159` sobre `2416440ff04b3987753e7571d2841a5e7ec3c6bd`.
+- Documentación del despliegue real de v1.1.0: `main` publicado, confirmación del propietario sobre el SHA de Plesk, copia de seguridad descargada y revisión del sitio publicado.
+- Aviso temporal en Contacto y acción «Escribir por correo» hacia `mailto:azurano@outlook.es`, mientras el formulario no está disponible.
 
 ### Changed
 
@@ -61,7 +63,8 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - Inicio y Currículum enlazan las fichas de RentFlow Control, CashFlow Control y RetailFlow Backend. CashFlow Control conserva el enlace al caso de estudio. El botón «Ver proyectos» de la portada sigue apuntando a `#proyectos`.
 - `STATUS.md`, `PROJECT_PLAN.md` y este archivo registran la validación visual, responsive y de teclado de F02.3. La revisión no requirió cambios de HTML, CSS ni JavaScript.
 - `contacto.html` muestra Lorca, Murcia, el teléfono como enlace `tel:` y `azurano@outlook.es` como enlace `mailto:`. El perfil visible es Desarrollador Full Stack Python.
-- El formulario de contacto asocia cada etiqueta con su campo y usa tipos válidos. El destino de FormSubmit sigue siendo `azubla75@gmail.com` y `_cc` pasa a `azurano@outlook.es`.
+- El formulario de contacto de F06 asociaba cada etiqueta con su campo y usaba tipos válidos. El destino de FormSubmit era `azubla75@gmail.com` y `_cc` pasó a `azurano@outlook.es`. Esa vía falló en la web publicada y esta corrección la retira de Contacto.
+- Las pruebas de Contacto comprueban el aviso temporal, el enlace de correo y la ausencia de envío a `formsubmit.co`. No envían correos.
 - `gracias.html` usa el título «Mensaje enviado» y el texto «Gracias por tu mensaje. Te responderé en cuanto pueda.»
 - Inicio, Sobre mí, Currículum, Proyectos y Contacto publican canonical, Open Graph y Twitter con el dominio `https://dev.antoniozurano.com`.
 - `gracias.html` y `blog.html` usan `noindex, follow` y quedan fuera del sitemap.
@@ -86,6 +89,7 @@ Cambios preparados para v1.1.0. Permanecen en Unreleased. No hay tag ni release 
 - Currículum deja de mezclar formación con experiencia, de usar barras y porcentajes de habilidades y de publicar identificadores de certificado sin verificar. El HTML cierra su estructura.
 - Proyectos deja de publicar Esther Moreno Psicología, de atribuir SEO o PHP a medida sin evidencia y de usar las capturas PNG de varios megabytes.
 - Contacto deja de mostrar el hueco del mapa, las etiquetas sin asociar, `type="name"` y el correo `info@antoniozurano.com`.
+- Contacto deja de mostrar campos y el botón «Enviar mensaje» mientras el formulario no está disponible. No redirige a `gracias.html` al usar el correo.
 - El blog recibe el enlace de salto, un botón de menú con un solo icono según el estado, cierre con Escape, nombres accesibles y una jerarquía de encabezados que empieza en el `h1`. Los enlaces `href="#"` sin destino real quedan retirados.
 - El cuarto artículo del blog, «Cómo maquetar una web», conserva la fecha visible `01/06/2024` y su atributo `datetime` pasa a `2024-06-01`.
 - El workflow de validación usa `actions/checkout@v7`, `actions/setup-node@v7` y `actions/upload-artifact@v6`. Las pruebas del proyecto siguen en Node 22 y el workflow sigue sin desplegar.

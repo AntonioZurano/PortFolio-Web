@@ -16,7 +16,7 @@ El sitio debe servir a reclutadores y a clientes profesionales. No se inventan e
 | D04 | Mantener `main` como rama de producción. |
 | D05 | Trabajar en `feature/portfolio-v1.1.0`. |
 | D06 | No integrar la rama histórica `dev`. |
-| D07 | Mantener provisionalmente FormSubmit. |
+| D07 | FormSubmit quedó como solución provisional de F06. Tras el fallo observado en la web publicada, Contacto usa de forma temporal el correo directo. El formulario propio en el VPS se hará más adelante, en otra rama. |
 | D08 | Retirar el mapa de Google Maps en F06. |
 | D09 | Optimizar imágenes y utilizar WebP. |
 | D10 | Incorporar Playwright y GitHub Actions en F08. |
@@ -201,7 +201,7 @@ En proyectos privados se usarán casos de estudio públicos, capturas anonimizad
 ### F06 — Contacto y agradecimiento
 
 - Objetivo: dejar un contacto usable, accesible y sin mapa de Google.
-- Alcance: `contacto.html` y `gracias.html`. FormSubmit se mantiene de forma provisional.
+- Alcance: `contacto.html` y `gracias.html`. En F06, FormSubmit se mantuvo de forma provisional.
 - Archivos previstos: `contacto.html`, `gracias.html`, y JavaScript o CSS asociados si hacen falta.
 - Criterios de aceptación: el mapa de Google Maps queda retirado; las etiquetas quedan asociadas a los campos; el tipo del campo nombre es válido; `gracias.html` es coherente con el resto del sitio; las pruebas no envían mensajes reales.
 - Dependencias: F05.
@@ -240,7 +240,7 @@ En proyectos privados se usarán casos de estudio públicos, capturas anonimizad
 - Dependencias: F08 y autorización para abrir el Pull Request.
 - Validaciones: revisión del diff, comprobación estática, 23 pruebas E2E y lectura del CI del SHA publicado.
 - Realizado: revisión del diff frente a `main`, subida de las acciones de CI, registro del CI correcto de F08, retirada de `assets/js/map.js`, de los PNG de la primera versión sin uso y de `Maquetacion-Web/`. El workflow sigue sin desplegar. El Pull Request se abre en borrador hacia `main` solo después de que el CI del SHA publicado termine correctamente.
-- Estado: revisión y limpieza persistidas en la rama de trabajo. El SHA se verifica después del push y no se registra en este mismo cambio. El Pull Request queda pendiente de ese CI. No se fusiona y no se publica. F10 sigue pendiente.
+- Estado: el Pull Request #3 se fusionó en `main`. El SHA resultante es `32c9869317757d89e9b4bb2b65dbd39fa1061981`.
 
 ### F10 — Publicación y validación
 
@@ -250,8 +250,8 @@ En proyectos privados se usarán casos de estudio públicos, capturas anonimizad
 - Criterios de aceptación: el SHA de `main` está verificado; el propietario confirma el despliegue en Plesk; el contenido publicado corresponde a ese commit; el rollback sigue sin presentarse como probado si no se ha ensayado.
 - Dependencias: F09, decisión de despliegue documentada y autorización de merge.
 - Validaciones: comprobación posterior en producción, incluida la caché de Cloudflare.
-- Realizado: el propietario confirma, con las capturas actuales de Plesk, que el directorio de despliegue y la raíz del documento coinciden en `/dev.antoniozurano.com`, que `main` está seleccionada y que el modo es Automático. No hay webhooks configurados en GitHub. Después de un merge autorizado hará falta «Pull ahora», y quedará por verificar si ese pull desencadena el despliegue. El propietario acepta que, en v1.1.0, archivos auxiliares sin secretos puedan servirse desde el dominio. No se afirma que todas esas URL respondan ya. Esos archivos no pueden contener secretos, credenciales ni URLs privadas de webhook.
-- Estado: decisión documentada. Siguen pendientes la copia de seguridad verificable antes del merge, la comprobación de archivos antiguos en la carpeta pública, el merge autorizado, el pull manual y la validación del sitio publicado. El rollback no está probado. No se ha publicado ni desplegado.
+- Realizado: el Pull Request #3 quedó fusionado. `main` está en `32c9869317757d89e9b4bb2b65dbd39fa1061981`. El propietario confirma que https://dev.antoniozurano.com corresponde a ese commit y que el SHA desplegado en Plesk coincide. Este entorno no tiene acceso al panel, así que esa coincidencia se registra como confirmación del propietario. La publicación se observó el 1 de enero de 2027. La revisión del sitio publicado comprobó las siete páginas HTML, el CV aprobado con SHA-256 `8d263637350524d04e258e131bc9d4adf1e60cd0e44b926a7767ffaaa071dcad`, los recursos examinados, la navegación, los temas, el diseño responsive, `robots.txt` y `sitemap.xml`. El propietario hizo y descargó una copia completa de Plesk ese día a las 01:45, de 357 MB. La restauración no se ha probado. Los archivos auxiliares revisados responden 200 y coinciden con `main`; la muestra no mostró secretos y no se presenta como garantía absoluta. Las URL retiradas comprobadas responden 404. Los JPEG antiguos que siguen en el repositorio no forman parte de esta limpieza.
+- Estado: v1.1.0 está publicada. La revisión automatizada anterior no envió el formulario. El propietario intentó después el envío publicado: el navegador abrió `https://formsubmit.co/azubla75@gmail.com` y mostró `ERR_NAME_NOT_RESOLVED`. No apareció el agradecimiento ni se recibió el mensaje. La entrega no queda verificada. Una corrección temporal, todavía sin publicar, sustituye el formulario por el aviso de indisponibilidad y el enlace `mailto:azurano@outlook.es`. El formulario propio en el VPS queda para otra rama. Siguen pendientes el rollback, no ensayado, y la observación de la caché de Cloudflare tras un cambio posterior. La confirmación del SHA de Plesk ya no está pendiente.
 
 ## Trabajo diferido a v2.0.0
 

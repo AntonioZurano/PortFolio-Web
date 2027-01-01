@@ -2,9 +2,9 @@
 
 Portfolio publicado en [dev.antoniozurano.com](https://dev.antoniozurano.com).
 
-El sitio actual es una web estática. La versión en preparación es **v1.1.0**. Su objetivo es presentar el perfil profesional de desarrollador Full Stack Python, orientado a backend, datos, APIs REST, automatización e inteligencia artificial, junto con la experiencia previa en sistemas y telecomunicaciones.
+El sitio es una web estática. La versión publicada es **v1.1.0**, integrada en `main` `32c9869317757d89e9b4bb2b65dbd39fa1061981` y servida en https://dev.antoniozurano.com. Presenta el perfil profesional de desarrollador Full Stack Python, orientado a backend, datos, APIs REST, automatización e inteligencia artificial, junto con la experiencia previa en sistemas y telecomunicaciones.
 
-Ese posicionamiento es el objetivo de la actualización. El contenido publicado todavía corresponde a la versión anterior y se irá sustituyendo en las fases posteriores.
+Una corrección temporal de Contacto está preparada y todavía no publicada. Sustituye el formulario, que falló en la web publicada, por un aviso y el correo directo.
 
 ## Estado del proyecto
 
@@ -12,7 +12,7 @@ Ese posicionamiento es el objetivo de la actualización. El contenido publicado 
 - Stack actual: HTML5, CSS3 y JavaScript
 - Sitio estático sin bundler. Node y Playwright se usan solo para las pruebas de F08
 - Rama de producción: `main`
-- Rama de trabajo: `feature/portfolio-v1.1.0`
+- Rama de trabajo de la corrección temporal: `cursor/contacto-correo-temporal-8fde`
 - Documentación de continuidad: [STATUS.md](STATUS.md)
 
 v2.0.0, prevista más adelante, contempla Astro y TypeScript. Esa migración no forma parte de v1.1.0.
@@ -23,7 +23,7 @@ v2.0.0, prevista más adelante, contempla Astro y TypeScript. Esa migración no 
 - CSS3, con variables CSS y metodología BEM
 - JavaScript para el menú responsive
 - Poppins e iconos Font Awesome servidos desde el repositorio
-- Formulario de contacto mediante FormSubmit
+- Contacto temporal mediante correo directo a `azurano@outlook.es`. El formulario propio en el VPS queda para más adelante
 
 ## Estructura principal
 
@@ -65,8 +65,8 @@ v2.0.0, prevista más adelante, contempla Astro y TypeScript. Esa migración no 
 | Sobre mí | `sobre-mi.html` | Perfil y servicios |
 | Currículum | `curriculum.html` | Formación, experiencia y certificaciones |
 | Portfolio | `portafolio.html` | Proyectos publicados |
-| Contacto | `contacto.html` | Datos de contacto y formulario |
-| Agradecimiento | `gracias.html` | Retorno tras el formulario |
+| Contacto | `contacto.html` | Datos de contacto, aviso temporal y correo directo |
+| Agradecimiento | `gracias.html` | Página conservada; Contacto ya no redirige aquí |
 | Blog | `blog.html` | Contenido antiguo, fuera de la navegación |
 
 ## Desarrollo
@@ -93,7 +93,7 @@ npx playwright install --with-deps chromium
 npm test
 ```
 
-`npm test` ejecuta `tests/static/check-site.mjs` y después la suite `@playwright/test` en Chromium. Playwright levanta un servidor estático local en `http://127.0.0.1:4173`. Las pruebas no envían el formulario, no visitan producción y no dependen de GitHub, Gmail, Outlook ni otros sitios externos. Un resultado correcto de CI no publica el sitio.
+`npm test` ejecuta `tests/static/check-site.mjs` y después la suite `@playwright/test` en Chromium. Playwright levanta un servidor estático local en `http://127.0.0.1:4173`. Las pruebas no envían correos, no visitan producción y no dependen de GitHub, Gmail, Outlook ni otros sitios externos. Un resultado correcto de CI no publica el sitio.
 
 ## Metodología
 
@@ -101,13 +101,13 @@ El trabajo de v1.1.0 se hace en Cursor Cloud. GitHub es la fuente de persistenci
 
 El flujo está descrito en [WORKFLOW.md](WORKFLOW.md). El plan de fases está en [PROJECT_PLAN.md](PROJECT_PLAN.md). Las instrucciones para agentes están en [AGENTS.md](AGENTS.md). El despliegue se describe, de forma anonimizada, en [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-Los cambios se preparan por fases, se revisan y solo se confirman con autorización expresa. La integración continua y el despliegue en producción son responsabilidades distintas. El despliegue previsto usa Plesk y la rama `main`. El disparador automático de esa publicación sigue pendiente de verificación.
+Los cambios se preparan por fases, se revisan y solo se confirman con autorización expresa. La integración continua y el despliegue en producción son responsabilidades distintas. El despliegue usa Plesk y la rama `main`. El propietario confirma que Plesk tiene desplegado `32c9869317757d89e9b4bb2b65dbd39fa1061981`. Este repositorio no sustituye esa confirmación por un acceso al panel. La corrección temporal de Contacto no está desplegada.
 
 ## Desarrollo asistido por inteligencia artificial
 
 Esta versión se desarrolla en Cursor Cloud con agentes de IA. El propietario define los requisitos, dirige el trabajo y toma las decisiones de arquitectura. Los agentes preparan cambios dentro de la fase autorizada.
 
-La supervisión y la revisión de esos cambios corresponden al propietario. El código y la documentación generados se validan antes de aceptarlos. No todas las páginas ni todas las funcionalidades de v1.1.0 han sido revisadas o probadas todavía.
+La supervisión y la revisión de esos cambios corresponden al propietario. El código y la documentación generados se validan antes de aceptarlos. La revisión del sitio publicado cubrió las páginas, el CV y los recursos examinados. La entrega de mensajes no está verificada.
 
 La atribución de los commits conserva, cuando Cursor Cloud la genera, el trabajo del agente y la participación del propietario. La publicación del sitio sigue siendo responsabilidad del propietario.
 
