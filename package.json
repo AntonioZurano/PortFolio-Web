@@ -1,0 +1,16 @@
+{
+  "name": "portfolio-web",
+  "private": true,
+  "description": "Comprobaciones del portfolio estático de Antonio Zurano Blázquez. El sitio no usa un framework de aplicación.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test:static": "node tests/static/check-site.mjs",
+    "test:e2e": "playwright test",
+    "test": "npm run test:static && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}
