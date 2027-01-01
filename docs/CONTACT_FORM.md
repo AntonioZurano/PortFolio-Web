@@ -1,14 +1,14 @@
 # Formulario de contacto propio
 
-Este documento describe el diseño del formulario y sus límites. No contiene credenciales, usuarios SMTP ni rutas privadas reales.
+Este documento describe el diseño del formulario y sus límites. No contiene credenciales, usuarios SMTP, contenido del archivo privado ni rutas privadas reales.
 
 ## Tres estados
 
-- **Implementado en rama:** el código vive en `feature/formulario-propio`. No está en `main`.
-- **Probado en staging:** todavía no. Staging no está conectado a Git. No se ha enviado ningún correo real.
-- **Publicado:** no. El propietario comprobó que Contacto publicado muestra el aviso temporal y el enlace `mailto:azurano@outlook.es`.
+- **Implementado en rama:** el código vive en `feature/formulario-propio`. La Pull Request #5 sigue en borrador y no está fusionada en `main`.
+- **Probado en staging:** sí, según la comprobación del propietario. `staging.antoniozurano.com` está conectado a Git, despliega manualmente esta rama, usa PHP 8.4.29 y está protegido con contraseña. Este entorno no ha abierto staging.
+- **Publicado:** no. Producción conserva el aviso temporal y el enlace `mailto:azurano@outlook.es`.
 
-Un resultado correcto de CI no publica el sitio y no demuestra que el correo llegue.
+Un resultado correcto de CI no publica el sitio. La prueba de staging no equivale a una publicación en producción.
 
 ## Comportamiento
 
@@ -29,17 +29,27 @@ Antonio Zurano Blázquez
 
 El enlace `mailto:azurano@outlook.es` permanece visible. No se usan Gmail, FormSubmit, adjuntos, base de datos ni panel de administración.
 
+## Prueba real en staging
+
+El propietario realizó un envío real en staging y comunicó este resultado:
+
+- Llegó el mensaje principal a `azurano@outlook.es`.
+- Llegó al remitente el acuse con asunto «Ya he recibido tu mensaje».
+- «Responder» apuntaba a la dirección introducida en el formulario.
+
+Esa prueba corresponde a staging. No demuestra que el formulario esté publicado en producción.
+
 ## Estructura de despliegue
 
-El endpoint es `contact/send.php`. Solo acepta POST. La dependencia es PHPMailer 7.5.3, fijada en Composer. `vendor/` se versiona para que un pull de Git deje el código ejecutable sin instalar dependencias en el servidor. El código está pensado para PHP 8.4.
+El endpoint es `contact/send.php`. Solo acepta POST. La dependencia es PHPMailer 7.5.3, fijada en Composer. `vendor/` se versiona para que un pull de Git deje el código ejecutable sin instalar dependencias en el servidor. Staging usa PHP 8.4.29.
 
-La configuración SMTP no vive en el repositorio ni en la raíz servida. El endpoint solo la lee desde la ruta absoluta indicada por la variable de entorno `PORTFOLIO_CONTACT_CONFIG`. Esa ruta, y el directorio del límite de frecuencia, deben quedar fuera de la raíz del documento. Si el archivo está dentro de esa raíz, o si la raíz del documento no se puede resolver, el endpoint se niega a usarlo.
+La configuración SMTP no vive en el repositorio ni en la raíz servida. El endpoint solo la lee desde la ruta absoluta indicada por la variable de entorno `PORTFOLIO_CONTACT_CONFIG`. Esa ruta, y el directorio del límite de frecuencia, están fuera de la raíz pública de staging. El propietario comprobó que PHP-FPM puede leer la configuración privada. Si el archivo estuviera dentro de la raíz del documento, o si esa raíz no se pudiera resolver, el endpoint se negaría a usarlo.
 
-El archivo privado debe devolver un array PHP. Incluye el transporte, la cuenta remitente, los orígenes permitidos y, cuando el transporte sea SMTP, el servidor, el puerto, el cifrado, el usuario y la contraseña. Esos valores no se fijan en el repositorio. La cuenta SMTP de `antoniozurano.com` todavía no está configurada.
+El archivo privado devuelve un array PHP. Incluye el transporte, la cuenta remitente, los orígenes permitidos y, cuando el transporte es SMTP, el servidor, el puerto, el cifrado, el usuario y la contraseña. Esos valores no se fijan en el repositorio. La cuenta SMTP de staging ya está configurada fuera de Git. Este documento no reproduce su contenido.
 
 La variable de entorno se define en la configuración PHP del dominio, fuera de Git. Staging y producción no deben definir `PORTFOLIO_CONTACT_ALLOW_SIMULATED`. Sin esa variable, un archivo con transporte simulado se rechaza.
 
-El propietario comprobó en Plesk que staging usa PHP 8.4.29 y que `open_basedir` figura como `none`. No hay que cambiar `open_basedir` ni mover la configuración privada a la raíz pública. `none` permite a PHP leer un archivo situado fuera del directorio servido. La lectura real de ese archivo privado todavía no se ha comprobado en staging.
+El propietario comprobó en Plesk que staging usa PHP 8.4.29 y que `open_basedir` figura como `none`. No hay que cambiar `open_basedir` ni mover la configuración privada a la raíz pública.
 
 ## Dirección del visitante
 
@@ -56,11 +66,11 @@ Si más adelante se verifica el proxy y se rellena `trusted_proxies`, el límite
 
 ## Exposición HTTP
 
-Plesk puede servir la raíz del repositorio con nginx delante de Apache. `.htaccess` lo aplica Apache. Si nginx sirve un archivo estático directamente, `.htaccess` no interviene. Por eso la denegación del repositorio no basta para dar por cerrado `vendor/`, `contact/lib/` o `tests/`.
+Plesk puede servir la raíz del repositorio con nginx delante de Apache. `.htaccess` lo aplica Apache. Si nginx sirve un archivo estático directamente, `.htaccess` no interviene.
 
 Los scripts de `tests/` solo se ejecutan en CLI. Una petición web a esos scripts responde 403 y no activa el transporte simulado. Los archivos de `contact/lib/` responden 404 si se piden por HTTP.
 
-Después de conectar staging, y antes de dar el formulario por usable, hay que pedir estas URL en staging y anotar el código:
+El propietario pidió en staging, con el acceso iniciado, estas doce rutas:
 
 - `/vendor/composer/installed.json`
 - `/vendor/phpmailer/phpmailer/README.md`
@@ -75,9 +85,9 @@ Después de conectar staging, y antes de dar el formulario por usable, hay que p
 - `/tests/static/check-site.mjs`
 - `/tests/e2e/contact.spec.js`
 
-El resultado aceptable es 403 o 404. Un 200, o un cuerpo con código fuente, significa que el archivo sigue expuesto.
+Las doce respondieron 403. Este entorno no ha repetido esas peticiones.
 
-Si alguna de esas URL queda accesible, la solución compatible con Plesk es añadir, en las directivas nginx adicionales del dominio de staging, reglas que denieguen esos directorios. No hay que desactivar `open_basedir` ni copiar secretos a la raíz servida:
+Si un despliegue posterior deja alguna accesible, la solución compatible con Plesk es añadir, en las directivas nginx adicionales del dominio, reglas que denieguen esos directorios. No hay que desactivar `open_basedir` ni copiar secretos a la raíz servida:
 
 ```nginx
 location ^~ /vendor/ {
@@ -93,8 +103,6 @@ location ^~ /contact/lib/ {
 }
 ```
 
-Después de aplicarlas, hay que repetir las mismas comprobaciones por URL. Producción no se cambia en este paso.
-
 ## Medidas contra abuso
 
 - Campo trampa. Si llega relleno, la respuesta parece un envío aceptado y no se envía correo.
@@ -106,34 +114,32 @@ Después de aplicarlas, hay que repetir las mismas comprobaciones por URL. Produ
 
 ## Límites
 
-- Las pruebas usan un transporte simulado. No hay credenciales reales ni envíos a terceros.
+- Las pruebas automatizadas usan un transporte simulado. El envío real comprobado es el de staging, comunicado por el propietario.
 - El transporte simulado no debe estar disponible en staging ni en producción.
 - La IP del visitante no está verificada en el montaje actual de Cloudflare y Plesk.
-- No se ha comprobado la entrega real de los dos correos.
-- Staging sigue sin Git. Faltan la configuración privada, la cuenta SMTP y las comprobaciones por URL.
+- La Pull Request #5 sigue en borrador. Producción no sirve este formulario.
+- El certificado de `antoniozurano.com` y de `mail.antoniozurano.com` vence el 1 de abril de 2027. La renovación automática no está verificada.
 
-## Conectar staging a Git, cuando se autorice
+## Estado de staging
 
-Esto no se ha hecho. Producción y su rama no se cambian en este paso.
+Staging ya está conectado a Git y despliega manualmente `feature/formulario-propio`, con una raíz propia y separada de producción. La configuración privada y el directorio del límite de frecuencia están fuera de esa raíz. Producción y su rama no forman parte de esa prueba.
 
-1. Dejar la configuración privada y el directorio del límite de frecuencia fuera de la raíz de staging, y fuera del repositorio.
+Si más adelante hay que repetir la configuración, sin escribir rutas ni secretos en Git:
+
+1. Mantener la configuración privada y el directorio del límite de frecuencia fuera de la raíz servida.
 2. No cambiar `open_basedir`, que en staging figura como `none`.
-3. Comprobar, con un archivo temporal sin secretos, que PHP puede leer un archivo de ese directorio privado. Borrar después el archivo temporal.
-4. Comprobar que esa ruta privada no responde por URL.
-5. Definir `PORTFOLIO_CONTACT_CONFIG` en la configuración PHP de staging, sin escribir la ruta ni la contraseña en Git. No definir `PORTFOLIO_CONTACT_ALLOW_SIMULATED`.
-6. Solo entonces conectar el Git de staging a este repositorio, con la rama `feature/formulario-propio` y con la raíz propia de staging, separada de la raíz de producción.
-7. Ejecutar las comprobaciones por URL de `vendor/`, `contact/lib/` y `tests/`. Si alguna responde 200, aplicar las directivas nginx y repetirlas.
-8. No activar el envío real hasta autorizar una prueba en staging.
+3. Comprobar que PHP-FPM puede leer la configuración privada y que esa ruta no responde por URL.
+4. Definir `PORTFOLIO_CONTACT_CONFIG` en la configuración PHP, sin escribir la ruta ni la contraseña en Git. No definir `PORTFOLIO_CONTACT_ALLOW_SIMULATED`.
+5. Repetir las doce comprobaciones por URL. El resultado aceptable es 403 o 404.
 
 ## Comprobaciones de la configuración privada
 
 - El archivo no está en el repositorio.
 - El archivo no está dentro de la raíz servida.
-- La URL pública o de staging no devuelve ese archivo.
-- `open_basedir` de staging es `none`, así que no impide leer un directorio privado fuera de la raíz servida.
-- PHP puede leer el archivo y no puede servirlo como página.
-- El directorio del límite de frecuencia está fuera de la raíz servida y solo lo escribe PHP.
-- Los permisos no dejan el archivo escribible por todo el mundo.
-- Staging no tiene activado el transporte simulado.
-- Las URL de `vendor/`, `contact/lib/` y `tests/` responden 403 o 404.
+- La URL de staging no devuelve ese archivo.
+- `open_basedir` de staging es `none`.
+- PHP-FPM puede leer el archivo privado.
+- El directorio del límite de frecuencia está fuera de la raíz servida.
+- Staging no tiene activado el transporte simulado para el envío real comprobado.
+- Las doce rutas sensibles respondieron 403 en staging.
 - Las respuestas de error no muestran servidor, usuario ni contraseña.

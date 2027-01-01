@@ -6,9 +6,9 @@ El formato sigue Keep a Changelog. Este archivo registra solo cambios realizados
 
 Este apartado registra cambios del repositorio. v1.1.0 se publicó en https://dev.antoniozurano.com desde el commit `32c9869317757d89e9b4bb2b65dbd39fa1061981`. No hay tag ni GitHub Release.
 
-La corrección temporal de Contacto quedó después en `main` `ee66c9dae1c975a9a6bb0827b43411967a33cd8a`. El propietario comprobó en el sitio publicado el aviso y el correo directo. La entrega de mensajes no está verificada.
+La corrección temporal de Contacto quedó después en `main` `ee66c9dae1c975a9a6bb0827b43411967a33cd8a`. El propietario comprobó en el sitio publicado el aviso y el correo directo.
 
-El formulario propio de esta rama todavía no está en `main`, no se ha probado en staging y no está publicado.
+El formulario propio de esta rama todavía no está en `main` ni publicado. El propietario lo ha probado en staging: llegaron el mensaje principal y el acuse, y Responder apuntaba a la dirección introducida. La Pull Request #5 sigue en borrador.
 
 ### Added
 
@@ -38,9 +38,10 @@ El formulario propio de esta rama todavía no está en `main`, no se ha probado 
 - Registro de que el CI de F08 terminó correctamente en el run `53059741159` sobre `2416440ff04b3987753e7571d2841a5e7ec3c6bd`.
 - Documentación del despliegue real de v1.1.0: `main` publicado, confirmación del propietario sobre el SHA de Plesk, copia de seguridad descargada y revisión del sitio publicado.
 - Aviso temporal en Contacto y acción «Escribir por correo» hacia `mailto:azurano@outlook.es`.
-- Formulario propio en `feature/formulario-propio`: campos obligatorios, endpoint PHP, PHPMailer 7.5.3 y acuse breve al visitante. Este cambio no está publicado y no usa credenciales reales en las pruebas.
+- Formulario propio en `feature/formulario-propio`: campos obligatorios, endpoint PHP, PHPMailer 7.5.3 y acuse breve al visitante. Este cambio no está publicado. Las pruebas automatizadas no usan credenciales reales.
 - `docs/CONTACT_FORM.md`, con el diseño, los tres estados y los límites del formulario.
 - Límite de frecuencia que no trata la IP del proxy como si fuera cada visitante, y comprobaciones para que los scripts de prueba no se ejecuten por HTTP.
+- Documentación del estado real: staging probado por el propietario, producción todavía con el enlace temporal, y certificado de `antoniozurano.com` y `mail.antoniozurano.com` con vencimiento el 1 de abril de 2027. La renovación automática no está verificada.
 
 ### Changed
 

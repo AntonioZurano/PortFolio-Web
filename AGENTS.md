@@ -4,7 +4,7 @@
 
 Este repositorio contiene el portfolio profesional de Antonio Zurano Blázquez, publicado en https://dev.antoniozurano.com.
 
-`main` contiene el merge `ee66c9dae1c975a9a6bb0827b43411967a33cd8a` de la corrección temporal de Contacto. El propietario hizo pull en Plesk y comprobó que Contacto publicado muestra el aviso temporal y el enlace `mailto:azurano@outlook.es`. No hay tag ni GitHub Release. El sitio publicado sigue siendo HTML, CSS y JavaScript. El formulario propio está implementado solo en `feature/formulario-propio`. No está probado en staging ni publicado.
+`main` contiene el merge `ee66c9dae1c975a9a6bb0827b43411967a33cd8a` de la corrección temporal de Contacto. El propietario hizo pull en Plesk y comprobó que Contacto publicado muestra el aviso temporal y el enlace `mailto:azurano@outlook.es`. No hay tag ni GitHub Release. El sitio publicado sigue siendo HTML, CSS y JavaScript. El formulario propio está implementado en `feature/formulario-propio` y el propietario lo ha probado en staging. La Pull Request #5 sigue en borrador. Producción conserva el enlace temporal por correo.
 
 ## Arquitectura actual
 

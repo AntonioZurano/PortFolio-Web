@@ -109,7 +109,7 @@ Debe incluir el alcance, las validaciones realizadas, las limitaciones y las evi
 ## Integración continua y despliegue
 
 - CI: el workflow `Validate static site` ejecuta las comprobaciones de calidad en push a `feature/portfolio-v1.1.0` y en pull request hacia `main`. En la rama del formulario esas comprobaciones incluyen PHP 8.4 y un transporte de correo simulado. No despliega. Un push a otra rama de trabajo no dispara ese workflow por sí solo; el pull request hacia `main` sí.
-- CD: publicación del sitio. Las capturas anteriores de Plesk mostraban la rama `main` seleccionada y el modo automático. El propietario comprobó después la corrección temporal de Contacto en el sitio publicado. El formulario de `feature/formulario-propio` no está publicado. Un merge en `main` no basta para dar una publicación por hecha.
+- CD: publicación del sitio. Las capturas anteriores de Plesk mostraban la rama `main` seleccionada y el modo automático. El propietario comprobó después la corrección temporal de Contacto en el sitio publicado. El formulario de `feature/formulario-propio` está probado en staging y no está publicado. Un merge en `main` no basta para dar una publicación por hecha.
 
 Una comprobación de CI en verde no publica el sitio. Un merge en `main` no debe darse por publicado hasta verificar el resultado.
 
