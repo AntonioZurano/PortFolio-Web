@@ -4,12 +4,12 @@
 
 Este repositorio contiene el portfolio profesional de Antonio Zurano Blázquez, publicado en https://dev.antoniozurano.com.
 
-`main` contiene el merge `ee66c9dae1c975a9a6bb0827b43411967a33cd8a` de la corrección temporal de Contacto. El propietario hizo pull en Plesk y comprobó que Contacto publicado muestra el aviso temporal y el enlace `mailto:azurano@outlook.es`. No hay tag ni GitHub Release. El sitio publicado sigue siendo HTML, CSS y JavaScript. El formulario propio está implementado en `feature/formulario-propio` y el propietario lo ha probado en staging. La Pull Request #5 sigue en borrador. Producción conserva el enlace temporal por correo.
+`main` contiene el merge normal `25202f073ada1771c08c54708976480c9dd65b33` de la Pull Request #5, procedente de `feature/formulario-propio`. Esa rama permanece en GitHub y ya no es la ubicación exclusiva del formulario. El propietario hizo pull en Plesk y comprobó que https://dev.antoniozurano.com muestra el formulario. El enlace `mailto:azurano@outlook.es` permanece visible. Hubo un envío real en producción: apareció «Mensaje enviado», llegó el acuse al visitante y el mensaje principal llegó a `azurano@outlook.es`. Outlook lo clasificó inicialmente como spam y el propietario lo encontró allí. La prueba funcional de envío queda verificada. No se promete que los mensajes futuros entren en la bandeja de entrada. Este entorno no ha abierto Plesk ni producción. La observación del formulario y la prueba real no verifican el SHA exacto desplegado en Plesk. El workflow validó la cabeza de la Pull Request #5. El push del merge a `main` no disparó CI. No hay tag ni GitHub Release. Las páginas siguen siendo HTML, CSS y JavaScript. Contacto usa además un endpoint PHP. El primer aspecto incorrecto de los campos se resolvió purgando en Cloudflare la URL de `assets/css/contact.css` y recargando; ese incidente no es un cambio de código. El log de Plesk del 1 de enero de 2027 a las 15:50 muestra que el relay de Profesional Hosting aceptó el mensaje principal con «250 OK». La llegada final se confirmó después en el spam de Outlook. Las rutas sensibles que el propietario probó en producción respondieron 403, aparte de las doce de staging. La configuración SMTP y el límite de frecuencia siguen fuera del repositorio y de la raíz pública. El certificado de `antoniozurano.com` y `mail.antoniozurano.com` vence el 1 de abril de 2027; la renovación automática no está verificada.
 
 ## Arquitectura actual
 
 - Sitio estático en HTML5, CSS3 y JavaScript.
-- El sitio publicado sigue siendo HTML, CSS y JavaScript, sin bundler ni framework de aplicación. F08 añade `package.json` solo para las pruebas con Playwright.
+- Las páginas publicadas siguen siendo HTML, CSS y JavaScript, sin bundler ni framework de aplicación. F08 añade `package.json` solo para las pruebas con Playwright. Contacto publicado usa un endpoint PHP.
 - Páginas independientes. F02.1 sustituye la barra lateral por una cabecera superior compartida y añade temas claro y oscuro.
 - La publicación sale de la rama `main` mediante la integración Git de Plesk. Un merge no se da por publicado hasta comprobar el contenido servido.
 - Cloudflare está delante del dominio público. Su configuración no se modifica desde este repositorio.
@@ -17,12 +17,12 @@ Este repositorio contiene el portfolio profesional de Antonio Zurano Blázquez, 
 ## Tecnologías permitidas en el sitio actual
 
 - HTML5, CSS3 y JavaScript.
-- En esta rama, un endpoint PHP de contacto y PHPMailer 7.5.3. Esa pieza no está publicada.
+- Un endpoint PHP de contacto y PHPMailer 7.5.3. El propietario comprobó el formulario y un envío real en producción.
 - Recursos estáticos: imágenes, fuentes, PDF, sitemap y robots.
 - Documentación Markdown.
 - Playwright, PHP y GitHub Actions solo para validación. No despliegan.
 
-Astro, TypeScript y una base de datos quedan fuera de este trabajo. El formulario de esta rama no usa base de datos ni panel de administración. La configuración SMTP permanece fuera del repositorio y de la raíz servida.
+Astro, TypeScript y una base de datos quedan fuera de este trabajo. El formulario no usa base de datos ni panel de administración. La configuración SMTP y el directorio del límite de frecuencia permanecen fuera del repositorio y de la raíz pública. Esta documentación no copia rutas privadas, usuarios SMTP, contraseñas ni el contenido de esa configuración.
 
 ## Alcance
 

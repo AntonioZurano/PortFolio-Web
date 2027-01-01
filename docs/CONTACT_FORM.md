@@ -2,13 +2,13 @@
 
 Este documento describe el diseño del formulario y sus límites. No contiene credenciales, usuarios SMTP, contenido del archivo privado ni rutas privadas reales.
 
-## Tres estados
+## Estados
 
-- **Implementado en rama:** el código vive en `feature/formulario-propio`. La Pull Request #5 sigue en borrador y no está fusionada en `main`.
-- **Probado en staging:** sí, según la comprobación del propietario. `staging.antoniozurano.com` está conectado a Git, despliega manualmente esta rama, usa PHP 8.4.29 y está protegido con contraseña. Este entorno no ha abierto staging.
-- **Publicado:** no. Producción conserva el aviso temporal y el enlace `mailto:azurano@outlook.es`.
+- **Implementado:** el código está en `main` `25202f073ada1771c08c54708976480c9dd65b33`, resultado del merge normal de la Pull Request #5. Se desarrolló en `feature/formulario-propio`. Esa rama permanece y ya no es la ubicación exclusiva del formulario.
+- **Probado en staging:** sí, según la comprobación del propietario. `staging.antoniozurano.com` está conectado a Git, despliega manualmente `feature/formulario-propio`, usa PHP 8.4.29 y está protegido con contraseña. Este entorno no ha abierto staging.
+- **Publicado:** el propietario hizo pull en Plesk y comprobó que https://dev.antoniozurano.com muestra el formulario. El enlace `mailto:azurano@outlook.es` permanece visible. Este entorno no ha abierto producción ni Plesk. Esa observación no verifica el SHA exacto desplegado.
 
-Un resultado correcto de CI no publica el sitio. La prueba de staging no equivale a una publicación en producción.
+Un resultado correcto de CI no publica el sitio. La prueba de staging no sustituyó la comprobación posterior en producción. El workflow validó la cabeza `9f5ef3b3dc8d574ba2ca68eaebcd4c7dc89c4968`. El push del merge a `main` no disparó CI. No hay tag ni GitHub Release.
 
 ## Comportamiento
 
@@ -37,15 +37,15 @@ El propietario realizó un envío real en staging y comunicó este resultado:
 - Llegó al remitente el acuse con asunto «Ya he recibido tu mensaje».
 - «Responder» apuntaba a la dirección introducida en el formulario.
 
-Esa prueba corresponde a staging. No demuestra que el formulario esté publicado en producción.
+Esa prueba corresponde a staging. La publicación y el envío real de producción se registran aparte.
 
 ## Estructura de despliegue
 
 El endpoint es `contact/send.php`. Solo acepta POST. La dependencia es PHPMailer 7.5.3, fijada en Composer. `vendor/` se versiona para que un pull de Git deje el código ejecutable sin instalar dependencias en el servidor. Staging usa PHP 8.4.29.
 
-La configuración SMTP no vive en el repositorio ni en la raíz servida. El endpoint solo la lee desde la ruta absoluta indicada por la variable de entorno `PORTFOLIO_CONTACT_CONFIG`. Esa ruta, y el directorio del límite de frecuencia, están fuera de la raíz pública de staging. El propietario comprobó que PHP-FPM puede leer la configuración privada. Si el archivo estuviera dentro de la raíz del documento, o si esa raíz no se pudiera resolver, el endpoint se negaría a usarlo.
+La configuración SMTP no vive en el repositorio ni en la raíz servida. El endpoint solo la lee desde la ruta absoluta indicada por la variable de entorno `PORTFOLIO_CONTACT_CONFIG`. Esa ruta, y el directorio del límite de frecuencia, están fuera de la raíz pública. En staging, el propietario comprobó que PHP-FPM puede leer la configuración privada. En producción, la configuración privada también permanece fuera del repositorio y de la raíz pública. Si el archivo estuviera dentro de la raíz del documento, o si esa raíz no se pudiera resolver, el endpoint se negaría a usarlo.
 
-El archivo privado devuelve un array PHP. Incluye el transporte, la cuenta remitente, los orígenes permitidos y, cuando el transporte es SMTP, el servidor, el puerto, el cifrado, el usuario y la contraseña. Esos valores no se fijan en el repositorio. La cuenta SMTP de staging ya está configurada fuera de Git. Este documento no reproduce su contenido.
+El archivo privado devuelve un array PHP. Incluye el transporte, la cuenta remitente, los orígenes permitidos y, cuando el transporte es SMTP, el servidor, el puerto, el cifrado, el usuario y la contraseña. Esos valores no se fijan en el repositorio. La cuenta SMTP queda configurada fuera de Git. Este documento no reproduce su contenido, ni rutas privadas, ni usuarios SMTP, ni contraseñas.
 
 La variable de entorno se define en la configuración PHP del dominio, fuera de Git. Staging y producción no deben definir `PORTFOLIO_CONTACT_ALLOW_SIMULATED`. Sin esa variable, un archivo con transporte simulado se rechaza.
 
@@ -85,7 +85,9 @@ El propietario pidió en staging, con el acceso iniciado, estas doce rutas:
 - `/tests/static/check-site.mjs`
 - `/tests/e2e/contact.spec.js`
 
-Las doce respondieron 403. Este entorno no ha repetido esas peticiones.
+Las doce respondieron 403 en staging. Este entorno no ha repetido esas peticiones. Esa lista y ese resultado son de staging.
+
+Según las comprobaciones comunicadas por el propietario, las rutas sensibles probadas en producción devolvieron 403. Esa comprobación de producción es distinta de las doce rutas de staging. Este documento no las mezcla ni afirma que este entorno las haya repetido.
 
 Si un despliegue posterior deja alguna accesible, la solución compatible con Plesk es añadir, en las directivas nginx adicionales del dominio, reglas que denieguen esos directorios. No hay que desactivar `open_basedir` ni copiar secretos a la raíz servida:
 
@@ -114,15 +116,33 @@ location ^~ /contact/lib/ {
 
 ## Límites
 
-- Las pruebas automatizadas usan un transporte simulado. El envío real comprobado es el de staging, comunicado por el propietario.
+- Las pruebas automatizadas usan un transporte simulado. Los envíos reales comprobados son los que comunicó el propietario, primero en staging y después en producción.
 - El transporte simulado no debe estar disponible en staging ni en producción.
 - La IP del visitante no está verificada en el montaje actual de Cloudflare y Plesk.
-- La Pull Request #5 sigue en borrador. Producción no sirve este formulario.
+- La prueba funcional de envío en producción está verificada. Outlook clasificó inicialmente el mensaje principal como spam. No se promete que los mensajes futuros entren en la bandeja de entrada.
+- El SHA exacto desplegado en Plesk no está verificado. Consta la observación del formulario y la prueba real.
 - El certificado de `antoniozurano.com` y de `mail.antoniozurano.com` vence el 1 de abril de 2027. La renovación automática no está verificada.
+
+## Prueba real en producción
+
+El propietario realizó un envío real en producción y comunicó este resultado:
+
+- Apareció «Mensaje enviado».
+- Llegó el acuse al visitante.
+- Llegó el mensaje principal a `azurano@outlook.es`.
+- Outlook clasificó inicialmente ese mensaje principal como spam. El propietario lo encontró allí.
+
+La prueba funcional de envío queda verificada. Este resultado no promete la bandeja de entrada en envíos futuros.
+
+Log Browser de Plesk se instaló para investigar ese envío. El registro del 1 de enero de 2027 a las 15:50 muestra que el relay de Profesional Hosting aceptó el mensaje principal con «250 OK». Eso demuestra la aceptación por el relay. La llegada final quedó confirmada después, al encontrarlo en el spam de Outlook. Esta nota no incluye IP, hosts internos ni el contenido del mensaje.
+
+El primer aspecto incorrecto de los campos se resolvió purgando en Cloudflare la URL de `assets/css/contact.css` y recargando la página. Ese incidente no se atribuye a un cambio de código.
+
+La configuración SMTP y el directorio del límite de frecuencia siguen fuera del repositorio y de la raíz pública. Este documento no copia rutas privadas, usuarios SMTP, contraseñas ni el contenido de la configuración.
 
 ## Estado de staging
 
-Staging ya está conectado a Git y despliega manualmente `feature/formulario-propio`, con una raíz propia y separada de producción. La configuración privada y el directorio del límite de frecuencia están fuera de esa raíz. Producción y su rama no forman parte de esa prueba.
+Staging ya está conectado a Git y despliega manualmente `feature/formulario-propio`, con una raíz propia y separada de producción. La configuración privada y el directorio del límite de frecuencia están fuera de esa raíz. La prueba de staging no sustituye las comprobaciones de producción.
 
 Si más adelante hay que repetir la configuración, sin escribir rutas ni secretos en Git:
 
@@ -142,4 +162,5 @@ Si más adelante hay que repetir la configuración, sin escribir rutas ni secret
 - El directorio del límite de frecuencia está fuera de la raíz servida.
 - Staging no tiene activado el transporte simulado para el envío real comprobado.
 - Las doce rutas sensibles respondieron 403 en staging.
+- Las rutas sensibles que el propietario probó en producción respondieron 403. Esa comprobación es distinta de la lista de staging.
 - Las respuestas de error no muestran servidor, usuario ni contraseña.

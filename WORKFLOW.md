@@ -31,7 +31,7 @@ flowchart TD
 ```
 
 1. Partir de `main`.
-2. Trabajar en la rama autorizada. v1.1.0 se hizo en `feature/portfolio-v1.1.0`. Una corrección posterior parte del `main` publicado, en la rama indicada para ese trabajo. El formulario propio usa `feature/formulario-propio`.
+2. Trabajar en la rama autorizada. v1.1.0 se hizo en `feature/portfolio-v1.1.0`. Una corrección posterior parte del `main` publicado, en la rama indicada para ese trabajo. El formulario propio se desarrolló en `feature/formulario-propio`. Esa rama permanece después del merge y ya no es la ubicación exclusiva del formulario. La actualización documental de la publicación parte de `main`.
 3. Desarrollar una fase cada vez.
 4. Validar.
 5. Actualizar `STATUS.md` cuando la fase lo requiera.
@@ -108,8 +108,8 @@ Debe incluir el alcance, las validaciones realizadas, las limitaciones y las evi
 
 ## Integración continua y despliegue
 
-- CI: el workflow `Validate static site` ejecuta las comprobaciones de calidad en push a `feature/portfolio-v1.1.0` y en pull request hacia `main`. En la rama del formulario esas comprobaciones incluyen PHP 8.4 y un transporte de correo simulado. No despliega. Un push a otra rama de trabajo no dispara ese workflow por sí solo; el pull request hacia `main` sí.
-- CD: publicación del sitio. Las capturas anteriores de Plesk mostraban la rama `main` seleccionada y el modo automático. El propietario comprobó después la corrección temporal de Contacto en el sitio publicado. El formulario de `feature/formulario-propio` está probado en staging y no está publicado. Un merge en `main` no basta para dar una publicación por hecha.
+- CI: el workflow `Validate static site` ejecuta las comprobaciones de calidad en push a `feature/portfolio-v1.1.0` y en pull request hacia `main`. En la Pull Request #5 esas comprobaciones incluyeron PHP 8.4 y un transporte de correo simulado, y terminaron en éxito sobre la cabeza `9f5ef3b3dc8d574ba2ca68eaebcd4c7dc89c4968`. No despliega. Un push a `main` no dispara ese workflow. El push del merge de la Pull Request #5 no lanzó CI.
+- CD: publicación del sitio. Las capturas anteriores de Plesk mostraban la rama `main` seleccionada y el modo automático. El propietario comprobó después la corrección temporal de Contacto en el sitio publicado. Más tarde la Pull Request #5 se fusionó con merge normal en `25202f073ada1771c08c54708976480c9dd65b33`. El propietario hizo pull en Plesk y comprobó el formulario, el enlace `mailto:azurano@outlook.es` y un envío real en https://dev.antoniozurano.com. Apareció «Mensaje enviado». El mensaje principal llegó a `azurano@outlook.es` y Outlook lo había clasificado como spam. La prueba funcional queda verificada. No se promete la bandeja de entrada en envíos futuros. El relay lo aceptó con «250 OK». El aspecto inicial de los campos se resolvió purgando `assets/css/contact.css` en Cloudflare. Las rutas sensibles probadas en producción respondieron 403, aparte de staging. El certificado vence el 1 de abril de 2027 y la renovación automática no está verificada. Esa observación no verifica el SHA exacto desplegado en Plesk. Un merge en `main` no basta, por sí solo, para dar una publicación por hecha. No hay tag ni GitHub Release.
 
 Una comprobación de CI en verde no publica el sitio. Un merge en `main` no debe darse por publicado hasta verificar el resultado.
 
