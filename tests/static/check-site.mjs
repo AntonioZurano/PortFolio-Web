@@ -156,14 +156,32 @@ if (!existsSync(resolve(root, "CV/CV_Antonio_Zurano_Desarrollador_Python_FullSta
 
 const contactHtml = read("contacto.html");
 if (/formsubmit\.co/i.test(contactHtml)) fail("contacto.html todavía envía a formsubmit.co");
-if (/<form[\s>]/i.test(contactHtml)) fail("contacto.html todavía incluye un formulario");
-if (/Enviar mensaje/.test(contactHtml)) fail("contacto.html todavía muestra el botón Enviar mensaje");
-if (!contactHtml.includes("El formulario de contacto no está disponible temporalmente. Puedes escribirme directamente por correo electrónico.")) {
-  fail("contacto.html no muestra el aviso temporal de contacto");
+if (!/<form\b[^>]*method="post"[^>]*action="contact\/send\.php"/i.test(contactHtml)
+  && !/<form\b[^>]*action="contact\/send\.php"[^>]*method="post"/i.test(contactHtml)) {
+  fail("contacto.html no envía el formulario al endpoint propio");
 }
+for (const field of ["name", "email", "subject", "message"]) {
+  if (!contactHtml.includes(`name="${field}"`)) fail(`contacto.html no incluye el campo ${field}`);
+}
+if (!contactHtml.includes('name="website"')) fail("contacto.html no incluye el campo trampa");
+if (!contactHtml.includes(">Enviar mensaje</button>")) fail("contacto.html no muestra el botón Enviar mensaje");
 if (!contactHtml.includes('href="mailto:azurano@outlook.es"')) fail("contacto.html no enlaza el correo profesional");
-if (!contactHtml.includes(">Escribir por correo</a>")) fail("contacto.html no ofrece la acción Escribir por correo");
-if (/gracias\.html/.test(contactHtml)) fail("contacto.html no debe dirigir el contacto temporal a gracias.html");
+if (/smtp_password|PORTFOLIO_CONTACT_CONFIG/i.test(contactHtml)) fail("contacto.html expone configuración privada");
+if (!existsSync(resolve(root, "contact/send.php"))) fail("Falta contact/send.php");
+if (!existsSync(resolve(root, "vendor/autoload.php"))) fail("Falta vendor/autoload.php");
+if (!existsSync(resolve(root, "contact/lib/.htaccess"))) fail("Falta la denegación de contact/lib");
+if (!existsSync(resolve(root, "vendor/.htaccess"))) fail("Falta la denegación de vendor");
+if (!existsSync(resolve(root, "tests/.htaccess"))) fail("Falta la denegación de tests");
+if (!read("tests/contact/write-config.php").includes("cli_only.php")) fail("write-config.php debe limitarse a CLI");
+if (!read("tests/contact/run.php").includes("cli_only.php")) fail("run.php debe limitarse a CLI");
+if (!read("contact/lib/rate_limit.php").includes("HTTP_CF_CONNECTING_IP")) fail("El límite de frecuencia debe revisar la cabecera de Cloudflare");
+if (read("contact/lib/rate_limit.php").includes("hash('sha256', $ip)")) fail("El límite no debe seguir usando solo REMOTE_ADDR");
+if (existsSync(resolve(root, "contact-config.php"))) fail("Hay una configuración privada dentro del repositorio");
+const sendPhp = read("contact/send.php");
+if (!sendPhp.includes("CONTACT_RECIPIENT") && !read("contact/lib/bootstrap.php").includes("azurano@outlook.es")) {
+  fail("El endpoint no fija el destinatario principal");
+}
+if (/formsubmit\.co|gmail\.com/i.test(sendPhp)) fail("El endpoint referencia un servicio de correo no permitido");
 
 if (errors.length) {
   console.error(errors.join("\n"));

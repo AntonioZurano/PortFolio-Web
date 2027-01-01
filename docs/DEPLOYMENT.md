@@ -8,14 +8,16 @@ Este documento separa lo confirmado, lo pendiente, el procedimiento y lo realmen
 - Repositorio: https://github.com/AntonioZurano/PortFolio-Web
 - El repositorio es público.
 - Rama de producción: `main`.
-- El commit publicado de v1.1.0 es `32c9869317757d89e9b4bb2b65dbd39fa1061981`, resultado del merge del Pull Request #3 en `main` el 1 de enero de 2027. Un commit posterior en `main` no cambia esa identificación de lo ya publicado.
-- El propietario confirma que la web publicada corresponde a ese commit y que el SHA desplegado en Plesk coincide con él.
+- El commit publicado de v1.1.0 es `32c9869317757d89e9b4bb2b65dbd39fa1061981`, resultado del merge del Pull Request #3 en `main` el 1 de enero de 2027.
+- `main` contiene después el merge `ee66c9dae1c975a9a6bb0827b43411967a33cd8a` de la corrección temporal de Contacto. El propietario hizo pull en Plesk y comprobó el aviso temporal y el enlace `mailto:azurano@outlook.es`.
+- El formulario propio de `feature/formulario-propio` no está en `main` ni publicado. La Pull Request #5 sigue en borrador.
+- El propietario confirma que `staging.antoniozurano.com` está conectado a Git, despliega manualmente esa rama, usa PHP 8.4.29 y está protegido con contraseña. Este entorno no ha abierto staging ni el panel de Plesk.
 - Este entorno no tiene acceso al panel de Plesk. La coincidencia del SHA de Plesk queda como confirmación del propietario, no como una comprobación directa de este agente.
 - Las capturas anteriores de Plesk mostraban la rama `main` seleccionada y el modo Automático.
 - El directorio de despliegue y la raíz del documento coinciden en `/dev.antoniozurano.com`, según esas capturas.
 - No hay webhooks configurados en GitHub.
 - El origen responde como Plesk. Cloudflare está delante del dominio público.
-- F08 añade un workflow de GitHub Actions solo para validar. F09 actualiza sus acciones a `actions/checkout@v7`, `actions/setup-node@v7` y `actions/upload-artifact@v6`. Las pruebas siguen en Node 22. Ese workflow no despliega.
+- F08 añade un workflow de GitHub Actions solo para validar. F09 actualiza sus acciones a `actions/checkout@v7`, `actions/setup-node@v7` y `actions/upload-artifact@v6`. Las pruebas de la rama del formulario usan Node 22 y PHP 8.4. Ese workflow no despliega.
 - No hay GitHub Pages.
 - La publicación de v1.1.0 se observó el 1 de enero de 2027.
 - El propietario hizo y descargó una copia completa de Plesk ese día a las 01:45, de 357 MB. La restauración de esa copia no se ha probado.
@@ -40,17 +42,17 @@ La revisión automatizada del sitio publicado no envió el formulario.
 
 Después, el propietario intentó enviar el formulario publicado. El navegador abrió `https://formsubmit.co/azubla75@gmail.com` y mostró `ERR_NAME_NOT_RESOLVED`. No apareció la página de agradecimiento y no se recibió el mensaje.
 
-La entrega de mensajes no está verificada.
+Ese fallo corresponde al formulario que entonces estaba en producción.
 
-En la revisión del 1 de enero de 2027, Contacto publicado seguía mostrando ese formulario. Una corrección temporal propone sustituirlo por un aviso visible y la acción `mailto:azurano@outlook.es`. Esa corrección no se da por publicada hasta observarla en https://dev.antoniozurano.com. El formulario propio alojado en el VPS se planificará e implementará más adelante, en otra rama. Esta corrección no lo implementa.
+En la revisión anterior del 1 de enero de 2027, Contacto publicado todavía mostraba ese formulario. Después, la corrección temporal quedó en `main` y el propietario comprobó en el sitio publicado el aviso y `mailto:azurano@outlook.es`. El formulario propio está en `feature/formulario-propio`. El propietario lo ha probado en staging y no está publicado. El diseño y los límites están en `docs/CONTACT_FORM.md`.
 
 ## Pendiente de verificación
 
 - El procedimiento real de rollback en Plesk. No se ha ensayado.
 - La restauración de la copia descargada. No se ha probado.
 - La caché efectiva de Cloudflare tras un cambio de contenido posterior a esta publicación.
-- La observación, en https://dev.antoniozurano.com, de si la corrección temporal de Contacto ha quedado publicada.
-- El formulario propio en el VPS, todavía sin implementar.
+- La publicación del formulario propio. No está en `main`. La prueba de staging no sustituye esa publicación.
+- La renovación automática del certificado de `antoniozurano.com` y `mail.antoniozurano.com`. El certificado actual vence el 1 de abril de 2027.
 
 La confirmación del SHA desplegado en Plesk ya no está pendiente: el propietario la ha proporcionado.
 
@@ -69,7 +71,7 @@ La integración continua de F08 solo comprueba calidad. El workflow `Validate st
 
 La publicación en producción depende de Plesk y de la rama `main`. Una validación correcta no despliega. Un despliegue no sustituye la revisión del contenido publicado.
 
-La publicación de la corrección temporal de Contacto queda pendiente de observar en el sitio. Un merge en `main` o un resultado correcto de CI no bastan para darla por desplegada.
+El propietario ya comprobó la corrección temporal en el sitio publicado. El formulario de esta rama está probado en staging y no está publicado. Un resultado correcto de CI no despliega.
 
 ## Procedimiento para un cambio posterior
 
@@ -99,13 +101,29 @@ Este procedimiento describe cómo publicar un cambio. No sustituye la observaci�
 
 ## Archivos publicables
 
-Plesk despliega el repositorio en `/dev.antoniozurano.com`. En v1.1.0 pueden quedar accesibles por URL archivos auxiliares sin secretos: `README.md`, la documentación Markdown, `package.json`, `package-lock.json`, `tests/`, el workflow y otros recursos que no forman parte del sitio. Los mockups de la primera versión ya no están en el repositorio. `node_modules`, los informes y los resultados generados no se versionan.
+Plesk despliega el repositorio en la raíz servida de producción. En v1.1.0 pueden quedar accesibles por URL archivos auxiliares sin secretos: `README.md`, la documentación Markdown, `package.json`, `package-lock.json`, `composer.json`, `composer.lock`, `vendor/`, `tests/`, el workflow y otros recursos que no forman parte del sitio. Los mockups de la primera versión ya no están en el repositorio. `node_modules`, los informes y los resultados generados no se versionan.
+
+La configuración SMTP, la contraseña y el directorio del límite de frecuencia no pueden entrar en el repositorio ni en esa raíz servida. El detalle está en `docs/CONTACT_FORM.md`.
 
 En la revisión del 1 de enero de 2027, los archivos auxiliares examinados respondieron 200 y coincidieron con `main`. Esa comprobación es una muestra.
 
 Esos archivos no pueden incluir secretos, credenciales ni URLs privadas de webhook.
 
 El dominio público es `dev.antoniozurano.com`.
+
+## Staging
+
+El propietario confirma que `staging.antoniozurano.com` está conectado a Git y despliega manualmente `feature/formulario-propio`. Usa PHP 8.4.29, `open_basedir` `none` y protección con contraseña. La configuración SMTP y el directorio del límite de frecuencia están fuera de la raíz pública. PHP-FPM puede leer la configuración privada.
+
+En la prueba real comunicada por el propietario llegaron el mensaje principal y el acuse, y Responder apuntaba a la dirección introducida. Las doce rutas sensibles enumeradas en `docs/CONTACT_FORM.md` respondieron 403 con el acceso a staging iniciado. Este entorno no ha repetido esas comprobaciones.
+
+Staging no es producción. Un despliegue manual de la rama en staging no publica el formulario en https://dev.antoniozurano.com.
+
+## Certificado
+
+El propietario renovó el certificado de `antoniozurano.com` y del correo `mail.antoniozurano.com`. Vence el 1 de abril de 2027. La validación fue DNS-01, con dos TXT añadidos manualmente en Cloudflare. Este documento no reproduce esos registros.
+
+La renovación automática no está verificada. Habrá que revisarla con antelación al vencimiento.
 
 ## Recuperación propuesta
 

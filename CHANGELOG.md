@@ -4,9 +4,11 @@ El formato sigue Keep a Changelog. Este archivo registra solo cambios realizados
 
 ## [Unreleased]
 
-Este apartado registra cambios del repositorio. v1.1.0 está publicada en https://dev.antoniozurano.com desde el commit `32c9869317757d89e9b4bb2b65dbd39fa1061981`. No hay tag ni GitHub Release, así que esos cambios de v1.1.0 siguen listados aquí.
+Este apartado registra cambios del repositorio. v1.1.0 se publicó en https://dev.antoniozurano.com desde el commit `32c9869317757d89e9b4bb2b65dbd39fa1061981`. No hay tag ni GitHub Release.
 
-La corrección temporal de Contacto también figura en este apartado. Su presencia en la web publicada queda pendiente de observar. La última observación, del 1 de enero de 2027, mostraba el formulario de FormSubmit. La entrega de mensajes no está verificada.
+La corrección temporal de Contacto quedó después en `main` `ee66c9dae1c975a9a6bb0827b43411967a33cd8a`. El propietario comprobó en el sitio publicado el aviso y el correo directo.
+
+El formulario propio de esta rama todavía no está en `main` ni publicado. El propietario lo ha probado en staging: llegaron el mensaje principal y el acuse, y Responder apuntaba a la dirección introducida. La Pull Request #5 sigue en borrador.
 
 ### Added
 
@@ -35,11 +37,16 @@ La corrección temporal de Contacto también figura en este apartado. Su presenc
 - Pruebas estáticas y E2E con Playwright, y workflow de GitHub Actions para validar `feature/portfolio-v1.1.0` y los pull request hacia `main`.
 - Registro de que el CI de F08 terminó correctamente en el run `53059741159` sobre `2416440ff04b3987753e7571d2841a5e7ec3c6bd`.
 - Documentación del despliegue real de v1.1.0: `main` publicado, confirmación del propietario sobre el SHA de Plesk, copia de seguridad descargada y revisión del sitio publicado.
-- Aviso temporal en Contacto y acción «Escribir por correo» hacia `mailto:azurano@outlook.es`. Este cambio del repositorio no afirma que la corrección ya esté servida en la web publicada.
+- Aviso temporal en Contacto y acción «Escribir por correo» hacia `mailto:azurano@outlook.es`.
+- Formulario propio en `feature/formulario-propio`: campos obligatorios, endpoint PHP, PHPMailer 7.5.3 y acuse breve al visitante. Este cambio no está publicado. Las pruebas automatizadas no usan credenciales reales.
+- `docs/CONTACT_FORM.md`, con el diseño, los tres estados y los límites del formulario.
+- Límite de frecuencia que no trata la IP del proxy como si fuera cada visitante, y comprobaciones para que los scripts de prueba no se ejecuten por HTTP.
+- Documentación del estado real: staging probado por el propietario, producción todavía con el enlace temporal, y certificado de `antoniozurano.com` y `mail.antoniozurano.com` con vencimiento el 1 de abril de 2027. La renovación automática no está verificada.
 
 ### Changed
 
 - `README.md` describe la versión publicada, cómo ejecutar las pruebas, el estado de Contacto y dónde consultar el plan.
+- En esta rama, Contacto vuelve a mostrar el formulario y conserva el enlace directo a `azurano@outlook.es`. Las pruebas usan un transporte de correo simulado.
 - La navegación lateral de las páginas principales pasa a una cabecera superior.
 - La fotografía personal se integra de forma provisional en la página de inicio.
 - `STATUS.md`, `AGENTS.md` y `PROJECT_PLAN.md` registran la aprobación de F01 y el avance de F02.1.

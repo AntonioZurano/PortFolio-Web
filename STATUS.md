@@ -2,10 +2,12 @@
 
 ## Identificación
 
-- Versión publicada: v1.1.0, sin tag ni GitHub Release
+- Versión de origen: v1.1.0, sin tag ni GitHub Release
 - Persistencia: GitHub, repositorio público `AntonioZurano/PortFolio-Web`
-- Commit publicado de v1.1.0: `32c9869317757d89e9b4bb2b65dbd39fa1061981` en `main`
-- Corrección temporal de Contacto: propuesta sobre ese `main`. La presencia de esa corrección en la web publicada queda pendiente de observar
+- Commit de v1.1.0: `32c9869317757d89e9b4bb2b65dbd39fa1061981`
+- `main` actual: `ee66c9dae1c975a9a6bb0827b43411967a33cd8a`, merge de la corrección temporal de Contacto
+- Publicación comprobada por el propietario: aviso temporal de Contacto y enlace `mailto:azurano@outlook.es`
+- Formulario propio: implementado en `feature/formulario-propio`. Probado en staging por el propietario. No publicado. La Pull Request #5 sigue en borrador
 - Commit base de v1.1.0: `d6c19c77f5fd4189f266e470c7eccf930dd18e36`
 - SHA de persistencia de F01, aprobado: `eee0eca4cd61fab6a9d3f8bce5d3e862b16ef06b`
 - SHA de persistencia de F02.1, aprobado: `7326986aff50840e318d850b4765f3fdcb1fb313`
@@ -32,7 +34,7 @@ El SHA aprobado expresamente por el propietario tiene prioridad cuando es poster
 | F07 | SEO, accesibilidad y responsive | Completada y persistida |
 | F08 | Pruebas automatizadas y CI | Completada; CI correcto |
 | F09 | Revisión final y Pull Request | Pull Request #3 fusionado en `main` |
-| F10 | Publicación y validación | v1.1.0 publicada en `32c9869317757d89e9b4bb2b65dbd39fa1061981`; publicación de la corrección de Contacto pendiente de observar |
+| F10 | Publicación y validación | v1.1.0 publicada; la corrección temporal de Contacto quedó después en `main` y el propietario la comprobó en el sitio |
 
 F01 a F09 quedaron integradas en `main` mediante el Pull Request #3, fusionado el 1 de enero de 2027. El commit resultante de `main` es `32c9869317757d89e9b4bb2b65dbd39fa1061981`. El propietario confirma que la web publicada en https://dev.antoniozurano.com y el SHA desplegado en Plesk corresponden a ese commit. Este entorno no tiene acceso al panel de Plesk, así que esa coincidencia del SHA de Plesk queda registrada como confirmación del propietario, no como una lectura directa del panel. No hay tag ni GitHub Release de v1.1.0. El SHA de un commit posterior se verifica después del push y no se registra dentro de ese mismo commit.
 
@@ -46,7 +48,7 @@ Resumen operativo:
 
 - v1.1.0 mantiene HTML, CSS y JavaScript.
 - `main` sigue siendo la rama de producción.
-- El trabajo de v1.1.0 ocurrió en `feature/portfolio-v1.1.0`. La corrección temporal de Contacto parte del `main` publicado.
+- El trabajo de v1.1.0 ocurrió en `feature/portfolio-v1.1.0`. La corrección temporal de Contacto partió del `main` publicado. El formulario propio parte del `main` que ya contiene esa corrección.
 - GitHub es la fuente de continuidad.
 - Los commits y push requieren autorización por fase.
 - CI y CD permanecen separados.
@@ -55,8 +57,9 @@ Resumen operativo:
 
 ## Estado técnico conocido
 
-- Aplicación estática. `package.json` existe solo para las pruebas de F08.
-- F08 añade el workflow `Validate static site`. No despliega.
+- El sitio publicado sigue siendo estático. Esta rama añade `contact/send.php` y PHPMailer 7.5.3.
+- `package.json` existe para las pruebas. Esta rama añade pruebas del endpoint con un transporte simulado.
+- F08 añade el workflow `Validate static site`. No despliega. Esta rama ejecuta también PHP 8.4 en ese workflow.
 - `main` no está protegida.
 - No hay tags publicados ni GitHub Releases.
 - GitHub Pages no está activo.
@@ -66,14 +69,19 @@ Resumen operativo:
 - La revisión de la web publicada confirmó las siete páginas HTML, el CV aprobado y los recursos examinados. El CV público tiene SHA-256 `8d263637350524d04e258e131bc9d4adf1e60cd0e44b926a7767ffaaa071dcad`.
 - Los archivos auxiliares publicados que se revisaron responden 200 y coinciden con `main`. La muestra no mostró secretos. Esa muestra no es una garantía absoluta sobre todos los archivos servidos.
 - El rollback no está documentado como procedimiento probado.
-- En la revisión del 1 de enero de 2027, Contacto publicado seguía usando FormSubmit. El propietario observó `ERR_NAME_NOT_RESOLVED` y no recibió el mensaje. La corrección temporal propuesta retira ese formulario y muestra un aviso con `mailto:azurano@outlook.es`. Su publicación no se da por hecha hasta observarla en https://dev.antoniozurano.com. El formulario propio en el VPS queda para otra rama y aún no está implementado.
+- Tras el fallo de FormSubmit, la corrección temporal quedó en `main`. El propietario hizo pull en Plesk y comprobó el aviso y `mailto:azurano@outlook.es`. Este entorno no ha vuelto a observar esa página en esta fase.
+- El formulario propio está implementado en `feature/formulario-propio`. El propietario confirma que `staging.antoniozurano.com` está conectado a Git, despliega manualmente esa rama, usa PHP 8.4.29 y está protegido con contraseña. `open_basedir` es `none`. La configuración SMTP y el directorio del límite de frecuencia están fuera de la raíz pública, y PHP-FPM puede leer la configuración privada. Este entorno no ha abierto staging.
+- El propietario realizó un envío real en staging: llegó el mensaje principal a `azurano@outlook.es`, llegó el acuse «Ya he recibido tu mensaje» al remitente y Responder apuntaba a la dirección introducida. Las doce rutas sensibles de `docs/CONTACT_FORM.md` respondieron 403 con el acceso a staging iniciado.
+- Producción conserva el aviso temporal y el enlace `mailto:azurano@outlook.es`. La Pull Request #5 no está fusionada.
+- La IP del visitante detrás de Cloudflare no está verificada.
+- El certificado de `antoniozurano.com` y de `mail.antoniozurano.com` se renovó y vence el 1 de abril de 2027. La validación fue DNS-01, con dos TXT añadidos manualmente en Cloudflare. La renovación automática no está verificada y habrá que revisarla con antelación.
 - La fotografía personal sigue en `assets/img/default-user.jpg`.
 - El CV enlazado sigue en la ruta pública `CV/CV_Antonio_Zurano.pdf`. Desde F04 ese archivo contiene el PDF aprobado, idéntico a `CV/CV_Antonio_Zurano_Desarrollador_Python_FullStack.pdf`.
 - La imagen social es `assets/img/og-image.jpg`, de 1200 × 630 y 48 700 bytes. Open Graph, Twitter y el JSON-LD de Inicio usan `https://dev.antoniozurano.com/assets/img/og-image.jpg`.
 
 ## Notas de fase
 
-Las limitaciones de F02 a F09 describen el cierre de cada fase. No sustituyen el estado actual. v1.1.0 quedó publicada en F10. La corrección de Contacto se distingue en el estado técnico y en las limitaciones de F10.
+Las limitaciones de F02 a F10 describen el cierre de cada fase. No sustituyen el estado actual. El formulario propio de esta rama se distingue en la identificación y en el estado técnico.
 
 ## Limitaciones reales de F02.2
 
@@ -106,8 +114,9 @@ Las limitaciones de F02 a F09 describen el cierre de cada fase. No sustituyen el
 - Documentación y validación del rollback: pendiente. No se ha ensayado.
 - Restauración de la copia de Plesk: no probada.
 - Caché de Cloudflare tras un cambio de contenido posterior: pendiente de observar cuando se publique otro cambio.
-- Entrega de mensajes: no verificada. El formulario publicado falló. La corrección temporal no se da por publicada hasta observarla en el sitio.
-- Formulario propio alojado en el VPS: trabajo posterior, aún sin implementar.
+- Entrega de mensajes en producción: el formulario publicado con FormSubmit falló. La corrección temporal, con enlace por correo, sí fue comprobada después por el propietario.
+- Formulario propio: probado en staging por el propietario. No publicado. La Pull Request #5 sigue en borrador.
+- Renovación automática del certificado de `antoniozurano.com` y `mail.antoniozurano.com`: no verificada. El certificado actual vence el 1 de abril de 2027.
 - Cifras, testimonios y clientes sin acreditar: no deben reutilizarse.
 
 ## Hallazgos de F00 y su cierre posterior
@@ -116,9 +125,9 @@ Los hallazgos de F00 describen la auditoría inicial. El 1 de enero de 2027 la w
 
 ## Próximos pasos
 
-1. Tratar la publicación de la corrección de Contacto como pendiente hasta observarla en https://dev.antoniozurano.com. El merge en `main`, si ocurre, no basta para darla por desplegada.
-2. No declarar verificada la entrega de mensajes.
-3. El formulario propio en el VPS se planificará e implementará más adelante, en otra rama.
+1. Revisar la Pull Request #5 sin fusionarla y sin desplegar el formulario en producción.
+2. Distinguir la prueba de staging, ya comunicada por el propietario, de la publicación en producción, que todavía no ha ocurrido.
+3. Revisar con antelación la renovación del certificado, que vence el 1 de abril de 2027. La renovación automática no está verificada.
 4. El rollback sigue sin ensayarse.
 
 ## Continuidad para un agente nuevo
@@ -128,7 +137,7 @@ No usar el historial de una conversación anterior como fuente principal.
 1. Leer `AGENTS.md`, este archivo, `PROJECT_PLAN.md`, `WORKFLOW.md` y `README.md`.
 2. Verificar que el remoto es `AntonioZurano/PortFolio-Web`.
 3. Verificar la rama y el SHA aprobado. Si el propietario ha aprobado un SHA posterior, ese SHA prevalece.
-4. Tratar v1.1.0 como integrada en `main` `32c9869317757d89e9b4bb2b65dbd39fa1061981` y publicada en https://dev.antoniozurano.com, según la confirmación del propietario y la revisión del contenido servido. La última observación de Contacto publicado mostró FormSubmit. La corrección temporal no se da por desplegada hasta comprobarla en el sitio. El SHA de un commit se verifica después del push y no se registra dentro de ese mismo commit.
+4. Tratar `main` como `ee66c9dae1c975a9a6bb0827b43411967a33cd8a`. El propietario comprobó en el sitio publicado el aviso temporal de Contacto y el correo directo. El formulario propio de `feature/formulario-propio` está probado en staging y no está publicado. El SHA de un commit se verifica después del push y no se registra dentro de ese mismo commit.
 
 ## Limitaciones reales de F04
 
@@ -221,6 +230,6 @@ No usar el historial de una conversación anterior como fuente principal.
 - Las URL retiradas de `map.js`, los mockups, `fondo.png` y los PDF históricos respondieron 404. Permanecen JPEG antiguos que siguen en el repositorio; no se limpian en esta corrección.
 - Los archivos auxiliares revisados responden 200 y coinciden con `main`. La muestra no mostró secretos. No se presenta como garantía absoluta.
 - La revisión automatizada anterior no envió el formulario. Después, el propietario intentó enviarlo desde la web publicada: el navegador abrió `https://formsubmit.co/azubla75@gmail.com` y mostró `ERR_NAME_NOT_RESOLVED`. No apareció la página de agradecimiento ni se recibió el mensaje.
-- La corrección temporal propone sustituir el formulario publicado por el aviso y el enlace de correo directo. Mientras no se observe esa corrección en https://dev.antoniozurano.com, no se da por desplegada. No se declara verificada la entrega de mensajes.
-- El formulario propio alojado en el VPS se planificará e implementará más adelante, en otra rama.
+- El propietario comprobó después la corrección temporal en el sitio publicado. La entrega del formulario propio se comprobó después en staging, no en producción.
+- El formulario propio de `feature/formulario-propio` no forma parte de F10. Su estado actual está al inicio de este archivo.
 - El rollback no está probado. La caché de Cloudflare tras un cambio posterior tampoco se ha vuelto a observar.

@@ -1,0 +1,8 @@
+{
+    "name": "antoniozurano/portfolio-web",
+    "description": "Dependencia PHP del formulario de contacto del portfolio.",
+    "require": {
+        "php": ">=8.3",
+        "phpmailer/phpmailer": "7.5.3"
+    }
+}

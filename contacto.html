@@ -105,7 +105,7 @@
                 <section class="content__page content__contact">
                     <header class="contact__header">
                         <h1 class="contact__title">Contacto</h1>
-                        <p class="contact__lead">Para una oportunidad profesional o una colaboración, puedes escribirme por correo electrónico.</p>
+                        <p class="contact__lead">Para una oportunidad profesional o una colaboración, puedes usar el formulario o escribirme por correo electrónico.</p>
                     </header>
 
                     <div class="contact__layout">
@@ -135,10 +135,32 @@
                             </dl>
                         </section>
 
-                        <section class="contact__form-panel" aria-labelledby="contacto-correo">
-                            <h2 id="contacto-correo">¿Cómo puedo ayudarte?</h2>
-                            <p class="contact__notice">El formulario de contacto no está disponible temporalmente. Puedes escribirme directamente por correo electrónico.</p>
-                            <a class="contact__submit" href="mailto:azurano@outlook.es">Escribir por correo</a>
+                        <section class="contact__form-panel" aria-labelledby="contacto-formulario">
+                            <h2 id="contacto-formulario">¿Cómo puedo ayudarte?</h2>
+                            <p class="contact__notice">También puedes escribirme directamente a <a href="mailto:azurano@outlook.es">azurano@outlook.es</a>.</p>
+                            <form class="contact__form" method="post" action="contact/send.php">
+                                <div class="contact__field">
+                                    <label for="name">Nombre</label>
+                                    <input id="name" name="name" type="text" maxlength="100" autocomplete="name" required>
+                                </div>
+                                <div class="contact__field">
+                                    <label for="email">Correo electrónico</label>
+                                    <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required>
+                                </div>
+                                <div class="contact__field">
+                                    <label for="subject">Asunto</label>
+                                    <input id="subject" name="subject" type="text" maxlength="150" required>
+                                </div>
+                                <div class="contact__field">
+                                    <label for="message">Mensaje</label>
+                                    <textarea id="message" name="message" maxlength="5000" required></textarea>
+                                </div>
+                                <div class="contact__hp" aria-hidden="true">
+                                    <label for="website">No rellenar</label>
+                                    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+                                </div>
+                                <button class="contact__submit" type="submit">Enviar mensaje</button>
+                            </form>
                         </section>
                     </div>
                 </section>
